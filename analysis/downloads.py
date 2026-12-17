@@ -20,6 +20,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "collect"))
 from common import DATA, load_json  # noqa: E402
+sys.path.insert(0, str(ROOT / "analysis"))
+import iot  # noqa: E402  (Smart Nicosia parking sensors and air/noise units)
 
 OUT = ROOT / "downloads"
 WINDOW_H, EVENING_H = list(range(9, 17)), list(range(19, 22))
@@ -115,7 +117,11 @@ def main():
     # ---- daily (wide) ----
     win = cam[cam.period == "window"].pivot_table(index="date", columns="measure", values="value", aggfunc="first")
     win = win[[i["label"] for i in panel["camera_indicators"] if i["label"] in win.columns]]
-    other = pd.concat([bus_daily(), bt_daily(panel), env_daily()], ignore_index=True)
+    extra = pd.concat([iot.parking_daily(), iot.air_daily()], ignore_index=True)
+    if len(extra):
+        extra = extra[["date", "measure", "group", "period", "value", "hours"]]
+    other = pd.concat([bus_daily(), bt_daily(panel), env_daily(),
+                       extra[extra.period == "window"][["date", "measure", "value"]] if len(extra) else pd.DataFrame()], ignore_index=True)
     if len(other):
         win = win.join(other.pivot_table(index="date", columns="measure", values="value", aggfunc="first"), how="outer")
     cov = cam[cam.period == "window"].groupby("date").hours.mean()
@@ -134,6 +140,10 @@ def main():
     write(win.round(1).reset_index(), "daily.csv")
 
     # ---- weekly (long) ----
+    if len(extra):
+        cam = pd.concat([cam, extra], ignore_index=True)
+    db = cam.measure.str.endswith("(dB)")            # decibels are averaged on an energy basis
+    cam.loc[db, "value"] = 10 ** (cam.loc[db, "value"] / 10)
     cam["d"] = pd.to_datetime(cam.date)
     cam["week"] = cam.d.dt.strftime("%G-W%V")
     cam["wd"] = cam.d.dt.weekday
@@ -149,12 +159,16 @@ def main():
         g.columns = [f"{k}_avg_per_day", f"{k}_days_with_data"]
         wk = g if wk is None else wk.join(g, how="outer")
     wk = wk.reset_index()
+    dbw = wk.measure.str.endswith("(dB)")
+    for k in sel:
+        wk.loc[dbw, f"{k}_avg_per_day"] = 10 * np.log10(wk.loc[dbw, f"{k}_avg_per_day"])
     # same ISO week, one year earlier
     prev = wk[["week", "measure", "weekday_09_17_avg_per_day"]].copy()
     prev["week"] = prev.week.map(lambda s: f"{int(s[:4]) + 1}{s[4:]}")
     prev = prev.rename(columns={"weekday_09_17_avg_per_day": "weekday_09_17_same_week_last_year"})
     wk = wk.merge(prev, on=["week", "measure"], how="left")
     wk["change_vs_last_year_pct"] = ((wk.weekday_09_17_avg_per_day / wk.weekday_09_17_same_week_last_year - 1) * 100)
+    wk.loc[wk.measure.str.endswith("(dB)"), "change_vs_last_year_pct"] = np.nan   # % change of decibels is meaningless
     order = {i["label"]: n for n, i in enumerate(panel["camera_indicators"])}
     wk = wk.sort_values(["week", "measure"], key=lambda s: s.map(order) if s.name == "measure" else s)
     wk.insert(1, "week_starts", pd.to_datetime(wk.week + "-1", format="%G-W%V-%u").dt.date)

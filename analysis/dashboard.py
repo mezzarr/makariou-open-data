@@ -25,6 +25,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "collect"))
 from common import DATA, TZ, load_json  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 SITE = ROOT / "site"
 REPO = os.environ.get("GITHUB_REPOSITORY", "mezzarr/makariou-open-data")
@@ -159,6 +160,36 @@ def main():
             wem = x[x.wd >= 5].groupby("week").value.mean()
             air.append({"el": el_, "en": en, "unit": "µg/m³", "station": st, "pollutant": pol,
                         "wd": wseries(wdm.items()), "we": wseries(wem.items())})
+
+    # parking occupancy and noise (Smart Nicosia sensors), from downloads/weekly.csv (see analysis/iot.py)
+    PARK_EL = {"within 150 m of Makariou north": ("Έως 150 μ. από τη Μακαρίου βόρεια (το τμήμα της πιλοτικής)", "N150"),
+               "150-300 m from Makariou north": ("150–300 μ. από τη Μακαρίου βόρεια", "N300"),
+               "within 300 m of Makariou south": ("Έως 300 μ. από τη Μακαρίου νότια", "S300")}
+    NOISE_EL = {"AirQ#201": "Δημοτικό Θέατρο", "AirQ#202": "Δημαρχείο (εντός τειχών)", "AirQ#203": "Κυριάκου Μάτση", "AirQ#205": "Αγορά Αγίου Αντωνίου"}
+    import iot as _iot  # noqa: E402
+    zones = _iot.parking_zones()
+    nz = {}
+    for z in zones.values():
+        nz[z] = nz.get(z, 0) + 1
+
+    def wk_series(measure):
+        x = wk[wk.measure == measure]
+        ok = x.weekday_09_17_days_with_data >= MIN_WEEKDAYS
+        days = [None] * nw
+        for r in x.itertuples():
+            if r.week in widx and not pd.isna(r.weekday_09_17_days_with_data):
+                days[widx[r.week]] = int(r.weekday_09_17_days_with_data)
+        return {"wd": wseries(zip(x.week[ok], x.weekday_09_17_avg_per_day[ok])), "we": wseries(zip(x.week, x.weekend_09_17_avg_per_day)),
+                "ev": wseries(zip(x.week, x.weekday_19_22_avg_per_day)), "days": days}
+    parking = []
+    for key, (el_, z) in PARK_EL.items():
+        m = f"Parking occupancy, {key} (%)"
+        if (wk.measure == m).any():
+            parking.append(dict(wk_series(m), el=el_, en=key[0].upper() + key[1:], sensors=nz.get(z, 0)))
+    noise = []
+    for m in sorted(wk.measure[wk.measure.str.startswith("Noise, Smart Nicosia")].unique()):
+        sid = m.split()[3]
+        noise.append(dict(wk_series(m), el=NOISE_EL.get(sid, sid), en=m.split(sid)[1].replace("(dB)", "").strip(), station=sid))
 
     # weather, weekly
     weather = {}
@@ -338,7 +369,7 @@ def main():
     data = {"generated": now.strftime("%Y-%m-%d %H:%M"), "last_week": last_week, "today": today.isoformat(),
             "trial_start": panel.get("trial", {}).get("start_date"), "repo": REPO,
             "holidays": sorted(d_.isoformat() for d_ in hol if d_ >= first),
-            "weeks": weeks, "groups": groups, "air": air, "weather": weather, "comp": comp,
+            "weeks": weeks, "groups": groups, "air": air, "parking": parking, "noise": noise, "weather": weather, "comp": comp,
             "days": [d_.isoformat() for d_ in days], "times": times, "waze": waze, "bike": bike, "rec": rec,
             "live_tiles": live_tiles, "centre": [35.16456, 33.36394], "waze_km": WAZE_KM, "notes": notes, "gaps": gaps, "roadworks": roadworks, "tiles": TILES, "standby": standby, "map": mapd}
     SITE.mkdir(exist_ok=True)
@@ -382,6 +413,7 @@ nav a:hover,nav a:focus-visible{filter:brightness(1.12);outline:none}
 [data-sec=air]{--acc:#0d7064;--tint:#d6efe9}
 [data-sec=weather]{--acc:#3f5a70;--tint:#dfe8ef}
 [data-sec=quality]{--acc:#6e5c44;--tint:#ede4d6}
+[data-sec=parking]{--acc:#24508f;--tint:#e2ebf7}
 [data-sec=notes],[data-sec=dl],[data-sec=src],[data-sec=map]{--acc:#555555;--tint:#e8e8e8}
 @media (prefers-color-scheme:dark){
 :root{--acc-ink:#111111}
@@ -391,6 +423,7 @@ nav a:hover,nav a:focus-visible{filter:brightness(1.12);outline:none}
 [data-sec=air]{--acc:#4cc9b4;--tint:#14352d}
 [data-sec=weather]{--acc:#a9bdd0;--tint:#1f2b36}
 [data-sec=quality]{--acc:#cdbda5;--tint:#30291f}
+[data-sec=parking]{--acc:#8fb3ea;--tint:#18222f}
 [data-sec=notes],[data-sec=dl],[data-sec=src],[data-sec=map]{--acc:#b0b0b0;--tint:#2a2a2a}}
 .sec{background:var(--tint);border-radius:16px;padding:0 14px 16px;margin-top:26px;scroll-margin-top:60px;overflow:hidden}
 .sec>h2{display:flex;align-items:center;gap:10px;margin:0 -14px 12px;padding:12px 16px;background:var(--acc);color:var(--acc-ink);font-size:19px}
@@ -517,6 +550,13 @@ footer a,.how a{color:inherit}
 <div id="groups"></div>
 </section>
 
+<section class="sec" data-sec="parking" id="s-parking">
+<h2><span class="ico" aria-hidden="true">🅿️</span><span data-t="parkTitle"></span></h2>
+<p class="sub" data-t="parkSub"></p>
+<p class="src" id="src-parking"></p>
+<div class="grid" id="parking"></div>
+</section>
+
 <section class="sec" data-sec="times" id="s-times">
 <h2><span class="ico" aria-hidden="true">⏱️</span><span data-t="timesTitle"></span></h2>
 <p class="sub" data-t="timesSub"></p>
@@ -539,6 +579,9 @@ footer a,.how a{color:inherit}
 <p class="sub" data-t="airSub"></p>
 <p class="src" id="src-air"></p>
 <div class="grid" id="air"></div>
+<h3 class="group" data-t="noiseTitle"></h3>
+<p class="sub" data-t="noiseSub"></p>
+<div class="grid" id="noise"></div>
 </section>
 
 <section class="sec" data-sec="weather" id="s-weather">
@@ -584,7 +627,11 @@ footer a,.how a{color:inherit}
 "use strict";
 const D = JSON.parse(document.getElementById("data").textContent);
 const T = {
- el:{  snOpen:"Ανοιχτά Δεδομένα κατά δήλωση του Δήμου· με αναφορά πηγής", nav_map:"Χάρτης", mapTitle:"Πού μετράμε", mapSub:"Κάθε κάμερα, αισθητήρας και σταθμός που τροφοδοτεί τη σελίδα. Αγγίξτε ή περάστε το ποντίκι πάνω από ένα σημείο για να δείτε τι μετράει.",
+ el:{  parkTitle:"Στάθμευση γύρω από τη Μακαρίου", parkSub:"Πόσο γεμάτες είναι οι θέσεις στάθμευσης στον δρόμο, από τους αισθητήρες του Δήμου. Ποσοστό του χρόνου που οι θέσεις ήταν κατειλημμένες, 09:00–17:00, από το 2024.",
+  parkMeta:"{n} αισθητήρες θέσεων · ποσοστό χρόνου κατειλημμένες", nav_parking:"Στάθμευση",
+  noiseTitle:"Θόρυβος στο κέντρο (μονάδες Smart Nicosia)", noiseSub:"Μέσος θόρυβος 09:00–17:00 (ενεργειακός μέσος όρος, dB). Μόνο από τον Μάιο 2026: οι αισθητήρες άλλαξαν ή βαθμονομήθηκαν τον Μάρτιο–Μάιο 2026 και οι παλαιότερες τιμές δεν συγκρίνονται. Οι ίδιες μονάδες μετρούν NO₂ και σωματίδια, αλλά οι τιμές τους δεν είναι αξιόπιστες (π.χ. το καλοκαίρι 2025 έδειχναν 3–4 φορές πάνω από τον επίσημο σταθμό) και δεν εμφανίζονται· τα ακατέργαστα δεδομένα είναι στο αποθετήριο.",
+  noiseCard:"Θόρυβος, {s}", noiseMeta:"Μονάδα Smart Nicosia {id} · dB",
+  snOpen:"Ανοιχτά Δεδομένα κατά δήλωση του Δήμου· με αναφορά πηγής", nav_map:"Χάρτης", mapTitle:"Πού μετράμε", mapSub:"Κάθε κάμερα, αισθητήρας και σταθμός που τροφοδοτεί τη σελίδα. Αγγίξτε ή περάστε το ποντίκι πάνω από ένα σημείο για να δείτε τι μετράει.",
   mapNear:"Μακαρίου", mapAll:"Όλα τα σημεία",
   lg_cam:"Κάμερα (Smart Nicosia)", lg_camApprox:"Κάμερα, θέση κατά προσέγγιση", lg_standby:"Σε αναμονή / χωρίς δεδομένα", lg_bt:"Αισθητήρας Bluetooth", lg_det:"Μετρητής κυκλοφορίας (βρόχος)",
   lg_air:"Ποιότητα αέρα / θόρυβος", lg_bike:"Σταθμός nextbike", lg_park:"Αισθητήρας θέσης στάθμευσης", lg_trial:"Τμήμα της πιλοτικής (648 μ.)", lg_south:"Μακαρίου νότια (1.314 μ.)", lg_waze:"Ακτίνα 1 χλμ. για Waze",
@@ -592,7 +639,7 @@ const T = {
   posExact:"Ακριβής θέση (συντεταγμένες του παρόχου).", posApprox:"Θέση κατά προσέγγιση: {how}.", posExactShort:"ακριβής", posApproxShort:"κατά προσέγγιση",
   btSensor:"Αισθητήρας Bluetooth {id}", btWhat:"Χρόνος διαδρομής αυτοκινήτων προς τους γειτονικούς αισθητήρες", aqWhat:"Σταθμός του Τμήματος Επιθεώρησης Εργασίας: NO₂, PM10, PM2.5",
   ssWhat:"Μονάδα Smart Nicosia: NO₂, PM10, PM2.5, O₃, CO, θόρυβος (dB)", bikeWhat:"Διαθέσιμα ποδήλατα",
-  mapNote:"Οι κάμερες με διακεκομμένο περίγραμμα τοποθετήθηκαν από το όνομά τους (διασταύρωση ή κατάστημα) με το OpenStreetMap, γιατί ο Δήμος δεν δίνει τις συντεταγμένες τους. Οι υπόλοιπες θέσεις είναι αυτές που δημοσιεύουν οι ίδιοι οι πάροχοι. Οι {n} μικρές τελείες είναι αισθητήρες θέσεων στάθμευσης του Δήμου, έως 300 μ. από τη Μακαρίου· τα δεδομένα τους συλλέγονται και θα προστεθούν στη σελίδα.",
+  mapNote:"Οι κάμερες με διακεκομμένο περίγραμμα τοποθετήθηκαν από το όνομά τους (διασταύρωση ή κατάστημα) με το OpenStreetMap, γιατί ο Δήμος δεν δίνει τις συντεταγμένες τους. Οι υπόλοιπες θέσεις είναι αυτές που δημοσιεύουν οι ίδιοι οι πάροχοι. Οι {n} μικρές τελείες είναι αισθητήρες θέσεων στάθμευσης του Δήμου, έως 300 μ. από τη Μακαρίου· η πληρότητά τους είναι στην ενότητα «Στάθμευση».",
   mType:"Είδος", mName:"Όνομα", mWhat:"Τι μετράει", mPos:"Θέση",
   sbTitle:"Πηγές σε αναμονή", sbMeta:"Υπάρχουν, αλλά δεν δίνουν ακόμα χρήσιμα δεδομένα. Ελέγχονται αυτόματα κάθε μέρα.", sbSrc:"Πηγή", sbGives:"Τι θα έδινε", sbStatus:"Κατάσταση", sbChecked:"Έλεγχος",
   sb_cam83:"Κάμερα 83, είσοδος της πιλοτικής από Αστυνομία (Smart Nicosia)", sbg_cam83:"Αυτοκίνητα που μπαίνουν στο τμήμα της πιλοτικής",
@@ -646,7 +693,11 @@ const T = {
   neutral:"Το έργο δεν παίρνει θέση για την πιλοτική εφαρμογή και δεν συνδέεται με τον Δήμο Λευκωσίας ή άλλη αρχή. Οι δείκτες ορίστηκαν πριν από την έναρξή της.",
   sources:"Πηγές: Smart Nicosia, Δήμος Λευκωσίας (καταμετρήσεις) · Τμήμα Δημοσίων Έργων / Εθνικό Σημείο Πρόσβασης (θέσεις λεωφορείων, Bluetooth, Waze· CC BY 4.0) · Τμήμα Επιθεώρησης Εργασίας (αέρας· CC BY-SA 4.0) · nextbike · Open-Meteo (CC BY 4.0) · © OpenStreetMap.",
   updated:"Ενημερώθηκε: {d}", sec:"δευτ.", median:"Διάμεσος", n:"Μετρήσεις", none:"Δεν υπάρχουν ακόμη δεδομένα."},
- en:{  snOpen:"Open Data as stated by the Municipality; credited", nav_map:"Map", mapTitle:"Where we measure", mapSub:"Every camera, sensor and station that feeds this page. Tap or hover over a point to see what it measures.",
+ en:{  parkTitle:"Parking around Makariou", parkSub:"How full on-street parking spaces are, from the Municipality's sensors. Share of time the spaces were occupied, 09:00–17:00, since 2024.",
+  parkMeta:"{n} space sensors · share of time occupied", nav_parking:"Parking",
+  noiseTitle:"Noise in the centre (Smart Nicosia units)", noiseSub:"Average noise 09:00–17:00 (energy average, dB). From May 2026 only: the sensors were replaced or recalibrated in March–May 2026 and earlier values are not comparable. The same units measure NO₂ and particles, but their readings are not reliable (in summer 2025 they read 3–4 times the official station) and are not shown; the raw data are in the repository.",
+  noiseCard:"Noise, {s}", noiseMeta:"Smart Nicosia unit {id} · dB",
+  snOpen:"Open Data as stated by the Municipality; credited", nav_map:"Map", mapTitle:"Where we measure", mapSub:"Every camera, sensor and station that feeds this page. Tap or hover over a point to see what it measures.",
   mapNear:"Makariou", mapAll:"All points",
   lg_cam:"Camera (Smart Nicosia)", lg_camApprox:"Camera, approximate position", lg_standby:"On standby / no data", lg_bt:"Bluetooth sensor", lg_det:"Traffic counter (loop)",
   lg_air:"Air quality / noise", lg_bike:"nextbike station", lg_park:"Parking-space sensor", lg_trial:"Trial stretch (648 m)", lg_south:"Makariou south (1,314 m)", lg_waze:"1 km radius for Waze",
@@ -654,7 +705,7 @@ const T = {
   posExact:"Exact position (the provider's coordinates).", posApprox:"Approximate position: {how}.", posExactShort:"exact", posApproxShort:"approximate",
   btSensor:"Bluetooth sensor {id}", btWhat:"Car journey times to neighbouring sensors", aqWhat:"Department of Labour Inspection station: NO₂, PM10, PM2.5",
   ssWhat:"Smart Nicosia unit: NO₂, PM10, PM2.5, O₃, CO, noise (dB)", bikeWhat:"Bikes available",
-  mapNote:"Cameras with a dashed outline were placed from their names (a junction or a shop) using OpenStreetMap, because the Municipality does not give their coordinates. All other positions are the providers' own. The {n} small dots are the Municipality's parking-space sensors within 300 m of Makariou; their data are being collected and will be added to the page.",
+  mapNote:"Cameras with a dashed outline were placed from their names (a junction or a shop) using OpenStreetMap, because the Municipality does not give their coordinates. All other positions are the providers' own. The {n} small dots are the Municipality's parking-space sensors within 300 m of Makariou; their occupancy is in the \"Parking\" section.",
   mType:"Type", mName:"Name", mWhat:"What it measures", mPos:"Position",
   sbTitle:"Sources on standby", sbMeta:"They exist but give no usable data yet. Checked automatically every day.", sbSrc:"Source", sbGives:"What it would give", sbStatus:"Status", sbChecked:"Checked",
   sb_cam83:"Camera 83, trial entrance from Police St (Smart Nicosia)", sbg_cam83:"Cars entering the trial stretch",
@@ -720,7 +771,7 @@ const el = (tag, attrs, text) => { const e = document.createElement(tag); for (c
 const NS = "http://www.w3.org/2000/svg";
 const sv = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const a in attrs) e.setAttribute(a, attrs[a]); return e; };
 const HOL = new Set(D.holidays);
-const ICON = {map: "📍", counts: "📷", times: "⏱️", live: "🚦", air: "🌫️", weather: "🌤️", quality: "🔎", notes: "📝", src: "📚", dl: "⬇️"};
+const ICON = {map: "📍", counts: "📷", parking: "🅿️", times: "⏱️", live: "🚦", air: "🌫️", weather: "🌤️", quality: "🔎", notes: "📝", src: "📚", dl: "⬇️"};
 const GH = "https://github.com/" + D.repo, TREE = GH + "/tree/main/", BLOB = GH + "/blob/main/";
 const LIC = {by: ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"], bysa: ["CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
   odbl: ["ODbL", "https://www.openstreetmap.org/copyright"], cc0: ["CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"], snopen: ["@snOpen", "https://smartnicosia.eu/el/command-and-control-room"], none: null};
@@ -748,6 +799,12 @@ const SRC = {
   om: {el: "Open-Meteo (μοντέλο καιρού, σημείο στη Μακαρίου)", en: "Open-Meteo (weather model, point on Makariou)", url: "https://open-meteo.com/", lic: "by",
        what: {el: "Ωριαία θερμοκρασία, βροχή, άνεμος", en: "Hourly temperature, rain, wind"}, since: "2023-08", every: {el: "ωριαία, λήψη κάθε πρωί", en: "hourly, fetched every morning"},
        data: "data/weather", script: "collect/weather.py"},
+  snp: {el: "Smart Nicosia, αισθητήρες θέσεων στάθμευσης του Δήμου", en: "Smart Nicosia, the Municipality's parking-space sensors", url: "https://nokia.smartnicosia.eu/api-docs/", lic: "snopen",
+       what: {el: "Κατάσταση κάθε θέσης (κατειλημμένη/ελεύθερη), 149 θέσεις έως 300 μ. από τη Μακαρίου", en: "Status of each space (occupied/free), 149 spaces within 300 m of Makariou"}, since: "2023-09", every: {el: "σε κάθε αλλαγή, λήψη κάθε πρωί", en: "on every change, fetched each morning"},
+       data: "data/smartnicosia/parking_events", script: "collect/smartnicosia_iot.py"},
+  sns: {el: "Smart Nicosia, μονάδες ποιότητας αέρα και θορύβου (AirQ#201–205)", en: "Smart Nicosia, air-quality and noise units (AirQ#201–205)", url: "https://smartnicosia.eu/el/air-quality", lic: "snopen",
+       what: {el: "Θόρυβος (dB) ανά ώρα· NO₂/PM μόνο ως ακατέργαστα δεδομένα", en: "Noise (dB) hourly; NO₂/PM as raw data only"}, since: "2025-06", every: {el: "ωριαία, λήψη κάθε πρωί", en: "hourly, fetched each morning"},
+       data: "data/smartnicosia/air", script: "collect/smartnicosia_iot.py"},
   sit: {el: "Οδικά έργα και συμβάντα, Τμήμα Δημοσίων Έργων (Εθνικό Σημείο Πρόσβασης)", en: "Roadworks and events, Public Works Department (National Access Point)", url: "https://www.traffic4cyprus.org.cy/", lic: "by",
        what: {el: "Έργα σε ακτίνα 2 χλμ.", en: "Works within 2 km"}, since: "2026-12-17", every: {el: "καθημερινά", en: "daily"},
        data: "data/context", script: "collect/context.py"},
@@ -755,7 +812,7 @@ const SRC = {
        what: {el: "Γεωμετρία των τμημάτων βόρεια (648 μ.) και νότια (1.314 μ.)", en: "Geometry of the north (648 m) and south (1,314 m) segments"}, since: "", every: {el: "μία φορά", en: "once"},
        data: "config/corridor.json", script: "collect/build_corridor.py"},
 };
-const SEC_SRC = {map: ["sn", "bt", "bike", "aq", "osm"], counts: ["sn"], times: ["rt", "bt", "osm"], live: ["waze", "bike"], air: ["aq"], weather: ["om"], quality: ["sn", "rt"], notes: ["sit"]};
+const SEC_SRC = {map: ["sn", "bt", "bike", "aq", "osm"], counts: ["sn"], parking: ["snp", "osm"], times: ["rt", "bt", "osm"], live: ["waze", "bike"], air: ["aq", "sns"], weather: ["om"], quality: ["sn", "rt"], notes: ["sit"]};
 function link(text, href) { return el("a", {href, target: "_blank", rel: "noopener"}, text); }
 function srcLine(p, keys) {
   p.replaceChildren(el("b", null, t("srcLabel") + ": "));
@@ -787,11 +844,11 @@ const L = WI[D.last_week] != null ? WI[D.last_week] : W.length - 1;
 const lyIdx = i => { const [y, k] = W[i].w.split("-W"); const j = WI[(+y - 1) + "-W" + k]; return j == null ? null : j; };
 const lyOf = arr => W.map((_, i) => { const j = lyIdx(i); return j == null ? null : arr[j]; });
 const inGap = (a, b) => D.gaps.some(g => b >= g.from && a <= g.to);
-function weekAxis() {
+function weekAxis(cams = true) {   // cams=false: the Smart Nicosia camera outage band does not apply
   const lo = range ? Math.max(0, L - range + 1) : 0;
   return {lo, hi: L, date: i => W[i].start,
     head: i => t("wk") + " " + W[i].w.split("-W")[1] + " · " + dfmt(W[i].start, {day: "numeric", month: "short", year: "numeric"}),
-    gap: i => inGap(W[i].start, addDays(W[i].start, 6)), note: () => null,
+    gap: i => cams && inGap(W[i].start, addDays(W[i].start, 6)), note: () => null,
     trial: D.trial_start ? W.findIndex(w => addDays(w.start, 6) >= D.trial_start) : -1};
 }
 // ---- daily axis ----
@@ -885,8 +942,8 @@ function card(box, title, meta) { const c = el("div", {class: "card"}); box.appe
 function nowLine(c, label, v, unit) { const p = el("p", {class: "now"}); p.appendChild(document.createTextNode(label + ": ")); p.appendChild(el("b", null, v)); if (unit) p.appendChild(document.createTextNode(" " + unit)); c.appendChild(p); }
 
 // weekly "window vs control vs last year" card: cameras and air
-function controlCard(box, title, meta, wd, we, ev, days, unit, digits) {
-  const c = card(box, title, meta), ly = lyOf(wd), A = weekAxis();
+function controlCard(box, title, meta, wd, we, ev, days, unit, digits, cams = true) {
+  const c = card(box, title, meta), ly = lyOf(wd), A = weekAxis(cams);
   nowLine(c, t("thisweek", {v: ""}).replace(/[:：].*$/, ""), num(wd[L], digits), unit || t("perday"));
   const ss = [{name: t("s_wd"), color: "var(--s1)", vals: wd, unit, digits}, {name: t("s_we"), color: "var(--s2)", vals: we, unit, digits}, {name: t("s_ly"), color: "var(--ly)", vals: ly, unit, digits}];
   c.appendChild(chart(c, ss, {axis: A, aria: title, extra: i => { const x = []; if (days && days[i] != null) x.push(t("s_days") + ": " + days[i] + "/5"); if (ev && ev[i] != null) x.push(t("s_ev") + ": " + num(ev[i], digits)); return x; }}));
@@ -986,11 +1043,22 @@ function renderLive() {
 function renderAir() {
   const box = document.getElementById("air"); box.replaceChildren();
   if (!D.air.length) { box.appendChild(el("p", {class: "empty"}, t("none"))); return; }
-  D.air.forEach(a => controlCard(box, a[lang], t("aqMeta", {st: a.station, p: a.pollutant}), a.wd, a.we, null, null, "µg/m³", 1));
+  D.air.forEach(a => controlCard(box, a[lang], t("aqMeta", {st: a.station, p: a.pollutant}), a.wd, a.we, null, null, "µg/m³", 1, false));
+}
+
+function renderParking() {
+  const box = document.getElementById("parking"); if (!box) return; box.replaceChildren();
+  if (!D.parking || !D.parking.length) { box.appendChild(el("p", {class: "empty"}, t("none"))); return; }
+  D.parking.forEach(p => controlCard(box, p[lang], t("parkMeta", {n: p.sensors}), p.wd, p.we, p.ev, p.days, "%", 0, false));
+}
+function renderNoise() {
+  const box = document.getElementById("noise"); if (!box) return; box.replaceChildren();
+  if (!D.noise || !D.noise.length) { box.appendChild(el("p", {class: "empty"}, t("none"))); return; }
+  D.noise.forEach(p => controlCard(box, t("noiseCard", {s: p[lang]}), t("noiseMeta", {id: p.station.replace("AirQ", "")}), p.wd, p.we, p.ev, p.days, "dB", 1, false));
 }
 
 function renderWeather() {
-  const box = document.getElementById("weather"); box.replaceChildren(); const A = weekAxis();
+  const box = document.getElementById("weather"); box.replaceChildren(); const A = weekAxis(false);
   [["temp", "°C", 1], ["rain", "mm", 1]].forEach(([k, unit, dg]) => { const v = D.weather[k]; if (!v) return;
     const c = card(box, t(k), t("omMeta", {c: D.centre.join(", ")})); c.appendChild(miniLegend([[t("tyear"), "var(--s1)"], [t("lyear"), "var(--ly)"]]));
     const ly = lyOf(v);
@@ -1196,7 +1264,7 @@ function render() {
   [["dl1", base + "/raw/main/downloads/daily.csv"], ["dl2", base + "/raw/main/downloads/weekly.csv"], ["dl3", base + "/blob/main/reports/latest.md"], ["dl4", base + "#readme"]]
     .forEach(([k, h]) => dl.appendChild(el("a", {href: h}, t(k))));
   document.getElementById("updated").textContent = t("updated", {d: D.generated});
-  renderSources(); renderTiles(); renderMap(); renderCounts(); renderTimes(); renderLive(); renderAir(); renderWeather(); renderQuality(); renderNotes();
+  renderSources(); renderTiles(); renderMap(); renderCounts(); renderParking(); renderTimes(); renderLive(); renderAir(); renderNoise(); renderWeather(); renderQuality(); renderNotes();
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("mk-lang", lang); render(); }));
 document.querySelectorAll("[data-range]").forEach(b => b.addEventListener("click", () => { range = +b.dataset.range; localStorage.setItem("mk-range", range); render(); }));
