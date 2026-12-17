@@ -4,7 +4,7 @@ All endpoints were tested on **17 Dec 2026**. "Script" is the collector in `coll
 
 | # | Source | Endpoint | Licence / credit | Cadence | History | Script | Status 17 Dec 2026 |
 |---|---|---|---|---|---|---|---|
-| 1 | **Smart Nicosia camera counts**, City of Nicosia (vendor: Nokia IOC / video analytics) | `https://nokia.smartnicosia.eu/backend/openapi/getTrafficReports?va_ids=[]&group_by=stream&start_date=<ms>&end_date=<ms>` · camera list `/analytics` · docs `/api-docs/` | No terms stated. Credit: "Source: Smart Nicosia, City of Nicosia" | hourly | from Aug 2023 | `smartnicosia.py` | ✅ (outage 22 Oct 14:00 – 9 Nov 2026 11:00; cam 83 silent since) |
+| 1 | **Smart Nicosia camera counts**, City of Nicosia (vendor: Nokia IOC / video analytics) | `https://nokia.smartnicosia.eu/backend/openapi/getTrafficReports?va_ids=[]&group_by=stream&start_date=<ms>&end_date=<ms>` · camera list `/analytics` · docs `/api-docs/` | Declared Open Data by the Municipality ("available to the community for reuse": https://smartnicosia.eu/el/command-and-control-room); no specific licence named. Credit: "Source: Smart Nicosia, City of Nicosia" | hourly | from Aug 2023 | `smartnicosia.py` | ✅ (outage 22 Oct 14:00 – 9 Nov 2026 11:00; cam 83 silent since) |
 | 2 | **Bus positions (GTFS-RT)**, Public Works / Cyprus National Access Point | `http://20.19.98.194:8328/Api/api/gtfs-realtime` | CC BY 4.0 | ~30 s | none: we record | `live_poller.py`, `bus_traversals.py` | ✅ 310 vehicles island-wide, ~25 near Makariou |
 | 3 | **Bus timetable (GTFS, NPT Nicosia)** | `https://www.motionbuscard.org.cy/opendata/downloadfile?file=GTFS%5C9_google_transit.zip&rel=True` | CC BY 4.0 | daily | current feed | `context.py` (routes) | ✅ |
 | 4 | **Bluetooth journey times**, Public Works | `https://www.traffic4cyprus.org.cy/swarco3/api/Data/PredefinedLocationDataPublication` (pair definitions: `PredefinedLocationPublication`, sites: `BTMeasurementSiteTablePublication`) | CC BY 4.0 | ~5 min snapshot | none: we record | `live_poller.py` | ✅ 330 pairs; Makariou south both ways |
@@ -13,7 +13,7 @@ All endpoints were tested on **17 Dec 2026**. "Script" is the collector in `coll
 | 7 | Public Works loop detectors | `https://www.traffic4cyprus.org.cy/swarco3/api/Data/MeasuredDataPublication` · site list `.../TrafficMeasurementSiteTablePublication` · `fixcyprus.cy/.../its_sensors/Traffic_Detector/` | CC BY 4.0 | live | — | `live_poller.py` (watch) | ⏸ 92 sites listed, no values. Makariou junction = measurement sites 23 (ACC) / 24 (TCC), id 1011. Polled every 5 min; any value is stored in `data/detectors/` |
 | 8 | **nextbike stations** | `https://api.nextbike.net/maps/nextbike-live.json?city=206` (NAP copy: `fixcyprus.cy/.../nextbikestations/`) | CC0 1.0 (stated as `license_id` in nextbike's GBFS feed: `gbfs.nextbike.net/maps/gbfs/v2/nextbike_cy/el/system_information.json`); NAP copy CC BY 4.0 | 5 min | none: we record | `live_poller.py` | ✅ 100 stations, 13 within 700 m |
 | 9 | **Air quality**, Dept. of Labour Inspection | `https://www.airquality.dli.mlsi.gov.cy/all_stations_data_range_PM/{from}/{to}` | CC BY-SA 4.0 | hourly | years | `air_quality.py` | ✅ Nicosia Traffic is ~2 km from Makariou |
-| 10 | Smart Nicosia air sensors AirQ#200–205 | `https://smartnicosia.eu/el/air-quality` (HTML only) | not stated | live | — | not used | ⚠️ none on Makariou |
+| 10 | Smart Nicosia air/noise units AirQ#200–205 | API `getTelemetryRange` (see "Smart Nicosia devices" below) | Declared Open Data (see 1) | hourly | from Jul 2025 | `smartnicosia_iot.py` | ✅ 6 stations; nearest #201 Δημοτικό Θέατρο ~600 m from the trial stretch |
 | 11 | Sensor.Community low-cost sensors | `https://data.sensor.community/airrohr/v1/filter/area=35.164,33.364,1.5` | ODbL | — | — | — | ❌ none within 1.5 km |
 | 12 | **Weather**, Open-Meteo | `archive-api.open-meteo.com/v1/archive`, `api.open-meteo.com/v1/forecast` | CC BY 4.0 | hourly | decades | `weather.py` | ✅ |
 | 13 | **Roadworks / traffic events**, Public Works | `https://www.traffic4cyprus.org.cy/swarco3/api/Data/SituationPublication` | CC BY 4.0 | live | — | `context.py` | ✅ |
@@ -40,14 +40,14 @@ The dashboard shows these under "Sources on standby" (Data quality section).
 
 ## National open-data portal (data.gov.cy): what the Municipality of Nicosia publishes there
 
-Checked 17 Dec 2026: 47 datasets from the Municipality, all CC BY 4.0. They are static lists (announcements and tenders by year, points of interest, municipal car parks and their capacity, cycle paths, commercial streets, squares, parks, transport modes), last modified 16 Jan 2024, plus the live parking feed above, which is broken. **None contains traffic, pedestrian or camera counts.** The Smart Nicosia camera API is a separate system (the Municipality's Smart Nicosia platform, built by Nokia, co-funded under "THALIA 2021-2027") and is not listed on the portal, which is why it carries no licence statement.
+Checked 17 Dec 2026: 47 datasets from the Municipality, all CC BY 4.0. They are static lists (announcements and tenders by year, points of interest, municipal car parks and their capacity, cycle paths, commercial streets, squares, parks, transport modes), last modified 16 Jan 2024, plus the live parking feed above, which is broken. **None contains traffic, pedestrian or camera counts.** The Smart Nicosia camera API is a separate system (the Municipality's Smart Nicosia platform, built by Nokia, co-funded under "THALIA 2021-2027") and is not listed on the portal. Its own site declares the data Open Data for community reuse, without naming a licence.
 
 ## Smart Nicosia devices (added 17 Dec 2026)
 
 The same open API as the camera counts also lists the Municipality's IoT devices
 (`/backend/openapi/getTenantDevices?entityType=TENANT&entityName=CYTA`, 740 devices), with values through
 `getLatestTelemetry` and history through `getTelemetryRange` (at most 1000 records per call without login).
-No login, no stated terms (as for the camera counts). Collected by `collect/smartnicosia_iot.py`.
+No login. Declared Open Data by the Municipality (see source 1); no specific licence named. Collected by `collect/smartnicosia_iot.py`.
 
 | Device type | Count | What it gives | History | Stored in |
 |---|---|---|---|---|

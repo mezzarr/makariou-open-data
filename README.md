@@ -78,6 +78,6 @@ python analysis/scorecard.py --week 2026-W50
 
 ## Credits and licences
 Code: MIT. Data stay under their sources' terms, and every reuse must keep the credit lines:
-"Source: Smart Nicosia, City of Nicosia" · Public Works Department / Cyprus National Access Point (CC BY 4.0) · Department of Labour Inspection (CC BY-SA 4.0) · Open-Meteo (CC BY 4.0) · © OpenStreetMap contributors (ODbL) · nextbike Cyprus (CC0 1.0). Smart Nicosia's open API states no reuse terms and is not listed on the national open-data portal (data.gov.cy), whose Nicosia datasets are CC BY 4.0 but contain no counts. The counts are publicly accessible without login; we republish them with attribution for public-interest monitoring. See DATA_SOURCES.md.
+"Source: Smart Nicosia, City of Nicosia" · Public Works Department / Cyprus National Access Point (CC BY 4.0) · Department of Labour Inspection (CC BY-SA 4.0) · Open-Meteo (CC BY 4.0) · © OpenStreetMap contributors (ODbL) · nextbike Cyprus (CC0 1.0). Smart Nicosia states that the data it produces are Open Data, "available to the community for reuse (research, application development, etc.)" ([smartnicosia.eu, Command and Control Room](https://smartnicosia.eu/el/command-and-control-room)); it names no specific licence, so we credit it on every chart. Its API is not listed on the national open-data portal (data.gov.cy), whose Nicosia datasets are CC BY 4.0 but contain no counts. See DATA_SOURCES.md.
 
 Corrections and contributions are welcome via issues and pull requests.

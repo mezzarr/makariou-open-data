@@ -277,8 +277,8 @@ out geom tags;"""
                  "origin": [LAT0, LON0], "cameras": cams, "bluetooth": bts, "detector": detector, "bikes": bikes,
                  "air": air, "waze_radius_m": 1000,
                  "parking": parking, "parking_lots": lots, "smartsense": smartsense}
-    (CFG / "basemap.json").write_text(json.dumps(basemap, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    (CFG / "locations.json").write_text(json.dumps(locations, ensure_ascii=False, indent=1), encoding="utf-8")
+    (CFG / "basemap.json").write_text(json.dumps(basemap, ensure_ascii=False, separators=(",", ":")), encoding="utf-8", newline="\n")
+    (CFG / "locations.json").write_text(json.dumps(locations, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     npts = sum(len(w_) for cls in roads for w_ in cls)
     print(f"basemap: {sum(len(c) for c in roads)} streets, {npts} points, {(CFG / 'basemap.json').stat().st_size // 1024} KB")
     for c in cams:

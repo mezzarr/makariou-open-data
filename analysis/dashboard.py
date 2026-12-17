@@ -584,7 +584,7 @@ footer a,.how a{color:inherit}
 "use strict";
 const D = JSON.parse(document.getElementById("data").textContent);
 const T = {
- el:{  nav_map:"Χάρτης", mapTitle:"Πού μετράμε", mapSub:"Κάθε κάμερα, αισθητήρας και σταθμός που τροφοδοτεί τη σελίδα. Αγγίξτε ή περάστε το ποντίκι πάνω από ένα σημείο για να δείτε τι μετράει.",
+ el:{  snOpen:"Ανοιχτά Δεδομένα κατά δήλωση του Δήμου· με αναφορά πηγής", nav_map:"Χάρτης", mapTitle:"Πού μετράμε", mapSub:"Κάθε κάμερα, αισθητήρας και σταθμός που τροφοδοτεί τη σελίδα. Αγγίξτε ή περάστε το ποντίκι πάνω από ένα σημείο για να δείτε τι μετράει.",
   mapNear:"Μακαρίου", mapAll:"Όλα τα σημεία",
   lg_cam:"Κάμερα (Smart Nicosia)", lg_camApprox:"Κάμερα, θέση κατά προσέγγιση", lg_standby:"Σε αναμονή / χωρίς δεδομένα", lg_bt:"Αισθητήρας Bluetooth", lg_det:"Μετρητής κυκλοφορίας (βρόχος)",
   lg_air:"Ποιότητα αέρα / θόρυβος", lg_bike:"Σταθμός nextbike", lg_park:"Αισθητήρας θέσης στάθμευσης", lg_trial:"Τμήμα της πιλοτικής (648 μ.)", lg_south:"Μακαρίου νότια (1.314 μ.)", lg_waze:"Ακτίνα 1 χλμ. για Waze",
@@ -646,7 +646,7 @@ const T = {
   neutral:"Το έργο δεν παίρνει θέση για την πιλοτική εφαρμογή και δεν συνδέεται με τον Δήμο Λευκωσίας ή άλλη αρχή. Οι δείκτες ορίστηκαν πριν από την έναρξή της.",
   sources:"Πηγές: Smart Nicosia, Δήμος Λευκωσίας (καταμετρήσεις) · Τμήμα Δημοσίων Έργων / Εθνικό Σημείο Πρόσβασης (θέσεις λεωφορείων, Bluetooth, Waze· CC BY 4.0) · Τμήμα Επιθεώρησης Εργασίας (αέρας· CC BY-SA 4.0) · nextbike · Open-Meteo (CC BY 4.0) · © OpenStreetMap.",
   updated:"Ενημερώθηκε: {d}", sec:"δευτ.", median:"Διάμεσος", n:"Μετρήσεις", none:"Δεν υπάρχουν ακόμη δεδομένα."},
- en:{  nav_map:"Map", mapTitle:"Where we measure", mapSub:"Every camera, sensor and station that feeds this page. Tap or hover over a point to see what it measures.",
+ en:{  snOpen:"Open Data as stated by the Municipality; credited", nav_map:"Map", mapTitle:"Where we measure", mapSub:"Every camera, sensor and station that feeds this page. Tap or hover over a point to see what it measures.",
   mapNear:"Makariou", mapAll:"All points",
   lg_cam:"Camera (Smart Nicosia)", lg_camApprox:"Camera, approximate position", lg_standby:"On standby / no data", lg_bt:"Bluetooth sensor", lg_det:"Traffic counter (loop)",
   lg_air:"Air quality / noise", lg_bike:"nextbike station", lg_park:"Parking-space sensor", lg_trial:"Trial stretch (648 m)", lg_south:"Makariou south (1,314 m)", lg_waze:"1 km radius for Waze",
@@ -723,10 +723,11 @@ const HOL = new Set(D.holidays);
 const ICON = {map: "📍", counts: "📷", times: "⏱️", live: "🚦", air: "🌫️", weather: "🌤️", quality: "🔎", notes: "📝", src: "📚", dl: "⬇️"};
 const GH = "https://github.com/" + D.repo, TREE = GH + "/tree/main/", BLOB = GH + "/blob/main/";
 const LIC = {by: ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"], bysa: ["CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
-  odbl: ["ODbL", "https://www.openstreetmap.org/copyright"], cc0: ["CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"], none: null};
+  odbl: ["ODbL", "https://www.openstreetmap.org/copyright"], cc0: ["CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"], snopen: ["@snOpen", "https://smartnicosia.eu/el/command-and-control-room"], none: null};
+const licTxt = l => l[0][0] === "@" ? t(l[0].slice(1)) : l[0];
 // every source the page uses: provider, where to verify it, licence, our copy, our script
 const SRC = {
-  sn: {el: "Smart Nicosia, Δήμος Λευκωσίας (κάμερες με ανάλυση βίντεο)", en: "Smart Nicosia, City of Nicosia (video-analytics cameras)", url: "https://nokia.smartnicosia.eu/api-docs/", lic: "none",
+  sn: {el: "Smart Nicosia, Δήμος Λευκωσίας (κάμερες με ανάλυση βίντεο)", en: "Smart Nicosia, City of Nicosia (video-analytics cameras)", url: "https://nokia.smartnicosia.eu/api-docs/", lic: "snopen",
        what: {el: "Ωριαίες καταμετρήσεις ανά κάμερα, γραμμή μέτρησης και τύπο", en: "Hourly counts per camera, counting line and type"}, since: "2023-08", every: {el: "ωριαία, λήψη κάθε πρωί", en: "hourly, fetched every morning"},
        data: "data/smartnicosia/hourly", script: "collect/smartnicosia.py"},
   rt: {el: "Θέσεις λεωφορείων GTFS-Realtime, Εθνικό Σημείο Πρόσβασης (Τμήμα Δημοσίων Έργων)", en: "Bus positions GTFS-Realtime, National Access Point (Public Works Department)", url: "https://www.traffic4cyprus.org.cy/", lic: "by",
@@ -761,7 +762,7 @@ function srcLine(p, keys) {
   keys.forEach((k, n) => { const s = SRC[k]; if (n) p.appendChild(document.createTextNode(" · "));
     p.appendChild(link(s[lang], s.url));
     const lic = LIC[s.lic]; p.appendChild(document.createTextNode(" ("));
-    if (lic) p.appendChild(link(lic[0], lic[1])); else p.appendChild(document.createTextNode(t("noLic")));
+    if (lic) p.appendChild(link(licTxt(lic), lic[1])); else p.appendChild(document.createTextNode(t("noLic")));
     p.appendChild(document.createTextNode(", ")); p.appendChild(link(t("ourCopy"), TREE + s.data)); p.appendChild(document.createTextNode(")")); });
   p.appendChild(document.createTextNode(" · ")); p.appendChild(link(t("howCalc"), BLOB + "METHOD.md"));
 }
@@ -772,7 +773,7 @@ function renderSources() {
   Object.values(SRC).forEach(s => { const tr = el("tr");
     const a = el("td"); a.appendChild(link(s[lang], s.url)); tr.appendChild(a);
     tr.appendChild(el("td", null, s.what[lang]));
-    const l = el("td"), lic = LIC[s.lic]; if (lic) l.appendChild(link(lic[0], lic[1])); else l.appendChild(document.createTextNode(t("noLic"))); tr.appendChild(l);
+    const l = el("td"), lic = LIC[s.lic]; if (lic) l.appendChild(link(licTxt(lic), lic[1])); else l.appendChild(document.createTextNode(t("noLic"))); tr.appendChild(l);
     tr.appendChild(el("td", null, s.since ? dfmt(s.since.length === 7 ? s.since + "-01" : s.since, s.since.length === 7 ? {month: "short", year: "numeric"} : {day: "numeric", month: "short", year: "numeric"}) : "–"));
     tr.appendChild(el("td", null, s.every[lang]));
     const c = el("td"); c.appendChild(link(s.data, TREE + s.data)); c.appendChild(el("br")); c.appendChild(link(s.script, BLOB + s.script)); tr.appendChild(c);
