@@ -51,3 +51,5 @@ No video, images, plates or personal data are collected. Camera data are aggrega
 
 ## Change log
 - 2026-12-17: v1 of the method and panel.
+- 2026-12-17 (same day, before publication of any reading): weekday averages leave out Cyprus public holidays, in the scorecard and in `downloads/` alike. Display label of cam 83 corrected to "silent since late Oct 2026" (its weekday data end in ISO week 2026-W43). No indicator definitions changed.
+- 2026-12-17: the live recorder runs on GitHub Actions inside recording windows (weekdays 06:30–22:15, weekends 08:30–17:30, Cyprus time) instead of on an own machine 24/7. All design periods fall inside the windows.

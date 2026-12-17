@@ -11,7 +11,7 @@
  "camera_indicators": [
   {"id": "N_cars_in_lpr",    "group": "Makariou north (trial stretch)", "label": "Cars entering, i-storm LPR camera", "cam_id": 86, "lines": ["Makariou (i-storm) LPR IN"], "measure": "car"},
   {"id": "N_cars_out_lpr",   "group": "Makariou north (trial stretch)", "label": "Cars leaving, i-storm LPR camera", "cam_id": 86, "lines": ["Makariou (i-storm) LPR OUT"], "measure": "car"},
-  {"id": "N_cars_police",    "group": "Makariou north (trial stretch)", "label": "Cars at trial entry, from Police St. (cam 83, silent in Nov 2026)", "cam_id": 83, "lines": ["MK (From Police St.) IN"], "measure": "car"},
+  {"id": "N_cars_police",    "group": "Makariou north (trial stretch)", "label": "Cars at trial entry, from Police St. (cam 83, silent since late Oct 2026)", "cam_id": 83, "lines": ["MK (From Police St.) IN"], "measure": "car"},
   {"id": "N_cars_mid",       "group": "Makariou north (trial stretch)", "label": "Cars, mid-stretch (Beer & Beer, both directions)", "cam_id": 46, "lines": ["MK Beer & Beer IN V", "MK Beer & Beer OUT V"], "measure": "car"},
   {"id": "N_buses_mid",      "group": "Makariou north (trial stretch)", "label": "Buses, mid-stretch (Beer & Beer, both directions)", "cam_id": 46, "lines": ["MK Beer & Beer IN V", "MK Beer & Beer OUT V"], "measure": "bus"},
   {"id": "N_bikes_mid",      "group": "Makariou north (trial stretch)", "label": "Bicycles, mid-stretch (Beer & Beer, both directions)", "cam_id": 46, "lines": ["MK Beer & Beer IN V", "MK Beer & Beer OUT V"], "measure": "bike"},

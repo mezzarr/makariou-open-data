@@ -3,6 +3,8 @@
 An independent, open record of who and what moves along **Archbishop Makarios III Avenue (Makariou), Nicosia**, and the streets around it, built to read the **six-month trial that lets private cars back onto Makariou north** fairly, week by week.
 
 ## Get the data, no code needed
+**📊 Dashboard (phone-friendly, Greek / English): https://mezzarr.github.io/makariou-open-data/**
+
 | I want… | Open this |
 |---|---|
 | **This week's numbers**, in plain words and a chart | [`reports/latest.md`](reports/latest.md) (every Monday) |
@@ -13,7 +15,7 @@ An independent, open record of who and what moves along **Archbishop Makarios II
 
 Both CSV files open directly in Excel or Google Sheets and are refreshed every morning. On a phone, the GitHub page shows them as a searchable table.
 
-> **Στα ελληνικά:** Ανοικτά δεδομένα για τη Λεωφόρο Μακαρίου, για να διαβάζουμε κάθε εβδομάδα την πιλοτική επαναλειτουργία της για ιδιωτικά οχήματα. **Η εβδομαδιαία ανάγνωση:** `reports/latest.md` (κάθε Δευτέρα). **Για Excel:** `downloads/daily.csv` (μία γραμμή ανά ημέρα) και `downloads/weekly.csv` (μία γραμμή ανά εβδομάδα και δείκτη, με σύγκριση με την ίδια εβδομάδα πέρσι). Ανοίξτε το αρχείο και πατήστε «Download raw file». Όλα ενημερώνονται αυτόματα.
+> **Στα ελληνικά:** Ανοικτά δεδομένα για τη Λεωφόρο Μακαρίου, για να διαβάζουμε κάθε εβδομάδα την πιλοτική επαναλειτουργία της για ιδιωτικά οχήματα. **Πίνακας με διαγράμματα:** https://mezzarr.github.io/makariou-open-data/ . **Η εβδομαδιαία ανάγνωση:** `reports/latest.md` (κάθε Δευτέρα). **Για Excel:** `downloads/daily.csv` (μία γραμμή ανά ημέρα) και `downloads/weekly.csv` (μία γραμμή ανά εβδομάδα και δείκτη, με σύγκριση με την ίδια εβδομάδα πέρσι). Ανοίξτε το αρχείο και πατήστε «Download raw file». Όλα ενημερώνονται αυτόματα.
 
 **Method, definitions, rules:** [`METHOD.md`](METHOD.md) · **Every source, endpoint and licence:** [`DATA_SOURCES.md`](DATA_SOURCES.md)
 
@@ -49,7 +51,7 @@ Because cars are allowed only in that window, every week carries a **built-in co
 ## Layout
 ```
 collect/      one script per source (+ live_poller.py for the 30 s / 5 min feeds)
-analysis/     scorecard.py: the weekly report · downloads.py: the Excel-ready summaries
+analysis/     scorecard.py: the weekly report · downloads.py: the Excel-ready summaries · dashboard.py: the public page
 downloads/    daily.csv and weekly.csv (Excel-ready, refreshed daily)
 config/       corridor.json (Makariou centreline from OSM) · panel.json (the fixed indicators)
 data/         the data, CSV (camera counts as monthly .csv.gz), one folder per source
@@ -63,6 +65,7 @@ Everything runs on **GitHub Actions** (free for public repositories). No server,
 - **Every morning (05:20 Cyprus time in winter):** re-collect the last 7 days of camera counts, air quality, weather and context, then rebuild `downloads/`.
 - **Live recorder:** bus positions every 30 s and Bluetooth, Waze and nextbike every 5 min, recorded in back-to-back runs of ~5.5 h on weekdays 06:30–22:15 and weekends 08:30–17:30. These sources keep no history, so whatever is not recorded is lost. See [`.github/workflows/recorder.yml`](.github/workflows/recorder.yml).
 - **Mondays, 09:00:** the weekly scorecard.
+- **Every morning, after the collection:** the dashboard is rebuilt and published to GitHub Pages ([`.github/workflows/pages.yml`](.github/workflows/pages.yml)).
 
 If GitHub ever stops the recorder, the same script runs on any always-on machine: [`poller/README.md`](poller/README.md).
 
