@@ -63,3 +63,8 @@ No video, images, plates or personal data are collected. Camera data are aggrega
   - Noise: energy average in dB, from 1 May 2026 only, because every unit shows a step in Mar–May 2026.
   - Smart Nicosia NO2/PM10 are not used: summer 2025 NO2 read 46–53 ug/m3 against 9–14 at the DLI station, Kyriakou Matsi NO2 read ~4 for Jun–Oct 2026, and PM10 steps in May 2026.
   - The camera-outage band is now drawn only on camera-based charts.
+- 2026-12-17: Parking "occupancy by hour of day" on the dashboard.
+  - Each hour's mean occupancy per zone, for Mon–Fri (excluding holidays), Saturday or Sunday.
+  - Compares the last 8 complete weeks with the 8 weeks before and with the same 8 weeks a year earlier (52 weeks back, so the weekdays match).
+  - An hour needs at least 3 days with data.
+  - Rebuilt every morning after the daily collection.

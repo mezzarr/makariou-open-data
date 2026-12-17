@@ -86,10 +86,19 @@ def _period_values(hourly: pd.DataFrame, value_col: str, energy=False) -> pd.Dat
     return pd.concat(out, ignore_index=True)
 
 
-def parking_daily() -> pd.DataFrame:
+_HOURLY = None
+
+
+def parking_hourly():
+    """Hourly occupancy (%) per zone, local time -> (DataFrame indexed by hour, columns N150/N300/S300; members per zone).
+    Cached: downloads.py and dashboard.py both use it."""
+    global _HOURLY
+    if _HOURLY is not None:
+        return _HOURLY
     files = sorted((DATA / "smartnicosia" / "parking_events").glob("*.csv.gz"))
     if not files:
-        return pd.DataFrame()
+        _HOURLY = (pd.DataFrame(), {})
+        return _HOURLY
     zones = parking_zones()
     ev = pd.concat([pd.read_csv(f, usecols=["ts_local", "sensor", "status"]) for f in files], ignore_index=True)
     ev = ev[ev.sensor.isin(zones)]
@@ -117,12 +126,19 @@ def parking_daily() -> pd.DataFrame:
         sums[z][has] += hourly[has]
         cnts[z][has] += 1
     hours = pd.to_datetime(grid[::12], unit="s")
+    occ = pd.DataFrame({z: np.where(cnts[z] >= max(1, members[z] / 3), sums[z] / np.maximum(cnts[z], 1) * 100, np.nan)
+                        for z in ZONES if members[z]}, index=hours)
+    _HOURLY = (occ, members)
+    return _HOURLY
+
+
+def parking_daily() -> pd.DataFrame:
+    occ, members = parking_hourly()
     rows = []
     for z, label in ZONES.items():
-        if not members[z]:
+        if z not in occ:
             continue
-        occ = np.where(cnts[z] >= max(1, members[z] / 3), sums[z] / np.maximum(cnts[z], 1) * 100, np.nan)
-        d = _period_values(pd.DataFrame({"ts": hours, "occ": occ}), "occ")
+        d = _period_values(pd.DataFrame({"ts": occ.index, "occ": occ[z].to_numpy()}), "occ")
         rows.append(d.assign(measure=label, group=PARK_GROUP, sensors=members[z]))
     return pd.concat(rows, ignore_index=True) if rows else pd.DataFrame()
 

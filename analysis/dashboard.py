@@ -20,6 +20,7 @@ import os
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -186,6 +187,31 @@ def main():
         m = f"Parking occupancy, {key} (%)"
         if (wk.measure == m).any():
             parking.append(dict(wk_series(m), el=el_, en=key[0].upper() + key[1:], sensors=nz.get(z, 0)))
+    # hourly profile (Mon-Fri excl. holidays / Saturday / Sunday), complete days only, for three periods
+    park_profile = {}
+    occ, _ = _iot.parking_hourly()
+    if len(occ):
+        p_today = pd.Timestamp(dt.datetime.now(TZ).date())
+        occ = occ[occ.index < p_today]
+        end = p_today - pd.Timedelta(days=1)
+        periods = {"w8": (p_today - pd.Timedelta(weeks=8), p_today), "p8": (p_today - pd.Timedelta(weeks=16), p_today - pd.Timedelta(weeks=8)),
+                   "w8ly": (p_today - pd.Timedelta(weeks=60), p_today - pd.Timedelta(weeks=52))}
+        dts = pd.Series(occ.index.date, index=occ.index)
+        kind = np.where(occ.index.dayofweek == 5, "sat", np.where(occ.index.dayofweek == 6, "sun",
+                        np.where(dts.isin(hol).to_numpy(), "hol", "wd")))
+        for pk, (a, b) in periods.items():
+            sel = (occ.index >= a) & (occ.index < b)
+            prof = {}
+            for z in occ.columns:
+                prof[z] = {}
+                for kd in ("wd", "sat", "sun"):
+                    x = occ.loc[sel & (kind == kd), z]
+                    g = x.groupby(x.index.hour).agg(["mean", "count"])
+                    prof[z][kd] = [None if (h not in g.index or g.loc[h, "count"] < 3) else round(float(g.loc[h, "mean"]), 1) for h in range(24)]
+            park_profile[pk] = {"from": str(a.date()), "to": str((b - pd.Timedelta(days=1)).date()), "zones": prof}
+    zone_name = {z: (el_, key[0].upper() + key[1:]) for key, (el_, z) in PARK_EL.items()}
+    park_profile = {"periods": park_profile, "zones": [{"z": z, "el": zone_name[z][0], "en": zone_name[z][1], "sensors": nz.get(z, 0)} for z in ("N150", "N300", "S300") if z in nz]}
+
     noise = []
     for m in sorted(wk.measure[wk.measure.str.startswith("Noise, Smart Nicosia")].unique()):
         sid = m.split()[3]
@@ -369,7 +395,7 @@ def main():
     data = {"generated": now.strftime("%Y-%m-%d %H:%M"), "last_week": last_week, "today": today.isoformat(),
             "trial_start": panel.get("trial", {}).get("start_date"), "repo": REPO,
             "holidays": sorted(d_.isoformat() for d_ in hol if d_ >= first),
-            "weeks": weeks, "groups": groups, "air": air, "parking": parking, "noise": noise, "weather": weather, "comp": comp,
+            "weeks": weeks, "groups": groups, "air": air, "parking": parking, "park_profile": park_profile, "noise": noise, "weather": weather, "comp": comp,
             "days": [d_.isoformat() for d_ in days], "times": times, "waze": waze, "bike": bike, "rec": rec,
             "live_tiles": live_tiles, "centre": [35.16456, 33.36394], "waze_km": WAZE_KM, "notes": notes, "gaps": gaps, "roadworks": roadworks, "tiles": TILES, "standby": standby, "map": mapd}
     SITE.mkdir(exist_ok=True)
@@ -555,6 +581,9 @@ footer a,.how a{color:inherit}
 <p class="sub" data-t="parkSub"></p>
 <p class="src" id="src-parking"></p>
 <div class="grid" id="parking"></div>
+<h3 class="group" data-t="profTitle"></h3>
+<p class="sub" data-t="profSub"></p>
+<div id="parkprof"></div>
 </section>
 
 <section class="sec" data-sec="times" id="s-times">
@@ -627,7 +656,10 @@ footer a,.how a{color:inherit}
 "use strict";
 const D = JSON.parse(document.getElementById("data").textContent);
 const T = {
- el:{  parkTitle:"Στάθμευση γύρω από τη Μακαρίου", parkSub:"Πόσο γεμάτες είναι οι θέσεις στάθμευσης στον δρόμο, από τους αισθητήρες του Δήμου. Ποσοστό του χρόνου που οι θέσεις ήταν κατειλημμένες, 09:00–17:00, από το 2024.",
+ el:{  profTitle:"Πληρότητα ανά ώρα της ημέρας", profSub:"Μέσο ποσοστό θέσεων κατειλημμένων για κάθε ώρα. Σύγκριση των τελευταίων 8 εβδομάδων με τις 8 προηγούμενες και με τις ίδιες 8 εβδομάδες πέρσι. Επιλέξτε Δευτέρα–Παρασκευή (χωρίς αργίες), Σάββατο ή Κυριακή. Ενημερώνεται κάθε πρωί.",
+  prof_w8:"Τελευταίες 8 εβδομάδες", prof_p8:"Προηγούμενες 8 εβδομάδες", prof_w8ly:"Ίδιες 8 εβδομάδες πέρσι",
+  d_wd:"Δευτ.–Παρ.", d_sat:"Σάββατο", d_sun:"Κυριακή", hour:"Ώρα",
+  parkTitle:"Στάθμευση γύρω από τη Μακαρίου", parkSub:"Πόσο γεμάτες είναι οι θέσεις στάθμευσης στον δρόμο, από τους αισθητήρες του Δήμου. Ποσοστό του χρόνου που οι θέσεις ήταν κατειλημμένες, 09:00–17:00, από το 2024.",
   parkMeta:"{n} αισθητήρες θέσεων · ποσοστό χρόνου κατειλημμένες", nav_parking:"Στάθμευση",
   noiseTitle:"Θόρυβος στο κέντρο (μονάδες Smart Nicosia)", noiseSub:"Μέσος θόρυβος 09:00–17:00 (ενεργειακός μέσος όρος, dB). Μόνο από τον Μάιο 2026: οι αισθητήρες άλλαξαν ή βαθμονομήθηκαν τον Μάρτιο–Μάιο 2026 και οι παλαιότερες τιμές δεν συγκρίνονται. Οι ίδιες μονάδες μετρούν NO₂ και σωματίδια, αλλά οι τιμές τους δεν είναι αξιόπιστες (π.χ. το καλοκαίρι 2025 έδειχναν 3–4 φορές πάνω από τον επίσημο σταθμό) και δεν εμφανίζονται· τα ακατέργαστα δεδομένα είναι στο αποθετήριο.",
   noiseCard:"Θόρυβος, {s}", noiseMeta:"Μονάδα Smart Nicosia {id} · dB",
@@ -693,7 +725,10 @@ const T = {
   neutral:"Το έργο δεν παίρνει θέση για την πιλοτική εφαρμογή και δεν συνδέεται με τον Δήμο Λευκωσίας ή άλλη αρχή. Οι δείκτες ορίστηκαν πριν από την έναρξή της.",
   sources:"Πηγές: Smart Nicosia, Δήμος Λευκωσίας (καταμετρήσεις) · Τμήμα Δημοσίων Έργων / Εθνικό Σημείο Πρόσβασης (θέσεις λεωφορείων, Bluetooth, Waze· CC BY 4.0) · Τμήμα Επιθεώρησης Εργασίας (αέρας· CC BY-SA 4.0) · nextbike · Open-Meteo (CC BY 4.0) · © OpenStreetMap.",
   updated:"Ενημερώθηκε: {d}", sec:"δευτ.", median:"Διάμεσος", n:"Μετρήσεις", none:"Δεν υπάρχουν ακόμη δεδομένα."},
- en:{  parkTitle:"Parking around Makariou", parkSub:"How full on-street parking spaces are, from the Municipality's sensors. Share of time the spaces were occupied, 09:00–17:00, since 2024.",
+ en:{  profTitle:"Occupancy by hour of day", profSub:"Average share of spaces occupied in each hour. The last 8 weeks compared with the 8 weeks before and with the same 8 weeks last year. Choose Monday–Friday (excluding holidays), Saturday or Sunday. Updated every morning.",
+  prof_w8:"Last 8 weeks", prof_p8:"Previous 8 weeks", prof_w8ly:"Same 8 weeks last year",
+  d_wd:"Mon–Fri", d_sat:"Saturday", d_sun:"Sunday", hour:"Hour",
+  parkTitle:"Parking around Makariou", parkSub:"How full on-street parking spaces are, from the Municipality's sensors. Share of time the spaces were occupied, 09:00–17:00, since 2024.",
   parkMeta:"{n} space sensors · share of time occupied", nav_parking:"Parking",
   noiseTitle:"Noise in the centre (Smart Nicosia units)", noiseSub:"Average noise 09:00–17:00 (energy average, dB). From May 2026 only: the sensors were replaced or recalibrated in March–May 2026 and earlier values are not comparable. The same units measure NO₂ and particles, but their readings are not reliable (in summer 2025 they read 3–4 times the official station) and are not shown; the raw data are in the repository.",
   noiseCard:"Noise, {s}", noiseMeta:"Smart Nicosia unit {id} · dB",
@@ -883,7 +918,8 @@ function chart(card, seriesList, opts) {
   }
   // x ticks
   const ticks = [];
-  if (A.daily) { const every = Math.max(1, Math.ceil(xs.length / 6)); xs.forEach((i, k) => { if (k % every === 0) ticks.push([i, dfmt(A.date(i))]); }); }
+  if (A.hourly) { xs.forEach(i => { if (i % 3 === 0) ticks.push([i, String(i).padStart(2, "0") + ":00"]); }); }
+  else if (A.daily) { const every = Math.max(1, Math.ceil(xs.length / 6)); xs.forEach((i, k) => { if (k % every === 0) ticks.push([i, dfmt(A.date(i))]); }); }
   else { const every = xs.length > 80 ? 6 : xs.length > 30 ? 3 : 1; let lastM = null;
     xs.forEach(i => { const d = new Date(A.date(i) + "T12:00:00"), mk = d.getFullYear() * 12 + d.getMonth();
       if (mk !== lastM) { if (lastM !== null && mk % every === 0) ticks.push([i, d.toLocaleDateString(loc(), {month: "short", year: "2-digit"})]); lastM = mk; } }); }
@@ -893,7 +929,7 @@ function chart(card, seriesList, opts) {
     svg.appendChild(sv("line", {x1: X(A.trial), x2: X(A.trial), y1: m.t, y2: m.t + ph, stroke: "var(--ink2)", "stroke-width": 1.5, "stroke-dasharray": "6 4"}));
     const tx = sv("text", {x: X(A.trial) + 4, y: m.t + 10, class: "tick"}); tx.textContent = t("trialline"); svg.appendChild(tx);
   }
-  const fewPoints = xs.length <= 45;
+  const fewPoints = xs.length <= 45 && !A.hourly;   // hourly profiles: plain lines
   seriesList.slice().reverse().forEach(s => {
     let d = "", pen = false;
     xs.forEach(i => { const v = s.vals[i]; if (v == null) { if (!s.connect) pen = false; return; } d += (pen ? "L" : "M") + X(i).toFixed(1) + "," + Y(v).toFixed(1); pen = true; });
@@ -1050,6 +1086,29 @@ function renderParking() {
   const box = document.getElementById("parking"); if (!box) return; box.replaceChildren();
   if (!D.parking || !D.parking.length) { box.appendChild(el("p", {class: "empty"}, t("none"))); return; }
   D.parking.forEach(p => controlCard(box, p[lang], t("parkMeta", {n: p.sensors}), p.wd, p.we, p.ev, p.days, "%", 0, false));
+}
+let profDay = localStorage.getItem("mk-parkday") || "wd";
+function renderParkProfile() {
+  const box = document.getElementById("parkprof"); if (!box) return; box.replaceChildren();
+  const P = D.park_profile; if (!P || !P.periods || !P.periods.w8) { box.appendChild(el("p", {class: "empty"}, t("none"))); return; }
+  const PER = [["w8", "var(--s1)"], ["p8", "var(--s2)"], ["w8ly", "var(--ly)"]].filter(([k]) => P.periods[k]);
+  const f = d => dfmt(d, {day: "numeric", month: "short", year: "numeric"});
+  const bar = el("div", {class: "mapbar"}); box.appendChild(bar);
+  const lg = el("div", {class: "meta"}); bar.appendChild(lg);
+  PER.forEach(([k]) => lg.appendChild(el("div", null, t("prof_" + k) + ": " + f(P.periods[k].from) + " – " + f(P.periods[k].to))));
+  const tg = el("div", {class: "range", role: "group", "aria-label": t("profTitle")}); bar.appendChild(tg);
+  [["wd", t("d_wd")], ["sat", t("d_sat")], ["sun", t("d_sun")]].forEach(([k, txt]) => { const b = el("button", {"aria-pressed": profDay === k}, txt);
+    b.addEventListener("click", () => { profDay = k; localStorage.setItem("mk-parkday", k); renderParkProfile(); }); tg.appendChild(b); });
+  const grid = el("div", {class: "grid"}); box.appendChild(grid);
+  const hh = i => String(i).padStart(2, "0") + ":00–" + String(i + 1).padStart(2, "0") + ":00";
+  const A = {lo: 0, hi: 23, hourly: true, date: i => i, head: hh, gap: () => false, note: () => null, trial: -1};
+  P.zones.forEach(zn => {
+    const c = card(grid, zn[lang], t("parkMeta", {n: zn.sensors}) + " · " + t("d_" + profDay));
+    const ss = PER.map(([k, col]) => ({name: t("prof_" + k), color: col, vals: (P.periods[k].zones[zn.z] || {})[profDay] || [], unit: "%", digits: 0}));
+    c.appendChild(miniLegend(ss.map(s => [s.name, s.color])));
+    c.appendChild(chart(c, ss, {axis: A, aria: zn[lang] + " · " + t("profTitle") + " · " + t("d_" + profDay), ymax: 100}));
+    const rows = []; for (let i = 0; i < 24; i++) rows.push([hh(i), ...ss.map(s => num(s.vals[i], 0))]);
+    c.appendChild(tableView([t("hour"), ...ss.map(s => s.name)], rows)); });
 }
 function renderNoise() {
   const box = document.getElementById("noise"); if (!box) return; box.replaceChildren();
@@ -1264,7 +1323,7 @@ function render() {
   [["dl1", base + "/raw/main/downloads/daily.csv"], ["dl2", base + "/raw/main/downloads/weekly.csv"], ["dl3", base + "/blob/main/reports/latest.md"], ["dl4", base + "#readme"]]
     .forEach(([k, h]) => dl.appendChild(el("a", {href: h}, t(k))));
   document.getElementById("updated").textContent = t("updated", {d: D.generated});
-  renderSources(); renderTiles(); renderMap(); renderCounts(); renderParking(); renderTimes(); renderLive(); renderAir(); renderNoise(); renderWeather(); renderQuality(); renderNotes();
+  renderSources(); renderTiles(); renderMap(); renderCounts(); renderParking(); renderParkProfile(); renderTimes(); renderLive(); renderAir(); renderNoise(); renderWeather(); renderQuality(); renderNotes();
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("mk-lang", lang); render(); }));
 document.querySelectorAll("[data-range]").forEach(b => b.addEventListener("click", () => { range = +b.dataset.range; localStorage.setItem("mk-range", range); render(); }));
