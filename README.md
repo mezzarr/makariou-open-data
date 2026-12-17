@@ -42,7 +42,7 @@ Because cars are allowed only in that window, every week carries a **built-in co
 
 ## Gaps in the open data
 - **Camera 83, "MK (From Police St.)"**: the camera at the trial's entry point. It reported nothing in Nov–Dec 2026.
-- **Public Works loop detector 2059 on Makariou**: listed on the National Access Point, but it publishes no values.
+- **Public Works loop detector at the Makariou junction (sites 23/24, id 1011)**: listed on the National Access Point, but it publishes no values. The recorder polls it every 5 minutes and stores any value that appears.
 - **A Bluetooth sensor pair along the trial stretch itself** (7098 Lykavitou ↔ 1014 Makariou/Evagorou): sensors exist at both ends, but no pair between them is published.
 - **Air quality on the avenue**: the nearest official station is ~2 km away. A low-cost sensor on a balcony on Makariou north would fill this.
 - **The impact studies** the council's decision relied on.
@@ -78,6 +78,6 @@ python analysis/scorecard.py --week 2026-W50
 
 ## Credits and licences
 Code: MIT. Data stay under their sources' terms, and every reuse must keep the credit lines:
-"Source: Smart Nicosia, City of Nicosia" · Public Works Department / Cyprus National Access Point (CC BY 4.0) · Department of Labour Inspection (CC BY-SA 4.0) · Open-Meteo (CC BY 4.0) · © OpenStreetMap contributors (ODbL) · nextbike Cyprus. Smart Nicosia's open API states no reuse terms. The counts are publicly accessible without login; we republish them with attribution for public-interest monitoring. See DATA_SOURCES.md.
+"Source: Smart Nicosia, City of Nicosia" · Public Works Department / Cyprus National Access Point (CC BY 4.0) · Department of Labour Inspection (CC BY-SA 4.0) · Open-Meteo (CC BY 4.0) · © OpenStreetMap contributors (ODbL) · nextbike Cyprus (CC0 1.0). Smart Nicosia's open API states no reuse terms and is not listed on the national open-data portal (data.gov.cy), whose Nicosia datasets are CC BY 4.0 but contain no counts. The counts are publicly accessible without login; we republish them with attribution for public-interest monitoring. See DATA_SOURCES.md.
 
 Corrections and contributions are welcome via issues and pull requests.

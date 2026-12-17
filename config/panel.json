@@ -265,5 +265,12 @@
       "nicosia_traffic": "Nicosia Traffic station (~2 km SW, city reference)",
       "nicosia_residential": "Nicosia Residential station (background)"
     }
+  },
+  "bluetooth_pairs_watch": {
+    "7098->1014": "Makariou north (trial stretch), northbound (Lykavitou -> Makariou/Evagorou)",
+    "1014->7098": "Makariou north (trial stretch), southbound (Makariou/Evagorou -> Lykavitou)"
+  },
+  "watch_cameras": {
+    "121": "Archiepiskopou Makariou 2_LPR_Outbound (new 10 Nov 2026; location not documented, not used in indicators)"
   }
 }

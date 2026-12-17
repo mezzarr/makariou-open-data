@@ -10,8 +10,8 @@ All endpoints were tested on **17 Dec 2026**. "Script" is the collector in `coll
 | 4 | **Bluetooth journey times**, Public Works | `https://www.traffic4cyprus.org.cy/swarco3/api/Data/PredefinedLocationDataPublication` (pair definitions: `PredefinedLocationPublication`, sites: `BTMeasurementSiteTablePublication`) | CC BY 4.0 | ~5 min snapshot | none: we record | `live_poller.py` | ✅ 330 pairs; Makariou south both ways |
 | 5 | **Waze alerts**, via the NAP | `https://fixcyprus.cy/gnosis/open/api/nap/datasets/waze_alerts/` (DATEX II) | CC BY 4.0 | live | none: we record | `live_poller.py` | ✅ |
 | 6 | Waze traffic (jams with speeds) | `https://fixcyprus.cy/gnosis/open/api/nap/datasets/waze_traffic/` | CC BY 4.0 | live | — | not yet | ❌ HTTP 503 |
-| 7 | Public Works loop detectors | `https://www.traffic4cyprus.org.cy/swarco3/api/Data/MeasuredDataPublication` · site list `.../TrafficMeasurementSiteTablePublication` · `fixcyprus.cy/.../its_sensors/Traffic_Detector/` | CC BY 4.0 | live | — | not used | ❌ 92 sites listed, no values (Makariou = site 1011 / detector 2059) |
-| 8 | **nextbike stations** | `https://api.nextbike.net/maps/nextbike-live.json?city=206` (NAP copy: `fixcyprus.cy/.../nextbikestations/`) | nextbike terms; NAP copy CC BY 4.0 | 5 min | none: we record | `live_poller.py` | ✅ 100 stations, 13 within 700 m |
+| 7 | Public Works loop detectors | `https://www.traffic4cyprus.org.cy/swarco3/api/Data/MeasuredDataPublication` · site list `.../TrafficMeasurementSiteTablePublication` · `fixcyprus.cy/.../its_sensors/Traffic_Detector/` | CC BY 4.0 | live | — | `live_poller.py` (watch) | ⏸ 92 sites listed, no values. Makariou junction = measurement sites 23 (ACC) / 24 (TCC), id 1011. Polled every 5 min; any value is stored in `data/detectors/` |
+| 8 | **nextbike stations** | `https://api.nextbike.net/maps/nextbike-live.json?city=206` (NAP copy: `fixcyprus.cy/.../nextbikestations/`) | CC0 1.0 (stated as `license_id` in nextbike's GBFS feed: `gbfs.nextbike.net/maps/gbfs/v2/nextbike_cy/el/system_information.json`); NAP copy CC BY 4.0 | 5 min | none: we record | `live_poller.py` | ✅ 100 stations, 13 within 700 m |
 | 9 | **Air quality**, Dept. of Labour Inspection | `https://www.airquality.dli.mlsi.gov.cy/all_stations_data_range_PM/{from}/{to}` | CC BY-SA 4.0 | hourly | years | `air_quality.py` | ✅ Nicosia Traffic is ~2 km from Makariou |
 | 10 | Smart Nicosia air sensors AirQ#200–205 | `https://smartnicosia.eu/el/air-quality` (HTML only) | not stated | live | — | not used | ⚠️ none on Makariou |
 | 11 | Sensor.Community low-cost sensors | `https://data.sensor.community/airrohr/v1/filter/area=35.164,33.364,1.5` | ODbL | — | — | — | ❌ none within 1.5 km |
@@ -25,3 +25,19 @@ All endpoints were tested on **17 Dec 2026**. "Script" is the collector in `coll
 - **Smart Nicosia `getTrafficReports`**: `va_ids` must be a JSON array (`[]` = all cameras). `group_by` accepts `hour` (sums across cameras), `day` or `stream` (per camera › line › object type › direction). Times are bucketed in local Cyprus time, and the window end is inclusive.
 - **GTFS-RT** is plain HTTP on a bare IP: fetch it server-side.
 - **The air-quality range endpoint** accepts `YYYY-MM-DD HH:MM` bounds. We request 7 days at a time.
+
+## On standby (checked automatically every day, `collect/context.py watch` → `data/context/watch.csv`)
+
+The dashboard shows these under "Sources on standby" (Data quality section).
+
+| Source | What it would give | Status on 17 Dec 2026 |
+|---|---|---|
+| Smart Nicosia camera 83 (trial entrance from Police St) | Cars entering the trial stretch | Silent since 22 Oct 2026. It is in the panel; the hourly collection takes all cameras, so its chart fills itself if it returns. |
+| Smart Nicosia camera 121 "Archiepiskopou Makariou 2_LPR_Outbound" | Cars at an unpublished point on Makariou | Sending data since 10 Nov 2026. Stored, but not in the indicators until its location is known. |
+| Public Works loop detector, Makariou junction (sites 23/24, id 1011) | Vehicles at the junction ~150 m south of the stretch | Listed, no values. |
+| Bluetooth pair 7098 ↔ 1014 | Car journey time on the trial stretch itself | Not published (328 pairs listed, none on the stretch). |
+| data.gov.cy "Current availability of parking spaces, Municipality of Nicosia" (CC BY 4.0, 4 municipal car parks, live XML) | Car-park occupancy | Broken: `nicosia.org.cy/el-GR/rss/parkingspaces/` redirects to the Municipality home page. |
+
+## National open-data portal (data.gov.cy): what the Municipality of Nicosia publishes there
+
+Checked 17 Dec 2026: 47 datasets from the Municipality, all CC BY 4.0. They are static lists (announcements and tenders by year, points of interest, municipal car parks and their capacity, cycle paths, commercial streets, squares, parks, transport modes), last modified 16 Jan 2024, plus the live parking feed above, which is broken. **None contains traffic, pedestrian or camera counts.** The Smart Nicosia camera API is a separate system (the Municipality's Smart Nicosia platform, built by Nokia, co-funded under "THALIA 2021-2027") and is not listed on the portal, which is why it carries no licence statement.

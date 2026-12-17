@@ -33,6 +33,11 @@ GTFS_RT = "http://20.19.98.194:8328/Api/api/gtfs-realtime"
 BT_DATA = "https://www.traffic4cyprus.org.cy/swarco3/api/Data/PredefinedLocationDataPublication"
 WAZE = "https://fixcyprus.cy/gnosis/open/api/nap/datasets/waze_alerts/"
 NEXTBIKE = "https://api.nextbike.net/maps/nextbike-live.json?city=206"
+DETECTORS = "https://www.traffic4cyprus.org.cy/swarco3/api/Data/MeasuredDataPublication"
+# Public Works loop detector on Makariou (junction 1011, 35.16346, 33.36485, ~140 m south of the trial
+# stretch): measurement sites 23 "Makariou (ACC)" and 24 "Makariou (TCC)" in the site table.
+# On 17 Dec 2026 the feed lists 92 sites and publishes no values; we record any that appear.
+DETECTOR_SITES = {"23": "Makariou (ACC)", "24": "Makariou (TCC)"}
 
 # Bluetooth sensor sites within ~1.5 km of the corridor (see METHOD.md)
 BT_SITES = {"1003", "1011", "1012", "1014", "7098", "7099", "7100", "1400", "1008", "1013"}
@@ -130,6 +135,35 @@ def poll_bt():
     return n
 
 
+# ------------------------------------------------------------------ loop detectors (dormant watch)
+def poll_detectors():
+    """Store every numeric value published for the Makariou detector; return how many numeric values
+    the whole feed carries (0 = the feed is still empty)."""
+    root = ET.fromstring(S.get(DETECTORS, timeout=60).content)
+    tag = lambda e: e.tag.split("}")[-1]
+    total = 0
+    now = now_utc()
+    for sm in root.iter():
+        if tag(sm) != "siteMeasurements":
+            continue
+        ref = next((x.get("id") for x in sm.iter() if tag(x) == "measurementSiteReference"), None)
+        when = next((x.text for x in sm.iter() if tag(x) == "measurementTimeDefault"), None)
+        for parent in sm.iter():
+            for leaf in list(parent):
+                if len(leaf) or leaf.text is None:
+                    continue
+                try:
+                    v = float(leaf.text)
+                except ValueError:
+                    continue
+                total += 1
+                if ref in DETECTOR_SITES:
+                    append(DATA / "detectors" / f"{now.astimezone(TZ):%Y-%m}.csv", {
+                        "polled_utc": now.strftime("%Y-%m-%dT%H:%MZ"), "measured": when or "", "site_ref": ref,
+                        "site": DETECTOR_SITES[ref], "quantity": f"{tag(parent)}/{tag(leaf)}", "value": v})
+    return total
+
+
 # ------------------------------------------------------------------ waze
 def poll_waze():
     root = ET.fromstring(S.get(WAZE, timeout=60).content)
@@ -177,7 +211,8 @@ def poll_bike():
     return n
 
 
-JOBS = [("bus", poll_bus, 30), ("bluetooth", poll_bt, 300), ("waze", poll_waze, 300), ("nextbike", poll_bike, 300)]
+JOBS = [("bus", poll_bus, 30), ("bluetooth", poll_bt, 300), ("waze", poll_waze, 300), ("nextbike", poll_bike, 300),
+        ("detectors", poll_detectors, 300)]
 
 
 def main():

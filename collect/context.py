@@ -97,9 +97,57 @@ def gtfs_routes():
     return len(r)
 
 
+def watch():
+    """Daily check of sources that exist but publish nothing usable yet. Appends to data/context/watch.csv.
+    If one starts publishing, the status changes here and on the dashboard ("Sources on standby")."""
+    import xml.etree.ElementTree as ET
+    tag = lambda e: e.tag.split("}")[-1]
+    today = dt.datetime.now(TZ).date().isoformat()
+    rows = []
+
+    def check(item, fn):
+        try:
+            status, detail = fn()
+        except Exception as e:
+            status, detail = "error", f"{type(e).__name__}: {str(e)[:100]}"
+        rows.append({"date": today, "item": item, "status": status, "detail": detail})
+
+    def detector():
+        # Public Works loop detector at the Makariou junction (measurement sites 23 ACC / 24 TCC, id 1011).
+        root = ET.fromstring(S.get("https://www.traffic4cyprus.org.cy/swarco3/api/Data/MeasuredDataPublication", timeout=60).content)
+        sites, total, mk = 0, 0, 0
+        for sm in root.iter():
+            if tag(sm) != "siteMeasurements":
+                continue
+            sites += 1
+            ref = next((x.get("id") for x in sm.iter() if tag(x) == "measurementSiteReference"), None)
+            for leaf in sm.iter():
+                if len(leaf) == 0 and leaf.text and leaf.text.strip().replace(".", "", 1).lstrip("-").isdigit():
+                    total += 1
+                    mk += ref in ("23", "24")
+        return ("publishing" if mk else "no_values"), f"{mk} values for Makariou; {total} numeric values across {sites} listed sites"
+
+    def bt_pair():
+        root = ET.fromstring(S.get("https://www.traffic4cyprus.org.cy/swarco3/api/Data/PredefinedLocationDataPublication", timeout=60).content)
+        names = {x.text for x in root.iter() if tag(x) == "value" and x.text and "->" in x.text}
+        hit = sorted(n for n in names if set(n.split("->")) == {"7098", "1014"})
+        return ("publishing" if hit else "not_listed"), (", ".join(hit) if hit else f"no 7098<->1014 pair among {len(names)} pairs")
+
+    def parking():
+        # data.gov.cy dataset "Current availability of parking spaces, Municipality of Nicosia" (CC BY 4.0)
+        r = S.get("https://www.nicosia.org.cy/el-GR/rss/parkingspaces/", timeout=60)
+        ok = r.ok and "xml" in r.headers.get("content-type", "") and b"<html" not in r.content[:500].lower()
+        return ("publishing" if ok else "broken_link"), (f"XML {len(r.content)} bytes" if ok else f"redirects to {r.url[:60]}")
+
+    check("detector_makariou_1011", detector)
+    check("bt_pair_7098_1014", bt_pair)
+    check("parking_availability_feed", parking)
+    upsert(DATA / "context" / "watch.csv", pd.DataFrame(rows), ["date", "item"])
+    return "; ".join(f"{r['item']}={r['status']}" for r in rows)
+
 if __name__ == "__main__":
     calendar()
-    for name, fn in [("roadworks", roadworks), ("gtfs_routes", gtfs_routes)]:
+    for name, fn in [("roadworks", roadworks), ("gtfs_routes", gtfs_routes), ("watch", watch)]:
         try:
             print(name, fn())
         except Exception as e:

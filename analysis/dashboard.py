@@ -279,12 +279,41 @@ def main():
             roadworks.append({"start": str(r.start)[:10], "end": str(r.end)[:10],
                               "type": str(r.type).split(":")[-1], "km": rnd(r.dist_km, 1)})
 
+    # ---------------- sources on standby (exist, but publish nothing usable yet) ----------------
+    standby = []
+    hourly = sorted((DATA / "smartnicosia" / "hourly").glob("*.csv.gz"), reverse=True)
+    def cam_span(cam):
+        first = last = None
+        for f in hourly:
+            x = pd.read_csv(f, usecols=["hour_local", "cam_id", "people", "bike", "car", "motorcycle", "bus", "truck"])
+            x = x[(x.cam_id == cam) & (x[["people", "bike", "car", "motorcycle", "bus", "truck"]].sum(axis=1) > 0)]
+            if len(x):
+                last = last or str(x.hour_local.max())[:10]
+                first = str(x.hour_local.min())[:10]
+            elif last:
+                break
+        return first, last
+    f83, l83 = cam_span(83)
+    standby.append({"id": "cam83", "status": "active" if l83 and l83 >= (today - dt.timedelta(days=2)).isoformat() else "waiting",
+                    "last": l83, "checked": today.isoformat()})
+    f121, l121 = cam_span(121)
+    standby.append({"id": "cam121", "status": "active" if l121 else "waiting", "first": f121, "last": l121, "checked": today.isoformat()})
+    p = DATA / "context" / "watch.csv"
+    if p.exists():
+        wt = pd.read_csv(p).sort_values("date").groupby("item").tail(1)
+        for item, sid in [("detector_makariou_1011", "detector"), ("bt_pair_7098_1014", "btpair"), ("parking_availability_feed", "parking")]:
+            r = wt[wt.item == item]
+            if len(r):
+                st = r.status.iloc[0]
+                standby.append({"id": sid, "status": "active" if st == "publishing" else ("broken" if st in ("broken_link", "error") else "waiting"),
+                                "checked": str(r.date.iloc[0]), "detail": str(r.detail.iloc[0])})
+
     data = {"generated": now.strftime("%Y-%m-%d %H:%M"), "last_week": last_week, "today": today.isoformat(),
             "trial_start": panel.get("trial", {}).get("start_date"), "repo": REPO,
             "holidays": sorted(d_.isoformat() for d_ in hol if d_ >= first),
             "weeks": weeks, "groups": groups, "air": air, "weather": weather, "comp": comp,
             "days": [d_.isoformat() for d_ in days], "times": times, "waze": waze, "bike": bike, "rec": rec,
-            "live_tiles": live_tiles, "centre": [35.16456, 33.36394], "waze_km": WAZE_KM, "notes": notes, "gaps": gaps, "roadworks": roadworks, "tiles": TILES}
+            "live_tiles": live_tiles, "centre": [35.16456, 33.36394], "waze_km": WAZE_KM, "notes": notes, "gaps": gaps, "roadworks": roadworks, "tiles": TILES, "standby": standby}
     SITE.mkdir(exist_ok=True)
     html = TEMPLATE.replace("/*DATA*/", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     (SITE / "index.html").write_text(html, encoding="utf-8")
@@ -343,6 +372,12 @@ nav a:hover,nav a:focus-visible{filter:brightness(1.12);outline:none}
 .sec h3.group{color:var(--acc)}
 .sec .sub{color:var(--ink)}
 .tile[data-sec]{border-top:4px solid var(--acc)}
+.card.wide{grid-column:1/-1}
+.stat{display:flex;gap:22px;flex-wrap:wrap;padding:10px 0 4px}
+.stat .v{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.stat .u{font-size:13px;color:var(--ink2);font-weight:400}
+.stat .k{font-size:12px;color:var(--ink2)}
+.soon{font-size:12.5px;color:var(--ink2);background:var(--page);border-radius:8px;padding:8px 10px;margin:8px 0 6px}
 .src{font-size:12.5px;color:var(--ink2);margin:-4px 0 12px;line-height:1.6}
 .src a,#srcTable a,.card .meta a{color:var(--acc);text-decoration:underline;text-underline-offset:2px}
 .src b{color:var(--ink);font-weight:600}
@@ -385,6 +420,8 @@ th,td{padding:3px 6px;text-align:right;border-bottom:1px solid var(--grid);white
 th:first-child,td:first-child{text-align:left}
 td.txt{text-align:left;white-space:normal}
 .tablewrap{max-height:260px;overflow:auto}
+.sbt td,.sbt th{white-space:normal;text-align:left;vertical-align:top;font-size:13px;padding:6px}
+.sbt td:last-child,.sbt th:last-child{white-space:nowrap}
 .empty{color:var(--ink2);font-size:13px;padding:10px 0}
 .list{background:var(--surface);border-radius:10px;padding:6px 12px;box-shadow:0 0 0 1px var(--ring);font-size:14px}
 .list p{margin:8px 0}
@@ -500,7 +537,21 @@ footer a,.how a{color:inherit}
 "use strict";
 const D = JSON.parse(document.getElementById("data").textContent);
 const T = {
- el:{  srcLabel:"Πηγή", noLic:"όροι δεν αναφέρονται· με αναφορά πηγής", ourCopy:"το αντίγραφό μας", howCalc:"πώς υπολογίζεται",
+ el:{  sbTitle:"Πηγές σε αναμονή", sbMeta:"Υπάρχουν, αλλά δεν δίνουν ακόμα χρήσιμα δεδομένα. Ελέγχονται αυτόματα κάθε μέρα.", sbSrc:"Πηγή", sbGives:"Τι θα έδινε", sbStatus:"Κατάσταση", sbChecked:"Έλεγχος",
+  sb_cam83:"Κάμερα 83, είσοδος της πιλοτικής από Αστυνομία (Smart Nicosia)", sbg_cam83:"Αυτοκίνητα που μπαίνουν στο τμήμα της πιλοτικής",
+  sbs_cam83_waiting:"Σιωπηλή· τελευταία δεδομένα {last}", sbs_cam83_active:"Στέλνει ξανά δεδομένα (τελευταία {last})",
+  sb_cam121:"Κάμερα 121 «Archiepiskopou Makariou 2 LPR Outbound» (Smart Nicosia, νέα)", sbg_cam121:"Αυτοκίνητα σε σημείο της Μακαρίου που δεν έχει δημοσιευθεί",
+  sbs_cam121_active:"Στέλνει δεδομένα από {first}· εκτός δεικτών μέχρι να γίνει γνωστή η θέση της", sbs_cam121_waiting:"Χωρίς δεδομένα",
+  sb_detector:"Μετρητής κυκλοφορίας (βρόχος) του Τμήματος Δημοσίων Έργων, κόμβος Μακαρίου", sbg_detector:"Οχήματα στον κόμβο, περίπου 150 μ. νότια του τμήματος",
+  sbs_detector_waiting:"Καταχωρισμένος, χωρίς τιμές", sbs_detector_active:"Δημοσιεύει τιμές· αποθηκεύονται",
+  sb_btpair:"Ζεύγος αισθητήρων Bluetooth 7098 ↔ 1014 (στο ίδιο το τμήμα)", sbg_btpair:"Χρόνος διαδρομής αυτοκινήτων μέσα στο τμήμα της πιλοτικής",
+  sbs_btpair_waiting:"Δεν δημοσιεύεται", sbs_btpair_active:"Δημοσιεύεται· καταγράφεται",
+  sb_parking:"Διαθεσιμότητα θέσεων σε 4 δημοτικούς χώρους στάθμευσης (data.gov.cy, CC BY 4.0)", sbg_parking:"Πληρότητα των δημοτικών χώρων στάθμευσης",
+  sbs_parking_broken:"Ο σύνδεσμος δεν λειτουργεί (ανακατευθύνει στην αρχική σελίδα του Δήμου)", sbs_parking_active:"Λειτουργεί",
+  st_waiting:"Σε αναμονή", st_active:"Ενεργή", st_broken:"Δεν λειτουργεί",
+  sbFoot:"Η κάμερα 83 έχει ήδη το διάγραμμά της πιο πάνω και θα γεμίσει μόνη της. Ο μετρητής ελέγχεται κάθε 5 λεπτά όσο τρέχει η καταγραφή και κάθε τιμή αποθηκεύεται από την πρώτη στιγμή. Για τις υπόλοιπες, η κατάσταση εδώ θα αλλάξει μόλις αρχίσουν να δίνουν δεδομένα.",
+  soon:"Η καταγραφή ξεκίνησε στις 17 Δεκ. 2026. Το διάγραμμα εμφανίζεται μόλις υπάρξουν δεδομένα {k} ημερών (μέχρι στιγμής: {n}).", nBus:"Διελεύσεις λεωφορείων", availNow:"Διαθέσιμα ποδήλατα τώρα",
+  srcLabel:"Πηγή", noLic:"όροι δεν αναφέρονται· με αναφορά πηγής", ourCopy:"το αντίγραφό μας", howCalc:"πώς υπολογίζεται",
   srcTitle:"Πηγές και άδειες", srcSub:"Από πού προέρχεται κάθε αριθμός της σελίδας. Οι σύνδεσμοι οδηγούν στον πάροχο, στην άδεια, στο αντίγραφο των δεδομένων μας και στον κώδικα που τα συλλέγει.",
   c_src:"Πηγή", c_what:"Τι δίνει", c_lic:"Άδεια", c_since:"Από", c_every:"Συχνότητα", c_copy:"Δεδομένα και κώδικας", nav_src:"Πηγές", srcAll:"Όλες οι πηγές και οι άδειες ↑",
   camMeta:"Κάμερα {c} · γραμμή μέτρησης: {l} · τύπος: {ty}", busMeta:"Τμήμα {len} μ. κατά μήκος του άξονα (OpenStreetMap) · από θέσεις GTFS-Realtime", btMeta:"Ζεύγος αισθητήρων Bluetooth {p}",
@@ -538,7 +589,21 @@ const T = {
   neutral:"Το έργο δεν παίρνει θέση για την πιλοτική εφαρμογή και δεν συνδέεται με τον Δήμο Λευκωσίας ή άλλη αρχή. Οι δείκτες ορίστηκαν πριν από την έναρξή της.",
   sources:"Πηγές: Smart Nicosia, Δήμος Λευκωσίας (καταμετρήσεις) · Τμήμα Δημοσίων Έργων / Εθνικό Σημείο Πρόσβασης (θέσεις λεωφορείων, Bluetooth, Waze· CC BY 4.0) · Τμήμα Επιθεώρησης Εργασίας (αέρας· CC BY-SA 4.0) · nextbike · Open-Meteo (CC BY 4.0) · © OpenStreetMap.",
   updated:"Ενημερώθηκε: {d}", sec:"δευτ.", median:"Διάμεσος", n:"Μετρήσεις", none:"Δεν υπάρχουν ακόμη δεδομένα."},
- en:{  srcLabel:"Source", noLic:"no terms stated; credited", ourCopy:"our copy", howCalc:"how it is calculated",
+ en:{  sbTitle:"Sources on standby", sbMeta:"They exist but give no usable data yet. Checked automatically every day.", sbSrc:"Source", sbGives:"What it would give", sbStatus:"Status", sbChecked:"Checked",
+  sb_cam83:"Camera 83, trial entrance from Police St (Smart Nicosia)", sbg_cam83:"Cars entering the trial stretch",
+  sbs_cam83_waiting:"Silent; last data {last}", sbs_cam83_active:"Sending data again (last {last})",
+  sb_cam121:"Camera 121 \"Archiepiskopou Makariou 2 LPR Outbound\" (Smart Nicosia, new)", sbg_cam121:"Cars at an unpublished point on Makariou",
+  sbs_cam121_active:"Sending data since {first}; kept out of the indicators until its location is known", sbs_cam121_waiting:"No data",
+  sb_detector:"Public Works traffic counter (loop), Makariou junction", sbg_detector:"Vehicles at the junction, about 150 m south of the stretch",
+  sbs_detector_waiting:"Listed, no values", sbs_detector_active:"Publishing values; stored",
+  sb_btpair:"Bluetooth sensor pair 7098 ↔ 1014 (on the stretch itself)", sbg_btpair:"Car journey time within the trial stretch",
+  sbs_btpair_waiting:"Not published", sbs_btpair_active:"Published; recorded",
+  sb_parking:"Space availability in 4 municipal car parks (data.gov.cy, CC BY 4.0)", sbg_parking:"Occupancy of municipal car parks",
+  sbs_parking_broken:"Link broken (redirects to the Municipality home page)", sbs_parking_active:"Working",
+  st_waiting:"Waiting", st_active:"Active", st_broken:"Not working",
+  sbFoot:"Camera 83 already has its chart above, which fills itself if it comes back. The counter is checked every 5 minutes while the recorder runs and every value is stored from the first moment. For the others, the status here changes as soon as they start giving data.",
+  soon:"Recording started on 17 Dec 2026. The chart appears once there are {k} days of data (so far: {n}).", nBus:"Bus crossings", availNow:"Bikes available now",
+  srcLabel:"Source", noLic:"no terms stated; credited", ourCopy:"our copy", howCalc:"how it is calculated",
   srcTitle:"Sources and licences", srcSub:"Where every number on this page comes from. Links go to the provider, the licence, our copy of the data and the code that collects it.",
   c_src:"Source", c_what:"What it gives", c_lic:"Licence", c_since:"Since", c_every:"Frequency", c_copy:"Data and code", nav_src:"Sources", srcAll:"All sources and licences ↑",
   camMeta:"Camera {c} · counting line: {l} · type: {ty}", busMeta:"Segment of {len} m along the centreline (OpenStreetMap) · from GTFS-Realtime positions", btMeta:"Bluetooth sensor pair {p}",
@@ -591,7 +656,7 @@ const HOL = new Set(D.holidays);
 const ICON = {counts: "📷", times: "⏱️", live: "🚦", air: "🌫️", weather: "🌤️", quality: "🔎", notes: "📝", src: "📚", dl: "⬇️"};
 const GH = "https://github.com/" + D.repo, TREE = GH + "/tree/main/", BLOB = GH + "/blob/main/";
 const LIC = {by: ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"], bysa: ["CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
-  odbl: ["ODbL", "https://www.openstreetmap.org/copyright"], none: null};
+  odbl: ["ODbL", "https://www.openstreetmap.org/copyright"], cc0: ["CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"], none: null};
 // every source the page uses: provider, where to verify it, licence, our copy, our script
 const SRC = {
   sn: {el: "Smart Nicosia, Δήμος Λευκωσίας (κάμερες με ανάλυση βίντεο)", en: "Smart Nicosia, City of Nicosia (video-analytics cameras)", url: "https://nokia.smartnicosia.eu/api-docs/", lic: "none",
@@ -606,7 +671,7 @@ const SRC = {
   waze: {el: "Ειδοποιήσεις Waze, μέσω του Εθνικού Σημείου Πρόσβασης", en: "Waze alerts, via the National Access Point", url: "https://fixcyprus.cy/gnosis/open/api/nap/datasets/waze_alerts/", lic: "by",
        what: {el: "Μποτιλιαρίσματα, κλειστοί δρόμοι, ατυχήματα, κίνδυνοι", en: "Jams, closures, accidents, hazards"}, since: "2026-12-17", every: {el: "ανά 5 λεπτά", en: "every 5 min"},
        data: "data/waze", script: "collect/live_poller.py"},
-  bike: {el: "nextbike Κύπρου, ζωντανή κατάσταση σταθμών", en: "nextbike Cyprus, live station status", url: "https://api.nextbike.net/maps/nextbike-live.json?city=206", lic: "none",
+  bike: {el: "nextbike Κύπρου, ζωντανή κατάσταση σταθμών", en: "nextbike Cyprus, live station status", url: "https://gbfs.nextbike.net/maps/gbfs/v2/nextbike_cy/el/system_information.json", lic: "cc0",
        what: {el: "Διαθέσιμα ποδήλατα ανά σταθμό", en: "Bikes available per station"}, since: "2026-12-17", every: {el: "ανά 5 λεπτά", en: "every 5 min"},
        data: "data/nextbike", script: "collect/live_poller.py"},
   aq: {el: "Τμήμα Επιθεώρησης Εργασίας, Ποιότητα Αέρα", en: "Department of Labour Inspection, Air Quality", url: "https://www.airquality.dli.mlsi.gov.cy/", lic: "bysa",
@@ -790,6 +855,18 @@ function renderCounts() {
     g.measures.forEach(mm => controlCard(grid, mm[lang], t("camMeta", {c: mm.cam, l: mm.lines.join(" + "), ty: t("ty_" + mm.type)}), mm.wd, mm.we, mm.ev, mm.days, "", 0)); });
 }
 
+const MIN_DAYS = 3;  // a daily chart needs at least this many days; before that, show the figures
+function daysWith(arrs, A) { let n = 0; for (let i = A.lo; i <= A.hi; i++) if (arrs.some(a => a[i] != null)) n++; return n; }
+function lastIdx(arrs, A) { for (let i = A.hi; i >= A.lo; i--) if (arrs.some(a => a[i] != null)) return i; return null; }
+function dayLabel(i) { return dfmt(DD[i], {weekday: "short", day: "numeric", month: "short"}) + (DD[i] === D.today ? " · " + t("partial") : ""); }
+function statBlock(c, i, items, have) {
+  if (i != null) c.appendChild(el("div", {class: "meta"}, dayLabel(i)));
+  const w = el("div", {class: "stat"});
+  items.forEach(([k, v, u]) => { const b = el("div"); const vv = el("div", {class: "v"}, v); if (u) vv.appendChild(el("span", {class: "u"}, " " + u)); b.appendChild(vv); b.appendChild(el("div", {class: "k"}, k)); w.appendChild(b); });
+  c.appendChild(w);
+  c.appendChild(el("p", {class: "soon"}, t("soon", {k: MIN_DAYS, n: have})));
+}
+
 function renderTimes() {
   const A = dayAxis();
   [["bus", "timesBus"], ["bt", "timesBt"]].forEach(([kind, id]) => {
@@ -799,10 +876,15 @@ function renderTimes() {
     list.forEach(s => {
       const c = card(box, s[lang], s.kind === "bus" ? t("busMeta", {len: num(s.len_m)}) : t("btMeta", {p: s.pair.replace("->", " → ")}));
       const wd = s.v.map((v, i) => isWeekday(DD[i]) ? v : null), we = s.v.map((v, i) => isWeekday(DD[i]) ? null : v);
+      const have = daysWith([s.v], A);
+      if (have < MIN_DAYS) { const i = lastIdx([s.v], A);
+        statBlock(c, i, [[t("median") + " 09–17", i == null ? "–" : num(s.v[i]), t("sec")], [t(s.kind === "bus" ? "nBus" : "n"), i == null ? "–" : num(s.n[i])]], have);
+      } else {
       const lastWd = [...wd].reverse().find(v => v != null);
       nowLine(c, t("median") + " (" + t("s_wd").toLowerCase() + ")", num(lastWd), t("sec"));
       c.appendChild(chart(c, [{name: t("s_wd"), color: "var(--s1)", vals: wd, unit: t("sec"), connect: true}, {name: t("s_we"), color: "var(--s2)", vals: we, unit: t("sec"), connect: true}],
         {axis: A, aria: s[lang], extra: i => s.n[i] != null ? [t("n") + ": " + num(s.n[i])] : []}));
+      }
       const rows = []; for (let i = A.hi; i >= A.lo; i--) if (s.v[i] != null) rows.push([dfmt(DD[i], {weekday: "short", day: "numeric", month: "short"}), num(s.v[i]), num(s.n[i])]);
       c.appendChild(tableView([t("day"), t("median") + " (" + t("sec") + ")", t("n")], rows));
     });
@@ -814,13 +896,21 @@ function renderLive() {
   if (!DD.length) { box.appendChild(el("p", {class: "empty"}, t("none"))); return; }
   const z = D.waze;
   if (z.jam) { const c = card(box, t("wazeTitle"), t("wazeMeta", {km: num(D.waze_km, 1), c: D.centre.join(", ")}));
+    const have = daysWith([z.jam], A);
+    if (have < MIN_DAYS) { const i = lastIdx([z.jam], A);
+      statBlock(c, i, [[t("jam"), i == null ? "–" : num(z.jam[i])], [t("closed"), i == null ? "–" : num(z.closed[i])], [t("other"), i == null ? "–" : num(z.other[i])]], have);
+    } else {
     c.appendChild(miniLegend([[t("jam"), "var(--s1)"], [t("closed"), "var(--s2)"], [t("other"), "var(--s3)"]]));
     c.appendChild(chart(c, [{name: t("jam"), color: "var(--s1)", vals: z.jam}, {name: t("closed"), color: "var(--s2)", vals: z.closed}, {name: t("other"), color: "var(--s3)", vals: z.other}], {axis: A, aria: t("wazeTitle")}));
+    }
     const rows = (z.streets || []).map(([s, n]) => [s, num(n)]);
     const det = tableView([t("streets"), t("alerts")], rows); det.querySelector("summary").textContent = t("streets"); c.appendChild(det); }
   const b = D.bike;
   if (b.moves) { const c = card(box, t("bikeTitle"), t("bikeMeta", {s: b.stations, n: num(b.now)}));
-    c.appendChild(chart(c, [{name: t("moves"), color: "var(--s1)", vals: b.moves}], {axis: A, aria: t("bikeTitle")}));
+    const have = daysWith([b.moves], A);
+    if (have < MIN_DAYS) { const i = lastIdx([b.moves], A);
+      statBlock(c, i, [[t("moves"), i == null ? "–" : num(b.moves[i])], [t("availNow"), num(b.now)]], have);
+    } else c.appendChild(chart(c, [{name: t("moves"), color: "var(--s1)", vals: b.moves}], {axis: A, aria: t("bikeTitle")}));
     const rows = []; for (let i = A.hi; i >= A.lo; i--) if (b.moves[i] != null) rows.push([dfmt(DD[i], {weekday: "short", day: "numeric", month: "short"}), num(b.moves[i])]);
     c.appendChild(tableView([t("day"), t("moves")], rows)); }
 }
@@ -841,6 +931,28 @@ function renderWeather() {
     c.appendChild(tableView([t("wk"), t("tyear"), t("lyear")], rows)); });
 }
 
+function renderStandby(box) {
+  if (!D.standby || !D.standby.length) return;
+  const c = card(box, t("sbTitle"), t("sbMeta")); c.classList.add("wide");
+  const tb = el("table", {class: "sbt"}), hr = el("tr");
+  [t("sbSrc"), t("sbGives"), t("sbStatus"), t("sbChecked")].forEach(h => hr.appendChild(el("th", {}, h)));
+  tb.appendChild(hr);
+  const ICO = {waiting: "⏸ ", active: "▶ ", broken: "⚠ "};
+  D.standby.forEach(s => {
+    const tr = el("tr");
+    tr.appendChild(el("td", {}, t("sb_" + s.id)));
+    tr.appendChild(el("td", {}, t("sbg_" + s.id)));
+    let st = t("sbs_" + s.id + "_" + s.status, {last: s.last ? dfmt(s.last, {day: "numeric", month: "short", year: "numeric"}) : "–",
+                                               first: s.first ? dfmt(s.first, {day: "numeric", month: "short", year: "numeric"}) : "–"});
+    if (st.startsWith("sbs_")) st = t("st_" + s.status);
+    tr.appendChild(el("td", {}, ICO[s.status] + st));
+    tr.appendChild(el("td", {}, dfmt(s.checked, {day: "numeric", month: "short"})));
+    tb.appendChild(tr);
+  });
+  const wrap = el("div", {class: "tablewrap", style: "max-height:none"}); wrap.appendChild(tb); c.appendChild(wrap);
+  c.appendChild(el("p", {class: "soon"}, t("sbFoot")));
+}
+
 function renderQuality() {
   const box = document.getElementById("quality"); box.replaceChildren();
   let A = weekAxis(), c = card(box, t("compTitle"));
@@ -848,9 +960,12 @@ function renderQuality() {
   let rows = []; for (let i = L; i >= A.lo; i--) rows.push([W[i].w, num(D.comp[i])]);
   c.appendChild(tableView([t("wk"), "%"], rows));
   if (DD.length) { A = dayAxis(); c = card(box, t("recTitle"), t("recMeta"));
-    c.appendChild(chart(c, [{name: t("hours"), color: "var(--s1)", vals: D.rec}], {axis: A, aria: t("recTitle")}));
+    const have = daysWith([D.rec], A);
+    if (have < MIN_DAYS) { const i = lastIdx([D.rec], A); statBlock(c, i, [[t("hours"), i == null ? "–" : num(D.rec[i])]], have); }
+    else c.appendChild(chart(c, [{name: t("hours"), color: "var(--s1)", vals: D.rec}], {axis: A, aria: t("recTitle")}));
     rows = []; for (let i = A.hi; i >= A.lo; i--) rows.push([dfmt(DD[i], {weekday: "short", day: "numeric", month: "short"}), num(D.rec[i])]);
     c.appendChild(tableView([t("day"), t("hours")], rows)); }
+  renderStandby(box);
 }
 
 function renderNotes() {
