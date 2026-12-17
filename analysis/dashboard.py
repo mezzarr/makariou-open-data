@@ -304,12 +304,37 @@ body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 system-ui,-
 .wrap{max-width:1100px;margin:0 auto;padding:16px}
 header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 h1{font-size:22px;margin:0 0 4px;font-weight:650}
-h2{font-size:19px;margin:34px 0 4px;font-weight:650}
+h2{font-size:19px;margin:30px 0 4px;font-weight:650}
 h3.group{font-size:15px;margin:20px 0 8px;font-weight:650;color:var(--ink2)}
 .sub{color:var(--ink2);margin:0 0 10px;font-size:14px}
 .status{margin:14px 0 0;padding:10px 12px;border-radius:8px;background:var(--surface);box-shadow:0 0 0 1px var(--ring)}
 nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
-nav a{font-size:13px;padding:5px 10px;border-radius:999px;background:var(--surface);box-shadow:0 0 0 1px var(--ring);color:var(--ink);text-decoration:none}
+nav a{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:6px 11px;border-radius:999px;background:var(--tint,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--acc,var(--ink2)) 35%,transparent);color:var(--ink);text-decoration:none;font-weight:500}
+nav a:hover{box-shadow:inset 0 0 0 1.5px var(--acc,var(--ink2))}
+/* section identity: tint + accent on chrome only; chart colours keep one meaning everywhere */
+[data-sec=counts]{--acc:#5b3fd6;--tint:#f3f0fd}
+[data-sec=times]{--acc:#a3326b;--tint:#fbeef4}
+[data-sec=live]{--acc:#8a5a00;--tint:#fdf4e1}
+[data-sec=air]{--acc:#0d7064;--tint:#e7f5f2}
+[data-sec=weather]{--acc:#3f5a70;--tint:#edf2f6}
+[data-sec=quality]{--acc:#6e5c44;--tint:#f5f1ea}
+[data-sec=notes],[data-sec=dl]{--acc:#555555;--tint:#f1f1f1}
+@media (prefers-color-scheme:dark){
+[data-sec=counts]{--acc:#a495f2;--tint:#1d1930}
+[data-sec=times]{--acc:#e889b4;--tint:#2a1822}
+[data-sec=live]{--acc:#e3ad48;--tint:#29210f}
+[data-sec=air]{--acc:#4cc9b4;--tint:#12251f}
+[data-sec=weather]{--acc:#a9bdd0;--tint:#1a2027}
+[data-sec=quality]{--acc:#cdbda5;--tint:#24201a}
+[data-sec=notes],[data-sec=dl]{--acc:#b0b0b0;--tint:#202020}}
+.sec{background:var(--tint);border-radius:14px;padding:6px 14px 14px;margin-top:22px;scroll-margin-top:60px}
+.sec>h2{display:flex;align-items:center;gap:8px;margin:12px 0 4px}
+.sec>h2::before{content:"";width:5px;height:24px;border-radius:3px;background:var(--acc);margin-right:2px}
+.ico{font-size:19px;line-height:1}
+.sec .card{border-top:3px solid var(--acc)}
+.sec h3.group{color:var(--acc)}
+.tile[data-sec]{border-top:3px solid var(--acc)}
+.tile[data-sec] .l::before{content:attr(data-ico) " "}
 .langs button,.range button{font:inherit;font-size:13px;padding:5px 10px;border:0;border-radius:6px;background:transparent;color:var(--ink2);cursor:pointer}
 .langs,.range{display:inline-flex;gap:2px;padding:2px;border-radius:8px;background:var(--surface);box-shadow:0 0 0 1px var(--ring)}
 .langs button[aria-pressed=true],.range button[aria-pressed=true]{background:var(--page);color:var(--ink);font-weight:600}
@@ -387,38 +412,54 @@ footer a,.how a{color:inherit}
  </div>
 </div>
 
-<h2 id="s-counts" data-t="countsTitle"></h2>
+<section class="sec" data-sec="counts" id="s-counts">
+<h2><span class="ico" aria-hidden="true">📷</span><span data-t="countsTitle"></span></h2>
 <p class="sub" data-t="countsSub"></p>
 <div id="groups"></div>
+</section>
 
-<h2 id="s-times" data-t="timesTitle"></h2>
+<section class="sec" data-sec="times" id="s-times">
+<h2><span class="ico" aria-hidden="true">⏱️</span><span data-t="timesTitle"></span></h2>
 <p class="sub" data-t="timesSub"></p>
 <h3 class="group" data-t="busTitle"></h3>
 <div class="grid" id="timesBus"></div>
 <h3 class="group" data-t="btTitle"></h3>
 <div class="grid" id="timesBt"></div>
+</section>
 
-<h2 id="s-live" data-t="liveTitle"></h2>
+<section class="sec" data-sec="live" id="s-live">
+<h2><span class="ico" aria-hidden="true">🚦</span><span data-t="liveTitle"></span></h2>
 <p class="sub" data-t="liveSub"></p>
 <div class="grid" id="live"></div>
+</section>
 
-<h2 id="s-air" data-t="airTitle"></h2>
+<section class="sec" data-sec="air" id="s-air">
+<h2><span class="ico" aria-hidden="true">🌫️</span><span data-t="airTitle"></span></h2>
 <p class="sub" data-t="airSub"></p>
 <div class="grid" id="air"></div>
+</section>
 
-<h2 id="s-weather" data-t="weatherTitle"></h2>
+<section class="sec" data-sec="weather" id="s-weather">
+<h2><span class="ico" aria-hidden="true">🌤️</span><span data-t="weatherTitle"></span></h2>
 <p class="sub" data-t="weatherSub"></p>
 <div class="grid" id="weather"></div>
+</section>
 
-<h2 id="s-quality" data-t="qualityTitle"></h2>
+<section class="sec" data-sec="quality" id="s-quality">
+<h2><span class="ico" aria-hidden="true">🔎</span><span data-t="qualityTitle"></span></h2>
 <p class="sub" data-t="qualitySub"></p>
 <div class="grid" id="quality"></div>
+</section>
 
-<h2 id="s-notes" data-t="notesTitle"></h2>
+<section class="sec" data-sec="notes" id="s-notes">
+<h2><span class="ico" aria-hidden="true">📝</span><span data-t="notesTitle"></span></h2>
 <div class="list" id="notes"></div>
+</section>
 
-<h2 id="s-dl" data-t="dlTitle"></h2>
+<section class="sec" data-sec="dl" id="s-dl">
+<h2><span class="ico" aria-hidden="true">⬇️</span><span data-t="dlTitle"></span></h2>
 <div class="dl" id="dl"></div>
+</section>
 
 <footer>
  <p data-t="neutral"></p>
@@ -507,6 +548,7 @@ const el = (tag, attrs, text) => { const e = document.createElement(tag); for (c
 const NS = "http://www.w3.org/2000/svg";
 const sv = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const a in attrs) e.setAttribute(a, attrs[a]); return e; };
 const HOL = new Set(D.holidays);
+const ICON = {counts: "📷", times: "⏱️", live: "🚦", air: "🌫️", weather: "🌤️", quality: "🔎", notes: "📝", dl: "⬇️"};
 
 // ---- weekly axis ----
 const W = D.weeks, WI = Object.fromEntries(W.map((w, i) => [w.w, i]));
@@ -626,7 +668,7 @@ function renderTiles() {
   const all = D.groups.flatMap(g => g.measures);
   D.tiles.forEach(id => { const mm = all.find(x => x.id === id); if (!mm) return;
     const v = mm.wd[L], j = lyIdx(L), ly = j == null ? null : mm.wd[j];
-    const tile = el("div", {class: "tile"}); tile.appendChild(el("div", {class: "l"}, mm[lang]));
+    const tile = el("div", {class: "tile", "data-sec": "counts"}); tile.appendChild(el("div", {class: "l", "data-ico": ICON.counts}, mm[lang]));
     const vv = el("div", {class: "v"}, num(v)); vv.appendChild(el("span", {class: "u"}, " " + t("perday"))); tile.appendChild(vv);
     let d; if (v == null) d = t("nodata"); else if (ly == null) d = t("noly");
     else { const p = (v / ly - 1) * 100; d = (p >= 0 ? "▲ +" : "▼ −") + Math.abs(p).toFixed(0) + "% " + t("vsly"); }
@@ -635,11 +677,11 @@ function renderTiles() {
     box.appendChild(tile); });
   const lb = document.getElementById("liveTiles"); lb.replaceChildren();
   const air = D.air[0]; if (air) { const v = air.wd[L], j = lyIdx(L), ly = j == null ? null : air.wd[j];
-    const tile = el("div", {class: "tile"}); tile.appendChild(el("div", {class: "l"}, air[lang]));
+    const tile = el("div", {class: "tile", "data-sec": "air"}); tile.appendChild(el("div", {class: "l", "data-ico": ICON.air}, air[lang]));
     const vv = el("div", {class: "v"}, num(v)); vv.appendChild(el("span", {class: "u"}, " µg/m³")); tile.appendChild(vv);
     tile.appendChild(el("div", {class: "d"}, v == null || ly == null ? t("noly") : ((v / ly - 1) * 100 >= 0 ? "▲ +" : "▼ −") + Math.abs((v / ly - 1) * 100).toFixed(0) + "% " + t("vsly")));
     lb.appendChild(tile); }
-  D.live_tiles.forEach(x => { const tile = el("div", {class: "tile"}); tile.appendChild(el("div", {class: "l"}, x[lang]));
+  D.live_tiles.forEach(x => { const tile = el("div", {class: "tile", "data-sec": "times"}); tile.appendChild(el("div", {class: "l", "data-ico": ICON.times}, x[lang]));
     const vv = el("div", {class: "v"}, num(x.v)); vv.appendChild(el("span", {class: "u"}, " " + t("sec"))); tile.appendChild(vv);
     tile.appendChild(el("div", {class: "d"}, t("last7", {n: num(x.n)}))); lb.appendChild(tile); });
 }
@@ -730,7 +772,7 @@ function render() {
   document.querySelectorAll("[data-range]").forEach(b => { b.textContent = t("r" + b.dataset.range); b.setAttribute("aria-pressed", +b.dataset.range === range); });
   document.getElementById("status").textContent = D.trial_start ? t("started", {d: dfmt(D.trial_start, {day: "numeric", month: "long", year: "numeric"})}) : t("before");
   const nav = document.getElementById("nav"); nav.replaceChildren();
-  ["counts", "times", "live", "air", "weather", "quality", "notes", "dl"].forEach(k => nav.appendChild(el("a", {href: "#s-" + k}, t("nav_" + k))));
+  Object.entries(ICON).forEach(([k, ic]) => nav.appendChild(el("a", {href: "#s-" + k, "data-sec": k}, ic + " " + t("nav_" + k))));
   const a = W[L].start;
   document.getElementById("weekTitle").textContent = t("week", {w: W[L].w.split("-W")[1], a: dfmt(a), b: dfmt(addDays(a, 6), {day: "numeric", month: "short", year: "numeric"})});
   const lg = document.getElementById("legend"); lg.replaceChildren(...miniLegend([[t("s_wd"), "var(--s1)"], [t("s_we"), "var(--s2)"], [t("s_ly"), "var(--ly)"]]).childNodes);
