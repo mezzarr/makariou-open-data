@@ -40,7 +40,7 @@ Because cars are allowed only in that window, every week carries a **built-in co
 | Public holidays, roadworks, bus route names, hand-kept notes | computed / Public Works / GTFS | daily | — | ✅ |
 | Ground-floor shops open / closed / to let along the trial stretch | volunteers, monthly walk ([template](templates/vacancy_walk.csv)) | monthly | — | 🙋 needs people |
 
-## What we still need (and have asked for)
+## Gaps in the open data
 - **Camera 83, "MK (From Police St.)"**: the camera at the trial's entry point. It reported nothing in Nov–Dec 2026.
 - **Public Works loop detector 2059 on Makariou**: listed on the National Access Point, but it publishes no values.
 - **A Bluetooth sensor pair along the trial stretch itself** (7098 Lykavitou ↔ 1014 Makariou/Evagorou): sensors exist at both ends, but no pair between them is published.
@@ -78,6 +78,6 @@ python analysis/scorecard.py --week 2026-W50
 
 ## Credits and licences
 Code: MIT. Data stay under their sources' terms, and every reuse must keep the credit lines:
-"Source: Smart Nicosia, City of Nicosia" · Public Works Department / Cyprus National Access Point (CC BY 4.0) · Department of Labour Inspection (CC BY-SA 4.0) · Open-Meteo (CC BY 4.0) · © OpenStreetMap contributors (ODbL) · nextbike Cyprus. Smart Nicosia's open API states no reuse terms. We publish its counts with attribution for public-interest monitoring and will follow any terms the Municipality sets. See DATA_SOURCES.md.
+"Source: Smart Nicosia, City of Nicosia" · Public Works Department / Cyprus National Access Point (CC BY 4.0) · Department of Labour Inspection (CC BY-SA 4.0) · Open-Meteo (CC BY 4.0) · © OpenStreetMap contributors (ODbL) · nextbike Cyprus. Smart Nicosia's open API states no reuse terms. The counts are publicly accessible without login; we republish them with attribution for public-interest monitoring. See DATA_SOURCES.md.
 
 Corrections and contributions are welcome via issues and pull requests.
