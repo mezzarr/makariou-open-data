@@ -41,3 +41,28 @@ The dashboard shows these under "Sources on standby" (Data quality section).
 ## National open-data portal (data.gov.cy): what the Municipality of Nicosia publishes there
 
 Checked 17 Dec 2026: 47 datasets from the Municipality, all CC BY 4.0. They are static lists (announcements and tenders by year, points of interest, municipal car parks and their capacity, cycle paths, commercial streets, squares, parks, transport modes), last modified 16 Jan 2024, plus the live parking feed above, which is broken. **None contains traffic, pedestrian or camera counts.** The Smart Nicosia camera API is a separate system (the Municipality's Smart Nicosia platform, built by Nokia, co-funded under "THALIA 2021-2027") and is not listed on the portal, which is why it carries no licence statement.
+
+## Smart Nicosia devices (added 17 Dec 2026)
+
+The same open API as the camera counts also lists the Municipality's IoT devices
+(`/backend/openapi/getTenantDevices?entityType=TENANT&entityName=CYTA`, 740 devices), with values through
+`getLatestTelemetry` and history through `getTelemetryRange` (at most 1000 records per call without login).
+No login, no stated terms (as for the camera counts). Collected by `collect/smartnicosia_iot.py`.
+
+| Device type | Count | What it gives | History | Stored in |
+|---|---|---|---|---|
+| `smartsense` air/noise units "AirQ#200-205" (Δημοτικό Θέατρο, Δημαρχείο, Κυριάκου Μάτση, Αγορά Αγίου Αντωνίου, Άγιος Δομέτιος, Δημοτικές Αποθήκες) | 7 devices, 6 stations | Hourly NO2, NO, PM10, PM2.5, PM1, O3, CO, SO2, noise (dB), temperature, humidity | from July 2025 (#205 changed device Mar/Apr 2026) | `data/smartnicosia/air/` |
+| `Parking` on-street space sensors | 303 (149 within 300 m of the corridor) | Status messages per space (1/0) | from at least June 2024 | `data/smartnicosia/parking_events/` |
+| `ParkingLot` municipal car parks | 5 | Free/occupied spaces | none since Feb 2023 (dead) | not collected |
+| `Camera` | 31 | Coordinates of the video-analytics cameras (used for the map) | – | `data/smartnicosia/devices.csv` |
+
+The cameras' video streams are listed in the camera API as internal addresses; they are not public and are
+deliberately not stored or used. Imagery would be personal data; this project uses counts only.
+
+## Map (`collect/build_map.py` → `config/basemap.json`, `config/locations.json`)
+
+Streets and city walls from OpenStreetMap (ODbL). Camera positions: the Municipality's coordinates from the
+device list where the camera is listed (6 of the 15 panel cameras); otherwise placed from the camera's own name
+(junction or shop) with OSM and drawn as approximate. Where both exist, name-based guesses were 3-74 m off,
+except camera 44 (234 m). Bluetooth sensors, the loop detector, nextbike stations, air stations and parking
+sensors use the providers' own coordinates.

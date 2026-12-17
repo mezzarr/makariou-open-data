@@ -27,6 +27,9 @@ jobs:
       - run: python collect/smartnicosia.py cameras
       - run: python collect/smartnicosia.py hourly --days-back 7
       - run: python collect/smartnicosia.py coverage
+      # Smart Nicosia air/noise units and parking-space sensors (history kept by the platform; 3 days covers late data)
+      - run: python collect/smartnicosia_iot.py air --days-back 3
+      - run: python collect/smartnicosia_iot.py parking --days-back 3
       - run: python collect/air_quality.py --days-back 7
       - run: python collect/weather.py --days-back 10
       - run: python collect/context.py

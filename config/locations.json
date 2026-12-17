@@ -1,0 +1,1177 @@
+{
+ "source": "collect/build_map.py: cameras approximate (from their names, placed with OSM); Bluetooth, detector, nextbike and air stations exact (from the providers' own coordinates)",
+ "origin": [
+  35.16456,
+  33.36394
+ ],
+ "cameras": [
+  {
+   "cams": [
+    86
+   ],
+   "where_el": "Μακαρίου × Ευαγόρου (iStorm)",
+   "where_en": "Makariou × Evagorou (iStorm)",
+   "how_el": "το κατάστημα iStorm στη διασταύρωση Μακαρίου–Ευαγόρου (OSM)",
+   "how_en": "the iStorm shop at the Makariou–Evagorou junction (OSM)",
+   "x": -434,
+   "y": 451,
+   "check_m": 0,
+   "name": "Makariou Entrance (i-storm) LRP",
+   "exact": false
+  },
+  {
+   "cams": [
+    48
+   ],
+   "where_el": "Μακαρίου × Ευαγόρου (iStorm)",
+   "where_en": "Makariou × Evagorou (iStorm)",
+   "how_el": "το κατάστημα iStorm στη διασταύρωση Μακαρίου–Ευαγόρου (OSM)",
+   "how_en": "the iStorm shop at the Makariou–Evagorou junction (OSM)",
+   "x": -434,
+   "y": 451,
+   "check_m": 0,
+   "name": "Makariou Avenue cam03",
+   "exact": false
+  },
+  {
+   "cams": [
+    45
+   ],
+   "where_el": "Μακαρίου × Ευαγόρου (iStorm)",
+   "where_en": "Makariou × Evagorou (iStorm)",
+   "how_el": "το κατάστημα iStorm στη διασταύρωση Μακαρίου–Ευαγόρου (OSM)",
+   "how_en": "the iStorm shop at the Makariou–Evagorou junction (OSM)",
+   "x": -434,
+   "y": 451,
+   "check_m": 0,
+   "name": "Makariou Avenue cam02",
+   "exact": false
+  },
+  {
+   "cams": [
+    44
+   ],
+   "where_el": "Μακαρίου × Αρνάλδα",
+   "where_en": "Makariou × Arnaldas",
+   "how_el": "συντεταγμένες του Δήμου (Smart Nicosia, κατάλογος συσκευών)",
+   "how_en": "the Municipality's coordinates (Smart Nicosia device list)",
+   "x": -426,
+   "y": 471,
+   "check_m": 23,
+   "name": "Makariou Avenue cam04",
+   "exact": true,
+   "guess_off_m": 234
+  },
+  {
+   "cams": [
+    43
+   ],
+   "where_el": "Μακαρίου × Στασάνδρου",
+   "where_en": "Makariou × Stasandrou",
+   "how_el": "συντεταγμένες του Δήμου (Smart Nicosia, κατάλογος συσκευών)",
+   "how_en": "the Municipality's coordinates (Smart Nicosia device list)",
+   "x": -275,
+   "y": 278,
+   "check_m": 0,
+   "name": "Makariou Avenue cam05",
+   "exact": true,
+   "guess_off_m": 73
+  },
+  {
+   "cams": [
+    67
+   ],
+   "where_el": "Μακαρίου × Μνασιάδου",
+   "where_en": "Makariou × Mnasiadou",
+   "how_el": "συντεταγμένες του Δήμου (Smart Nicosia, κατάλογος συσκευών)",
+   "how_en": "the Municipality's coordinates (Smart Nicosia device list)",
+   "x": -261,
+   "y": 266,
+   "check_m": 0,
+   "name": "Stasikratous (Mnasiadou) cam01",
+   "exact": true,
+   "guess_off_m": 9
+  },
+  {
+   "cams": [
+    46
+   ],
+   "where_el": "Μακαρίου, Beer & Beer",
+   "where_en": "Makariou, Beer & Beer",
+   "how_el": "συντεταγμένες του Δήμου (Smart Nicosia, κατάλογος συσκευών)",
+   "how_en": "the Municipality's coordinates (Smart Nicosia device list)",
+   "x": -19,
+   "y": 35,
+   "check_m": 26,
+   "name": "Makariou Avenue cam11",
+   "exact": true,
+   "guess_off_m": 28
+  },
+  {
+   "cams": [
+    83
+   ],
+   "where_el": "Μακαρίου, Κεντρικός Αστυνομικός Σταθμός",
+   "where_en": "Makariou, Central Police Station",
+   "how_el": "το σημείο της Μακαρίου απέναντι από τον Κεντρικό Αστυνομικό Σταθμό («From Police St.»)",
+   "how_en": "the point on Makariou by the Central Police Station (\"From Police St.\")",
+   "x": 6,
+   "y": -8,
+   "check_m": 42,
+   "name": "Makariou Avenue Cam 12 - LPR",
+   "exact": false
+  },
+  {
+   "cams": [
+    107
+   ],
+   "where_el": "Μακαρίου × Εθνικής Φρουράς",
+   "where_en": "Makariou × Ethnikis Frouras",
+   "how_el": "διασταύρωση Μακαρίου–Εθνικής Φρουράς (OSM)",
+   "how_en": "Makariou–Ethnikis Frouras junction (OSM)",
+   "x": 773,
+   "y": -534,
+   "check_m": 0,
+   "name": "Ethnikis Frouras",
+   "exact": false
+  },
+  {
+   "cams": [
+    117
+   ],
+   "where_el": "Στασικράτους × Μνασιάδου",
+   "where_en": "Stasikratous × Mnasiadou",
+   "how_el": "διασταύρωση Στασικράτους–Μνασιάδου (OSM)",
+   "how_en": "Stasikratous–Mnasiadou junction (OSM)",
+   "x": -322,
+   "y": 170,
+   "check_m": 0,
+   "name": "Stasikratous (Mnasiadou crosspoint)",
+   "exact": false
+  },
+  {
+   "cams": [
+    55
+   ],
+   "where_el": "Στασικράτους × Σπύρου Κυπριανού",
+   "where_en": "Stasikratous × Spyrou Kyprianou",
+   "how_el": "συντεταγμένες του Δήμου (Smart Nicosia, κατάλογος συσκευών)",
+   "how_en": "the Municipality's coordinates (Smart Nicosia device list)",
+   "x": -42,
+   "y": -5,
+   "check_m": 0,
+   "name": "Stasikratous cam39",
+   "exact": true,
+   "guess_off_m": 3
+  },
+  {
+   "cams": [
+    102
+   ],
+   "where_el": "Αρχή της Λήδρας (πλατεία Ελευθερίας)",
+   "where_en": "Start of Ledras (Eleftheria Square)",
+   "how_el": "το νότιο άκρο της οδού Λήδρας (OSM)",
+   "how_en": "the south end of Ledras Street (OSM)",
+   "x": -260,
+   "y": 628,
+   "check_m": null,
+   "name": "Ledras Square",
+   "exact": false
+  },
+  {
+   "cams": [
+    109
+   ],
+   "where_el": "Αρχή της Ονασαγόρου",
+   "where_en": "Start of Onasagorou",
+   "how_el": "το νότιο άκρο της οδού Ονασαγόρου (OSM)",
+   "how_en": "the south end of Onasagorou Street (OSM)",
+   "x": -248,
+   "y": 614,
+   "check_m": null,
+   "name": "Onasagorou Start (Square)",
+   "exact": false
+  },
+  {
+   "cams": [
+    31
+   ],
+   "where_el": "Κυριάκου Μάτση, The Junior School",
+   "where_en": "Kyriakou Matsi, The Junior School",
+   "how_el": "συντεταγμένες του Δήμου (Smart Nicosia, κατάλογος συσκευών)",
+   "how_en": "the Municipality's coordinates (Smart Nicosia device list)",
+   "x": -1224,
+   "y": -1013,
+   "check_m": 88,
+   "name": "Kyriakou Matsi cam01",
+   "exact": true,
+   "guess_off_m": 74
+  },
+  {
+   "cams": [
+    121
+   ],
+   "where_el": "Οδός Αρχιεπισκόπου Μακαρίου Β΄ (πιθανή θέση)",
+   "where_en": "Archiepiskopou Makariou II Street (probable)",
+   "how_el": "μόνο από το όνομα «Archiepiskopou Makariou 2»: πρόκειται για άλλο δρόμο από τη Λεωφόρο Μακαρίου Γ΄ (OSM)",
+   "how_en": "from the name \"Archiepiskopou Makariou 2\" only: a different street from Makariou III Avenue (OSM)",
+   "x": 1373,
+   "y": 942,
+   "check_m": null,
+   "name": "Archiepiskopou Makariou 2_LPR_Outbound",
+   "exact": false
+  }
+ ],
+ "bluetooth": [
+  {
+   "id": "7098",
+   "el": "Λυκαβηττού",
+   "en": "LIKAVITOU",
+   "x": 3.9,
+   "y": -10.3
+  },
+  {
+   "id": "7099",
+   "el": "Γρίβα Διγενή ΙΙ",
+   "en": "GRIVA DIGENI II",
+   "x": -405.0,
+   "y": -178.0
+  },
+  {
+   "id": "1012",
+   "el": "Λεμεσού/Κέννεντυ",
+   "en": "Lemessou - Kennedy",
+   "x": 850.0,
+   "y": -784.8
+  },
+  {
+   "id": "1014",
+   "el": "Μακαρίου/Ευαγόρου",
+   "en": "Makariou - Eyagorou",
+   "x": -441.4,
+   "y": 475.3
+  },
+  {
+   "id": "1011",
+   "el": "Γρίβα/Σεβέρη",
+   "en": "Griva - Severi",
+   "x": -879.1,
+   "y": -124.9
+  },
+  {
+   "id": "1003",
+   "el": "Νίκης/Γρίβα/Δ. Ακρίτα",
+   "en": "Nikis - Griva - D.Akrita",
+   "x": -457.8,
+   "y": -191.2
+  }
+ ],
+ "detector": {
+  "id": "1011",
+  "sites": "23/24",
+  "x": 82.8,
+  "y": -121.6
+ },
+ "bikes": [
+  {
+   "name": "Plateia Eleftherias / Lidras",
+   "x": -273,
+   "y": 600
+  },
+  {
+   "name": "OXI",
+   "x": 203,
+   "y": 575
+  },
+  {
+   "name": "E-bike Station Solomou",
+   "x": -494,
+   "y": 611
+  },
+  {
+   "name": "Astro bank / Spyrou Kyprianou",
+   "x": -430,
+   "y": -169
+  },
+  {
+   "name": "Kennedy/esperidon",
+   "x": 23,
+   "y": -725
+  },
+  {
+   "name": "Makariou / Spyrou kyprianou",
+   "x": -6,
+   "y": 10
+  },
+  {
+   "name": "Makariou Capital Center",
+   "x": -406,
+   "y": 458
+  },
+  {
+   "name": "National Bank of Greece",
+   "x": -319,
+   "y": 347
+  },
+  {
+   "name": "Archiep. Makariou III Ave.- Dimofontos",
+   "x": 140,
+   "y": -179
+  },
+  {
+   "name": "Parking Zinas Kanther",
+   "x": -320,
+   "y": 215
+  },
+  {
+   "name": "Mnasiadou",
+   "x": -288,
+   "y": 219
+  },
+  {
+   "name": "Makariou 360",
+   "x": -228,
+   "y": 260
+  },
+  {
+   "name": "Agias Elenis",
+   "x": -128,
+   "y": 237
+  },
+  {
+   "name": "Stasikratous / Stefanou Koumanoudi",
+   "x": -278,
+   "y": 150
+  },
+  {
+   "name": "Bus station",
+   "x": 478,
+   "y": 590
+  },
+  {
+   "name": "TFI Markets",
+   "x": 282,
+   "y": 229
+  }
+ ],
+ "air": [
+  {
+   "id": "station_1",
+   "kind": "traffic",
+   "el": "Λευκωσία - Κυκλοφοριακός Σταθμός",
+   "en": "Nicosia - Traffic Station",
+   "x": -1458,
+   "y": -1397
+  },
+  {
+   "id": "station_2",
+   "kind": "residential",
+   "el": "Λευκωσία - Οικιστικός Σταθμός ",
+   "en": "Nicosia - Residential Station ",
+   "x": -2937,
+   "y": -4158
+  }
+ ],
+ "waze_radius_m": 1000,
+ "parking": [
+  {
+   "id": "YP1000",
+   "x": -483,
+   "y": 181
+  },
+  {
+   "id": "YP1001",
+   "x": -481,
+   "y": 191
+  },
+  {
+   "id": "YP1003",
+   "x": -480,
+   "y": 203
+  },
+  {
+   "id": "YP1155",
+   "x": -288,
+   "y": 141
+  },
+  {
+   "id": "YP1157",
+   "x": -200,
+   "y": 98
+  },
+  {
+   "id": "YP1158",
+   "x": -491,
+   "y": 358
+  },
+  {
+   "id": "YP1187",
+   "x": -438,
+   "y": 75
+  },
+  {
+   "id": "YP1211",
+   "x": -221,
+   "y": 109
+  },
+  {
+   "id": "YP1213",
+   "x": -146,
+   "y": 281
+  },
+  {
+   "id": "YP1219",
+   "x": 997,
+   "y": -455
+  },
+  {
+   "id": "YP1266",
+   "x": -536,
+   "y": 710
+  },
+  {
+   "id": "YP1267",
+   "x": -533,
+   "y": 711
+  },
+  {
+   "id": "YP1269",
+   "x": -527,
+   "y": 715
+  },
+  {
+   "id": "YP1270",
+   "x": -525,
+   "y": 717
+  },
+  {
+   "id": "YP1271",
+   "x": -522,
+   "y": 719
+  },
+  {
+   "id": "YP1272",
+   "x": -531,
+   "y": 708
+  },
+  {
+   "id": "YP1273",
+   "x": -528,
+   "y": 709
+  },
+  {
+   "id": "YP1274",
+   "x": -525,
+   "y": 711
+  },
+  {
+   "id": "YP1275",
+   "x": -522,
+   "y": 712
+  },
+  {
+   "id": "YP1276",
+   "x": -436,
+   "y": 363
+  },
+  {
+   "id": "YP1277",
+   "x": -438,
+   "y": 358
+  },
+  {
+   "id": "YP1278",
+   "x": -441,
+   "y": 354
+  },
+  {
+   "id": "YP1279",
+   "x": -442,
+   "y": 353
+  },
+  {
+   "id": "YP1281",
+   "x": -78,
+   "y": 492
+  },
+  {
+   "id": "YP1294",
+   "x": -444,
+   "y": 350
+  },
+  {
+   "id": "YP1306",
+   "x": -575,
+   "y": 216
+  },
+  {
+   "id": "YP1307",
+   "x": -580,
+   "y": 218
+  },
+  {
+   "id": "YP1309",
+   "x": 44,
+   "y": 90
+  },
+  {
+   "id": "YP1310",
+   "x": 42,
+   "y": 93
+  },
+  {
+   "id": "YP1312",
+   "x": -160,
+   "y": -6
+  },
+  {
+   "id": "YP1318",
+   "x": -728,
+   "y": 482
+  },
+  {
+   "id": "YP1319",
+   "x": -491,
+   "y": 378
+  },
+  {
+   "id": "YP1365",
+   "x": -282,
+   "y": 140
+  },
+  {
+   "id": "YP1388",
+   "x": 995,
+   "y": -449
+  },
+  {
+   "id": "YP1389",
+   "x": -81,
+   "y": 492
+  },
+  {
+   "id": "YP1468",
+   "x": 1035,
+   "y": -526
+  },
+  {
+   "id": "YP1470",
+   "x": -48,
+   "y": 230
+  },
+  {
+   "id": "YP1547",
+   "x": -486,
+   "y": 161
+  },
+  {
+   "id": "YP1548",
+   "x": -497,
+   "y": 90
+  },
+  {
+   "id": "YP1553",
+   "x": -530,
+   "y": 713
+  },
+  {
+   "id": "YP1554",
+   "x": -340,
+   "y": 177
+  },
+  {
+   "id": "YP1557",
+   "x": 1062,
+   "y": -597
+  },
+  {
+   "id": "YP1559",
+   "x": -192,
+   "y": 95
+  },
+  {
+   "id": "YP1560",
+   "x": -347,
+   "y": 238
+  },
+  {
+   "id": "YP1561",
+   "x": 941,
+   "y": -274
+  },
+  {
+   "id": "YP1568",
+   "x": -443,
+   "y": 352
+  },
+  {
+   "id": "YP1569",
+   "x": 48,
+   "y": 231
+  },
+  {
+   "id": "YP1572",
+   "x": -104,
+   "y": 234
+  },
+  {
+   "id": "YP1578",
+   "x": -447,
+   "y": 305
+  },
+  {
+   "id": "YP1580",
+   "x": -413,
+   "y": 198
+  },
+  {
+   "id": "YP1582",
+   "x": -486,
+   "y": 269
+  },
+  {
+   "id": "YP1583",
+   "x": -538,
+   "y": 288
+  },
+  {
+   "id": "YP1584",
+   "x": -500,
+   "y": 123
+  },
+  {
+   "id": "YP1585",
+   "x": -497,
+   "y": 139
+  },
+  {
+   "id": "YP1589",
+   "x": 949,
+   "y": -295
+  },
+  {
+   "id": "YP1590",
+   "x": -137,
+   "y": 288
+  },
+  {
+   "id": "YP1600",
+   "x": 939,
+   "y": -268
+  },
+  {
+   "id": "YP1605",
+   "x": -481,
+   "y": 196
+  },
+  {
+   "id": "YP1606",
+   "x": -467,
+   "y": 307
+  },
+  {
+   "id": "YP1609",
+   "x": 30,
+   "y": 179
+  },
+  {
+   "id": "YP1611",
+   "x": 29,
+   "y": 174
+  },
+  {
+   "id": "YP1622",
+   "x": -502,
+   "y": 104
+  },
+  {
+   "id": "YP1623",
+   "x": -431,
+   "y": 115
+  },
+  {
+   "id": "YP1624",
+   "x": -336,
+   "y": 174
+  },
+  {
+   "id": "YP1625",
+   "x": 30,
+   "y": 185
+  },
+  {
+   "id": "YP1626",
+   "x": 949,
+   "y": -324
+  },
+  {
+   "id": "YP1633",
+   "x": -132,
+   "y": 289
+  },
+  {
+   "id": "YP1634",
+   "x": -158,
+   "y": 282
+  },
+  {
+   "id": "YP1640",
+   "x": -494,
+   "y": 152
+  },
+  {
+   "id": "YP1641",
+   "x": -495,
+   "y": 149
+  },
+  {
+   "id": "YP1642",
+   "x": -500,
+   "y": 119
+  },
+  {
+   "id": "YP1645",
+   "x": 947,
+   "y": -291
+  },
+  {
+   "id": "YP1646",
+   "x": 968,
+   "y": -345
+  },
+  {
+   "id": "YP1653",
+   "x": -70,
+   "y": 161
+  },
+  {
+   "id": "YP1654",
+   "x": -418,
+   "y": 220
+  },
+  {
+   "id": "YP1658",
+   "x": -46,
+   "y": 242
+  },
+  {
+   "id": "YP1661",
+   "x": 937,
+   "y": -293
+  },
+  {
+   "id": "YP1662",
+   "x": -494,
+   "y": 362
+  },
+  {
+   "id": "YP1663",
+   "x": -425,
+   "y": 221
+  },
+  {
+   "id": "YP757",
+   "x": -430,
+   "y": 120
+  },
+  {
+   "id": "YP759",
+   "x": -422,
+   "y": 163
+  },
+  {
+   "id": "YP761",
+   "x": -434,
+   "y": 98
+  },
+  {
+   "id": "YP762",
+   "x": -446,
+   "y": 43
+  },
+  {
+   "id": "YP765",
+   "x": -427,
+   "y": 140
+  },
+  {
+   "id": "YP767",
+   "x": -415,
+   "y": 136
+  },
+  {
+   "id": "YP768",
+   "x": -436,
+   "y": 82
+  },
+  {
+   "id": "YP771",
+   "x": -434,
+   "y": 94
+  },
+  {
+   "id": "YP775",
+   "x": -445,
+   "y": 48
+  },
+  {
+   "id": "YP776",
+   "x": -419,
+   "y": 116
+  },
+  {
+   "id": "YP782",
+   "x": -436,
+   "y": 87
+  },
+  {
+   "id": "YP784",
+   "x": -429,
+   "y": 123
+  },
+  {
+   "id": "YP787",
+   "x": -423,
+   "y": 158
+  },
+  {
+   "id": "YP788",
+   "x": -443,
+   "y": 57
+  },
+  {
+   "id": "YP790",
+   "x": -428,
+   "y": 134
+  },
+  {
+   "id": "YP793",
+   "x": -417,
+   "y": 128
+  },
+  {
+   "id": "YP794",
+   "x": -416,
+   "y": 188
+  },
+  {
+   "id": "YP831",
+   "x": -160,
+   "y": 80
+  },
+  {
+   "id": "YP856",
+   "x": 914,
+   "y": -231
+  },
+  {
+   "id": "YP857",
+   "x": 916,
+   "y": -236
+  },
+  {
+   "id": "YP868",
+   "x": 999,
+   "y": -460
+  },
+  {
+   "id": "YP869",
+   "x": 1002,
+   "y": -468
+  },
+  {
+   "id": "YP870",
+   "x": 1007,
+   "y": -478
+  },
+  {
+   "id": "YP871",
+   "x": 1034,
+   "y": -522
+  },
+  {
+   "id": "YP873",
+   "x": 1037,
+   "y": -533
+  },
+  {
+   "id": "YP874",
+   "x": 1040,
+   "y": -540
+  },
+  {
+   "id": "YP875",
+   "x": 1056,
+   "y": -582
+  },
+  {
+   "id": "YP876",
+   "x": 1057,
+   "y": -583
+  },
+  {
+   "id": "YP877",
+   "x": 1058,
+   "y": -586
+  },
+  {
+   "id": "YP883",
+   "x": -167,
+   "y": 83
+  },
+  {
+   "id": "YP886",
+   "x": -97,
+   "y": 59
+  },
+  {
+   "id": "YP890",
+   "x": -314,
+   "y": 176
+  },
+  {
+   "id": "YP891",
+   "x": -311,
+   "y": 184
+  },
+  {
+   "id": "YP895",
+   "x": -340,
+   "y": 232
+  },
+  {
+   "id": "YP896",
+   "x": -390,
+   "y": 276
+  },
+  {
+   "id": "YP897",
+   "x": -394,
+   "y": 278
+  },
+  {
+   "id": "YP900",
+   "x": -469,
+   "y": 304
+  },
+  {
+   "id": "YP901",
+   "x": -104,
+   "y": 63
+  },
+  {
+   "id": "YP902",
+   "x": -508,
+   "y": 385
+  },
+  {
+   "id": "YP903",
+   "x": -495,
+   "y": 386
+  },
+  {
+   "id": "YP907",
+   "x": -490,
+   "y": 262
+  },
+  {
+   "id": "YP912",
+   "x": -141,
+   "y": 278
+  },
+  {
+   "id": "YP926",
+   "x": -106,
+   "y": 547
+  },
+  {
+   "id": "YP927",
+   "x": -423,
+   "y": 715
+  },
+  {
+   "id": "YP951",
+   "x": -72,
+   "y": 153
+  },
+  {
+   "id": "YP952",
+   "x": -72,
+   "y": 157
+  },
+  {
+   "id": "YP954",
+   "x": -67,
+   "y": 170
+  },
+  {
+   "id": "YP957",
+   "x": -35,
+   "y": 274
+  },
+  {
+   "id": "YP958",
+   "x": -33,
+   "y": 281
+  },
+  {
+   "id": "YP959",
+   "x": -43,
+   "y": 286
+  },
+  {
+   "id": "YP960",
+   "x": -102,
+   "y": 284
+  },
+  {
+   "id": "YP961",
+   "x": 54,
+   "y": 249
+  },
+  {
+   "id": "YP962",
+   "x": 49,
+   "y": 236
+  },
+  {
+   "id": "YP963",
+   "x": 51,
+   "y": 242
+  },
+  {
+   "id": "YP967",
+   "x": -97,
+   "y": 284
+  },
+  {
+   "id": "YP968",
+   "x": -189,
+   "y": 298
+  },
+  {
+   "id": "YP970",
+   "x": -4,
+   "y": 75
+  },
+  {
+   "id": "YP971",
+   "x": -94,
+   "y": 246
+  },
+  {
+   "id": "YP972",
+   "x": -109,
+   "y": 209
+  },
+  {
+   "id": "YP973",
+   "x": -142,
+   "y": 199
+  },
+  {
+   "id": "YP974",
+   "x": -261,
+   "y": 317
+  },
+  {
+   "id": "YP984",
+   "x": -497,
+   "y": 94
+  },
+  {
+   "id": "YP986",
+   "x": -494,
+   "y": 107
+  },
+  {
+   "id": "YP987",
+   "x": -493,
+   "y": 113
+  },
+  {
+   "id": "YP990",
+   "x": -491,
+   "y": 125
+  },
+  {
+   "id": "YP991",
+   "x": -490,
+   "y": 130
+  },
+  {
+   "id": "YP993",
+   "x": -488,
+   "y": 138
+  },
+  {
+   "id": "YP996",
+   "x": -485,
+   "y": 156
+  },
+  {
+   "id": "YP998",
+   "x": -485,
+   "y": 168
+  },
+  {
+   "id": "YP999",
+   "x": -484,
+   "y": 175
+  }
+ ],
+ "parking_lots": [
+  {
+   "id": "17",
+   "x": -55,
+   "y": 513
+  },
+  {
+   "id": "18",
+   "x": 203,
+   "y": 551
+  },
+  {
+   "id": "19",
+   "x": -539,
+   "y": 720
+  }
+ ],
+ "smartsense": [
+  {
+   "id": "b827eb34adb9",
+   "x": -831,
+   "y": 890
+  },
+  {
+   "id": "b827eb47f6bd",
+   "x": -2374,
+   "y": 811
+  },
+  {
+   "id": "b827eb55ab69",
+   "x": 3079,
+   "y": 2061
+  },
+  {
+   "id": "b827ebac9601",
+   "x": 181,
+   "y": 952
+  },
+  {
+   "id": "b827ebb53abc",
+   "x": 668,
+   "y": 401
+  },
+  {
+   "id": "b827ebb5898f",
+   "x": -1074,
+   "y": -885
+  },
+  {
+   "id": "f60f85f2babb",
+   "x": 674,
+   "y": 396
+  }
+ ]
+}

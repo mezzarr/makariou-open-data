@@ -308,12 +308,39 @@ def main():
                 standby.append({"id": sid, "status": "active" if st == "publishing" else ("broken" if st in ("broken_link", "error") else "waiting"),
                                 "checked": str(r.date.iloc[0]), "detail": str(r.detail.iloc[0])})
 
+    # ---------------- map: where each number is measured (config/basemap.json, config/locations.json) ----------------
+    mapd = None
+    if (ROOT / "config" / "basemap.json").exists() and (ROOT / "config" / "locations.json").exists():
+        bm = load_json(ROOT / "config" / "basemap.json")
+        lc = load_json(ROOT / "config" / "locations.json")
+        uses = {}
+        for ind in panel["camera_indicators"]:
+            uses.setdefault(ind["cam_id"], []).append({"el": EL.get(ind["id"], ind["label"]), "en": ind["label"]})
+        for c in lc["cameras"]:
+            c["uses"] = uses.get(c["cams"][0], [])
+        dv = DATA / "smartnicosia" / "devices.csv"
+        st = pd.read_csv(dv).set_index("device_name").station.to_dict() if dv.exists() else {}
+        for a_ in lc.get("smartsense", []):
+            a_["station"] = str(st.get(a_["id"], "") or "")
+        # one marker per station: a station that changed device keeps the device that reported most recently
+        airf = sorted((DATA / "smartnicosia" / "air").glob("*.csv.gz"))
+        live_dev = set(pd.read_csv(airf[-1], usecols=["device"]).device) if airf else set()
+        best = {}
+        for a_ in lc.get("smartsense", []):
+            k_ = a_["station"] or a_["id"]
+            if k_ not in best or (a_["id"] in live_dev and best[k_]["id"] not in live_dev):
+                best[k_] = a_
+        lc["smartsense"] = list(best.values())
+        sb = {x["id"]: x["status"] for x in standby}
+        mapd = {"roads": bm["roads"], "walls": bm["walls"], "labels": bm["labels"], "segs": bm["segments"], "loc": lc,
+                "standby": {"cam83": sb.get("cam83"), "detector": sb.get("detector")}}
+
     data = {"generated": now.strftime("%Y-%m-%d %H:%M"), "last_week": last_week, "today": today.isoformat(),
             "trial_start": panel.get("trial", {}).get("start_date"), "repo": REPO,
             "holidays": sorted(d_.isoformat() for d_ in hol if d_ >= first),
             "weeks": weeks, "groups": groups, "air": air, "weather": weather, "comp": comp,
             "days": [d_.isoformat() for d_ in days], "times": times, "waze": waze, "bike": bike, "rec": rec,
-            "live_tiles": live_tiles, "centre": [35.16456, 33.36394], "waze_km": WAZE_KM, "notes": notes, "gaps": gaps, "roadworks": roadworks, "tiles": TILES, "standby": standby}
+            "live_tiles": live_tiles, "centre": [35.16456, 33.36394], "waze_km": WAZE_KM, "notes": notes, "gaps": gaps, "roadworks": roadworks, "tiles": TILES, "standby": standby, "map": mapd}
     SITE.mkdir(exist_ok=True)
     html = TEMPLATE.replace("/*DATA*/", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     (SITE / "index.html").write_text(html, encoding="utf-8")
@@ -355,7 +382,7 @@ nav a:hover,nav a:focus-visible{filter:brightness(1.12);outline:none}
 [data-sec=air]{--acc:#0d7064;--tint:#d6efe9}
 [data-sec=weather]{--acc:#3f5a70;--tint:#dfe8ef}
 [data-sec=quality]{--acc:#6e5c44;--tint:#ede4d6}
-[data-sec=notes],[data-sec=dl],[data-sec=src]{--acc:#555555;--tint:#e8e8e8}
+[data-sec=notes],[data-sec=dl],[data-sec=src],[data-sec=map]{--acc:#555555;--tint:#e8e8e8}
 @media (prefers-color-scheme:dark){
 :root{--acc-ink:#111111}
 [data-sec=counts]{--acc:#a495f2;--tint:#251d42}
@@ -364,7 +391,7 @@ nav a:hover,nav a:focus-visible{filter:brightness(1.12);outline:none}
 [data-sec=air]{--acc:#4cc9b4;--tint:#14352d}
 [data-sec=weather]{--acc:#a9bdd0;--tint:#1f2b36}
 [data-sec=quality]{--acc:#cdbda5;--tint:#30291f}
-[data-sec=notes],[data-sec=dl],[data-sec=src]{--acc:#b0b0b0;--tint:#2a2a2a}}
+[data-sec=notes],[data-sec=dl],[data-sec=src],[data-sec=map]{--acc:#b0b0b0;--tint:#2a2a2a}}
 .sec{background:var(--tint);border-radius:16px;padding:0 14px 16px;margin-top:26px;scroll-margin-top:60px;overflow:hidden}
 .sec>h2{display:flex;align-items:center;gap:10px;margin:0 -14px 12px;padding:12px 16px;background:var(--acc);color:var(--acc-ink);font-size:19px}
 .ico{font-size:20px;line-height:1}
@@ -373,6 +400,19 @@ nav a:hover,nav a:focus-visible{filter:brightness(1.12);outline:none}
 .sec .sub{color:var(--ink)}
 .tile[data-sec]{border-top:4px solid var(--acc)}
 .card.wide{grid-column:1/-1}
+#map{margin-top:4px}
+.mapbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin:2px 0 8px}
+.maplg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--ink2)}
+.maplg span{display:inline-flex;align-items:center;gap:5px}
+.mapwrap{position:relative;max-width:980px;margin:0 auto}
+.mapwrap svg{display:block;width:100%;height:auto;background:var(--surface);border-radius:8px;touch-action:manipulation;overflow:hidden;border:1px solid var(--ring)}
+.maplg svg{width:auto;height:auto;flex:none;overflow:visible;display:inline-block}
+.maplg span{white-space:nowrap}
+.mapwrap .mk{cursor:pointer;outline:none}
+.mapwrap .mk:focus-visible .hit{stroke:var(--ink);stroke-width:2}
+.mapnote{font-size:12px;color:var(--ink2);margin:8px 2px 4px}
+:root{--road0:#c9c9c9;--road1:#d9d9d9;--road2:#e9e9e9;--wall:#e6dcc8;--seg:#1b1b1b;--seg2:#8c8c8c}
+@media (prefers-color-scheme:dark){:root{--road0:#4a4a4a;--road1:#3a3a3a;--road2:#2c2c2c;--wall:#3d3628;--seg:#f2f2f2;--seg2:#8a8a8a}}
 .stat{display:flex;gap:22px;flex-wrap:wrap;padding:10px 0 4px}
 .stat .v{font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
 .stat .u{font-size:13px;color:var(--ink2);font-weight:400}
@@ -456,6 +496,13 @@ footer a,.how a{color:inherit}
  <p data-t="how2"></p>
 </div>
 
+<section class="sec" data-sec="map" id="s-map">
+<h2><span class="ico" aria-hidden="true">📍</span><span data-t="mapTitle"></span></h2>
+<p class="sub" data-t="mapSub"></p>
+<p class="src" id="src-map"></p>
+<div class="card wide" id="map"></div>
+</section>
+
 <div class="controls">
  <div class="legend" id="legend"></div>
  <div class="range" role="group" aria-label="Range">
@@ -537,10 +584,20 @@ footer a,.how a{color:inherit}
 "use strict";
 const D = JSON.parse(document.getElementById("data").textContent);
 const T = {
- el:{  sbTitle:"Πηγές σε αναμονή", sbMeta:"Υπάρχουν, αλλά δεν δίνουν ακόμα χρήσιμα δεδομένα. Ελέγχονται αυτόματα κάθε μέρα.", sbSrc:"Πηγή", sbGives:"Τι θα έδινε", sbStatus:"Κατάσταση", sbChecked:"Έλεγχος",
+ el:{  nav_map:"Χάρτης", mapTitle:"Πού μετράμε", mapSub:"Κάθε κάμερα, αισθητήρας και σταθμός που τροφοδοτεί τη σελίδα. Αγγίξτε ή περάστε το ποντίκι πάνω από ένα σημείο για να δείτε τι μετράει.",
+  mapNear:"Μακαρίου", mapAll:"Όλα τα σημεία",
+  lg_cam:"Κάμερα (Smart Nicosia)", lg_camApprox:"Κάμερα, θέση κατά προσέγγιση", lg_standby:"Σε αναμονή / χωρίς δεδομένα", lg_bt:"Αισθητήρας Bluetooth", lg_det:"Μετρητής κυκλοφορίας (βρόχος)",
+  lg_air:"Ποιότητα αέρα / θόρυβος", lg_bike:"Σταθμός nextbike", lg_park:"Αισθητήρας θέσης στάθμευσης", lg_trial:"Τμήμα της πιλοτικής (648 μ.)", lg_south:"Μακαρίου νότια (1.314 μ.)", lg_waze:"Ακτίνα 1 χλμ. για Waze",
+  lg_trialShort:"Πιλοτική", camN:"Κάμερα {c}", camNoUse:"Δεν χρησιμοποιείται στους δείκτες",
+  posExact:"Ακριβής θέση (συντεταγμένες του παρόχου).", posApprox:"Θέση κατά προσέγγιση: {how}.", posExactShort:"ακριβής", posApproxShort:"κατά προσέγγιση",
+  btSensor:"Αισθητήρας Bluetooth {id}", btWhat:"Χρόνος διαδρομής αυτοκινήτων προς τους γειτονικούς αισθητήρες", aqWhat:"Σταθμός του Τμήματος Επιθεώρησης Εργασίας: NO₂, PM10, PM2.5",
+  ssWhat:"Μονάδα Smart Nicosia: NO₂, PM10, PM2.5, O₃, CO, θόρυβος (dB)", bikeWhat:"Διαθέσιμα ποδήλατα",
+  mapNote:"Οι κάμερες με διακεκομμένο περίγραμμα τοποθετήθηκαν από το όνομά τους (διασταύρωση ή κατάστημα) με το OpenStreetMap, γιατί ο Δήμος δεν δίνει τις συντεταγμένες τους. Οι υπόλοιπες θέσεις είναι αυτές που δημοσιεύουν οι ίδιοι οι πάροχοι. Οι {n} μικρές τελείες είναι αισθητήρες θέσεων στάθμευσης του Δήμου, έως 300 μ. από τη Μακαρίου· τα δεδομένα τους συλλέγονται και θα προστεθούν στη σελίδα.",
+  mType:"Είδος", mName:"Όνομα", mWhat:"Τι μετράει", mPos:"Θέση",
+  sbTitle:"Πηγές σε αναμονή", sbMeta:"Υπάρχουν, αλλά δεν δίνουν ακόμα χρήσιμα δεδομένα. Ελέγχονται αυτόματα κάθε μέρα.", sbSrc:"Πηγή", sbGives:"Τι θα έδινε", sbStatus:"Κατάσταση", sbChecked:"Έλεγχος",
   sb_cam83:"Κάμερα 83, είσοδος της πιλοτικής από Αστυνομία (Smart Nicosia)", sbg_cam83:"Αυτοκίνητα που μπαίνουν στο τμήμα της πιλοτικής",
   sbs_cam83_waiting:"Σιωπηλή· τελευταία δεδομένα {last}", sbs_cam83_active:"Στέλνει ξανά δεδομένα (τελευταία {last})",
-  sb_cam121:"Κάμερα 121 «Archiepiskopou Makariou 2 LPR Outbound» (Smart Nicosia, νέα)", sbg_cam121:"Αυτοκίνητα σε σημείο της Μακαρίου που δεν έχει δημοσιευθεί",
+  sb_cam121:"Κάμερα 121 «Archiepiskopou Makariou 2 LPR Outbound» (Smart Nicosia, νέα)", sbg_cam121:"Αυτοκίνητα, πιθανότατα στην οδό Αρχιεπισκόπου Μακαρίου Β΄ (άλλος δρόμος, ~1,6 χλμ. βορειοανατολικά), όχι στη Λεωφόρο Μακαρίου Γ΄",
   sbs_cam121_active:"Στέλνει δεδομένα από {first}· εκτός δεικτών μέχρι να γίνει γνωστή η θέση της", sbs_cam121_waiting:"Χωρίς δεδομένα",
   sb_detector:"Μετρητής κυκλοφορίας (βρόχος) του Τμήματος Δημοσίων Έργων, κόμβος Μακαρίου", sbg_detector:"Οχήματα στον κόμβο, περίπου 150 μ. νότια του τμήματος",
   sbs_detector_waiting:"Καταχωρισμένος, χωρίς τιμές", sbs_detector_active:"Δημοσιεύει τιμές· αποθηκεύονται",
@@ -589,10 +646,20 @@ const T = {
   neutral:"Το έργο δεν παίρνει θέση για την πιλοτική εφαρμογή και δεν συνδέεται με τον Δήμο Λευκωσίας ή άλλη αρχή. Οι δείκτες ορίστηκαν πριν από την έναρξή της.",
   sources:"Πηγές: Smart Nicosia, Δήμος Λευκωσίας (καταμετρήσεις) · Τμήμα Δημοσίων Έργων / Εθνικό Σημείο Πρόσβασης (θέσεις λεωφορείων, Bluetooth, Waze· CC BY 4.0) · Τμήμα Επιθεώρησης Εργασίας (αέρας· CC BY-SA 4.0) · nextbike · Open-Meteo (CC BY 4.0) · © OpenStreetMap.",
   updated:"Ενημερώθηκε: {d}", sec:"δευτ.", median:"Διάμεσος", n:"Μετρήσεις", none:"Δεν υπάρχουν ακόμη δεδομένα."},
- en:{  sbTitle:"Sources on standby", sbMeta:"They exist but give no usable data yet. Checked automatically every day.", sbSrc:"Source", sbGives:"What it would give", sbStatus:"Status", sbChecked:"Checked",
+ en:{  nav_map:"Map", mapTitle:"Where we measure", mapSub:"Every camera, sensor and station that feeds this page. Tap or hover over a point to see what it measures.",
+  mapNear:"Makariou", mapAll:"All points",
+  lg_cam:"Camera (Smart Nicosia)", lg_camApprox:"Camera, approximate position", lg_standby:"On standby / no data", lg_bt:"Bluetooth sensor", lg_det:"Traffic counter (loop)",
+  lg_air:"Air quality / noise", lg_bike:"nextbike station", lg_park:"Parking-space sensor", lg_trial:"Trial stretch (648 m)", lg_south:"Makariou south (1,314 m)", lg_waze:"1 km radius for Waze",
+  lg_trialShort:"Trial", camN:"Camera {c}", camNoUse:"Not used in the indicators",
+  posExact:"Exact position (the provider's coordinates).", posApprox:"Approximate position: {how}.", posExactShort:"exact", posApproxShort:"approximate",
+  btSensor:"Bluetooth sensor {id}", btWhat:"Car journey times to neighbouring sensors", aqWhat:"Department of Labour Inspection station: NO₂, PM10, PM2.5",
+  ssWhat:"Smart Nicosia unit: NO₂, PM10, PM2.5, O₃, CO, noise (dB)", bikeWhat:"Bikes available",
+  mapNote:"Cameras with a dashed outline were placed from their names (a junction or a shop) using OpenStreetMap, because the Municipality does not give their coordinates. All other positions are the providers' own. The {n} small dots are the Municipality's parking-space sensors within 300 m of Makariou; their data are being collected and will be added to the page.",
+  mType:"Type", mName:"Name", mWhat:"What it measures", mPos:"Position",
+  sbTitle:"Sources on standby", sbMeta:"They exist but give no usable data yet. Checked automatically every day.", sbSrc:"Source", sbGives:"What it would give", sbStatus:"Status", sbChecked:"Checked",
   sb_cam83:"Camera 83, trial entrance from Police St (Smart Nicosia)", sbg_cam83:"Cars entering the trial stretch",
   sbs_cam83_waiting:"Silent; last data {last}", sbs_cam83_active:"Sending data again (last {last})",
-  sb_cam121:"Camera 121 \"Archiepiskopou Makariou 2 LPR Outbound\" (Smart Nicosia, new)", sbg_cam121:"Cars at an unpublished point on Makariou",
+  sb_cam121:"Camera 121 \"Archiepiskopou Makariou 2 LPR Outbound\" (Smart Nicosia, new)", sbg_cam121:"Cars, probably on Archiepiskopou Makariou II Street (a different street, ~1.6 km north-east), not on Makariou III Avenue",
   sbs_cam121_active:"Sending data since {first}; kept out of the indicators until its location is known", sbs_cam121_waiting:"No data",
   sb_detector:"Public Works traffic counter (loop), Makariou junction", sbg_detector:"Vehicles at the junction, about 150 m south of the stretch",
   sbs_detector_waiting:"Listed, no values", sbs_detector_active:"Publishing values; stored",
@@ -653,7 +720,7 @@ const el = (tag, attrs, text) => { const e = document.createElement(tag); for (c
 const NS = "http://www.w3.org/2000/svg";
 const sv = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const a in attrs) e.setAttribute(a, attrs[a]); return e; };
 const HOL = new Set(D.holidays);
-const ICON = {counts: "📷", times: "⏱️", live: "🚦", air: "🌫️", weather: "🌤️", quality: "🔎", notes: "📝", src: "📚", dl: "⬇️"};
+const ICON = {map: "📍", counts: "📷", times: "⏱️", live: "🚦", air: "🌫️", weather: "🌤️", quality: "🔎", notes: "📝", src: "📚", dl: "⬇️"};
 const GH = "https://github.com/" + D.repo, TREE = GH + "/tree/main/", BLOB = GH + "/blob/main/";
 const LIC = {by: ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"], bysa: ["CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
   odbl: ["ODbL", "https://www.openstreetmap.org/copyright"], cc0: ["CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/"], none: null};
@@ -687,7 +754,7 @@ const SRC = {
        what: {el: "Γεωμετρία των τμημάτων βόρεια (648 μ.) και νότια (1.314 μ.)", en: "Geometry of the north (648 m) and south (1,314 m) segments"}, since: "", every: {el: "μία φορά", en: "once"},
        data: "config/corridor.json", script: "collect/build_corridor.py"},
 };
-const SEC_SRC = {counts: ["sn"], times: ["rt", "bt", "osm"], live: ["waze", "bike"], air: ["aq"], weather: ["om"], quality: ["sn", "rt"], notes: ["sit"]};
+const SEC_SRC = {map: ["sn", "bt", "bike", "aq", "osm"], counts: ["sn"], times: ["rt", "bt", "osm"], live: ["waze", "bike"], air: ["aq"], weather: ["om"], quality: ["sn", "rt"], notes: ["sit"]};
 function link(text, href) { return el("a", {href, target: "_blank", rel: "noopener"}, text); }
 function srcLine(p, keys) {
   p.replaceChildren(el("b", null, t("srcLabel") + ": "));
@@ -931,6 +998,141 @@ function renderWeather() {
     c.appendChild(tableView([t("wk"), t("tyear"), t("lyear")], rows)); });
 }
 
+let mapView = localStorage.getItem("mk-map") === "all" ? "all" : "near";
+function mkShape(kind, size, o) {
+  // kind: cam | bt | det | air | bike | park ; o: {hollow, dashed}
+  const r = size, g = sv("g", {});
+  const col = {cam: "var(--s1)", bt: "var(--s2)", det: "var(--s3)", air: "var(--ink2)", bike: "var(--ink2)", park: "var(--ink2)"}[kind];
+  const fill = o.hollow ? "var(--surface)" : col, sw = o.sw || Math.max(r * 0.28, 0.1);
+  let e;
+  if (kind === "bt") e = sv("path", {d: `M0,${-r * 1.25}L${r * 1.25},0L0,${r * 1.25}L${-r * 1.25},0Z`});
+  else if (kind === "det") e = sv("rect", {x: -r, y: -r, width: 2 * r, height: 2 * r});
+  else if (kind === "air") e = sv("path", {d: `M0,${-r * 1.3}L${r * 1.2},${r * 0.9}L${-r * 1.2},${r * 0.9}Z`});
+  else e = sv("circle", {r});
+  e.setAttribute("fill", kind === "bike" ? "var(--surface)" : fill);
+  e.setAttribute("stroke", kind === "park" ? "none" : (kind === "bike" ? col : (o.hollow ? col : "var(--surface)")));
+  e.setAttribute("stroke-width", kind === "bike" ? sw * 1.4 : sw);
+  if (o.dashed) e.setAttribute("stroke-dasharray", `${r * 0.5} ${r * 0.35}`);
+  if (o.dashed && !o.hollow) { e.setAttribute("stroke", "var(--ink)"); e.setAttribute("fill-opacity", "0.55"); }
+  e.classList.add("hit"); g.appendChild(e); return g;
+}
+function swatch(kind, o) { const s = sv("svg", {width: 16, height: 16, viewBox: "-8 -8 16 16", "aria-hidden": "true"}); s.appendChild(mkShape(kind, kind === "park" ? 2.5 : 5, Object.assign({sw: 1.4}, o || {}))); return s; }
+function lineSwatch(color, w, dash) { const s = sv("svg", {width: 22, height: 10, "aria-hidden": "true"}); s.appendChild(sv("line", Object.assign({x1: 1, y1: 5, x2: 21, y2: 5, stroke: color, "stroke-width": w, "stroke-linecap": "round"}, dash ? {"stroke-dasharray": dash} : {}))); return s; }
+
+function renderMap() {
+  const box = document.getElementById("map"); if (!box) return; box.replaceChildren();
+  const M = D.map; if (!M) { box.appendChild(el("p", {class: "empty"}, t("none"))); return; }
+  const L_ = M.loc;
+  const bar = el("div", {class: "mapbar"}); box.appendChild(bar);
+  const lg = el("div", {class: "maplg"}); bar.appendChild(lg);
+  [[swatch("cam"), t("lg_cam")], [swatch("cam", {dashed: true}), t("lg_camApprox")], [swatch("cam", {hollow: true}), t("lg_standby")],
+   [swatch("bt"), t("lg_bt")], [swatch("det", {hollow: true}), t("lg_det")], [swatch("air"), t("lg_air")],
+   [swatch("bike"), t("lg_bike")], [swatch("park"), t("lg_park")],
+   [lineSwatch("var(--seg)", 5), t("lg_trial")], [lineSwatch("var(--seg2)", 4), t("lg_south")], [lineSwatch("var(--ink2)", 1.5, "4 3"), t("lg_waze")]]
+    .forEach(([sw, txt]) => { const sp = el("span"); sp.appendChild(sw); sp.appendChild(document.createTextNode(txt)); lg.appendChild(sp); });
+  const tg = el("div", {class: "range", role: "group", "aria-label": t("mapTitle")}); bar.appendChild(tg);
+  [["near", t("mapNear")], ["all", t("mapAll")]].forEach(([k, txt]) => { const b = el("button", {"aria-pressed": mapView === k}, txt);
+    b.addEventListener("click", () => { mapView = k; localStorage.setItem("mk-map", k); renderMap(); }); tg.appendChild(b); });
+
+  const V = mapView === "near" ? [-1000, -820, 1000, 1020] : [-2150, -1800, 1900, 1700];   // x0, y0, x1, y1 (metres)
+  const Wm = V[2] - V[0], Hm = V[3] - V[1];
+  const wrap = el("div", {class: "mapwrap"}); box.appendChild(wrap);
+  const k = Math.min(wrap.clientWidth || 900, 980) / Wm;            // px per metre
+  const P = px => px / k;                                             // px -> metres
+  const svg = sv("svg", {viewBox: `${V[0]} ${-V[3]} ${Wm} ${Hm}`, role: "img", "aria-label": t("mapTitle")});
+  wrap.appendChild(svg);
+  const inView = (x, y, pad) => x >= V[0] - pad && x <= V[2] + pad && y >= V[1] - pad && y <= V[3] + pad;
+  const path = pts => "M" + pts.map(([x, y]) => x + "," + (-y)).join("L");
+  // streets
+  const cls = [["var(--road0)", 4], ["var(--road1)", 2.6], ["var(--road2)", 1.6], ["var(--road1)", 2]];
+  [2, 1, 3, 0].forEach(ci => { const d = M.roads[ci].map(path).join(""); if (!d) return;
+    svg.appendChild(sv("path", Object.assign({d, fill: "none", stroke: cls[ci][0], "stroke-width": P(cls[ci][1]), "stroke-linecap": "round", "stroke-linejoin": "round"}, ci === 3 ? {"stroke-dasharray": `${P(3)} ${P(2)}`} : {}))); });
+  M.walls.forEach(w => svg.appendChild(sv("path", {d: path(w), fill: "none", stroke: "var(--wall)", "stroke-width": P(7), "stroke-linecap": "round"})));
+  // Waze radius
+  svg.appendChild(sv("circle", {cx: 0, cy: 0, r: L_.waze_radius_m, fill: "none", stroke: "var(--ink2)", "stroke-width": P(1.2), "stroke-dasharray": `${P(5)} ${P(4)}`, opacity: 0.7}));
+  // Makariou segments
+  if (M.segs.makariou_south) svg.appendChild(sv("path", {d: path(M.segs.makariou_south), fill: "none", stroke: "var(--seg2)", "stroke-width": P(5), "stroke-linecap": "round"}));
+  if (M.segs.makariou_north) svg.appendChild(sv("path", {d: path(M.segs.makariou_north), fill: "none", stroke: "var(--seg)", "stroke-width": P(7), "stroke-linecap": "round"}));
+  // street labels
+  const fs = P(11);
+  M.labels.forEach(l => { if (!inView(l.x, l.y, 0)) return;
+    const tx = sv("text", {x: l.x, y: -l.y, "font-size": fs, "text-anchor": "middle", "dominant-baseline": "middle", fill: "var(--ink2)",
+      transform: `rotate(${l.a} ${l.x} ${-l.y})`, "paint-order": "stroke", stroke: "var(--surface)", "stroke-width": P(3), "stroke-linejoin": "round"});
+    tx.textContent = l.t; svg.appendChild(tx); });
+  const trialLbl = M.segs.makariou_north ? M.segs.makariou_north[Math.floor(M.segs.makariou_north.length / 2)] : null;
+
+  // points: build a list, then cluster cameras that overlap at this scale
+  const tip = el("div", {class: "tip"}); wrap.appendChild(tip);
+  const pts = [];
+  (L_.parking || []).forEach(p => pts.push({kind: "park", x: p.x, y: p.y, title: t("lg_park"), lines: [p.id], quiet: true}));
+  (L_.bikes || []).forEach(p => pts.push({kind: "bike", x: p.x, y: p.y, title: "nextbike: " + p.name, lines: [t("bikeWhat")]}));
+  (L_.air || []).forEach(p => pts.push({kind: "air", x: p.x, y: p.y, title: p[lang] || p.en, lines: [t("aqWhat"), t("posExact")]}));
+  (L_.smartsense || []).forEach(p => pts.push({kind: "air", x: p.x, y: p.y, title: "Smart Nicosia " + (p.station || p.id), lines: [t("ssWhat"), t("posExact")]}));
+  (L_.bluetooth || []).forEach(p => pts.push({kind: "bt", x: p.x, y: p.y, title: t("btSensor", {id: p.id}) + " · " + (lang === "el" ? p.el : p.en), lines: [t("btWhat"), t("posExact")]}));
+  if (L_.detector) pts.push({kind: "det", x: L_.detector.x, y: L_.detector.y, hollow: M.standby.detector !== "active", title: t("sb_detector"),
+    lines: [t("sbg_detector"), M.standby.detector === "active" ? t("st_active") : t("sbs_detector_waiting"), t("posExact")]});
+  const cams = L_.cameras.map(c => ({kind: "cam", x: c.x, y: c.y, ids: c.cams, c}));
+  const R = P(7), used = new Set(), clusters = [];
+  cams.forEach((a, i) => { if (used.has(i)) return; const cl = [a]; used.add(i);
+    cams.forEach((b, j) => { if (!used.has(j) && Math.hypot(a.x - b.x, a.y - b.y) < R * 2.2) { cl.push(b); used.add(j); } }); clusters.push(cl); });
+  clusters.forEach(cl => {
+    const x = cl.reduce((s_, q) => s_ + q.x, 0) / cl.length, y = cl.reduce((s_, q) => s_ + q.y, 0) / cl.length;
+    const allExact = cl.every(q => q.c.exact);
+    const stand = cl.every(q => q.c.cams[0] === 83 ? D.map.standby.cam83 !== "active" : q.c.cams[0] === 121);
+    const lines = [];
+    cl.forEach(q => { const c = q.c, id = c.cams[0];
+      lines.push("▸ " + t("camN", {c: id}) + " · " + c.name);
+      (c.uses.length ? c.uses : [{el: t("camNoUse"), en: t("camNoUse")}]).forEach(u => lines.push("   " + u[lang]));
+      if (id === 83 && D.map.standby.cam83 !== "active") lines.push("   ⏸ " + t("sbs_cam83_waiting", {last: "22 Οκτ 2026"}).split("·")[0]);
+      lines.push("   " + (c.exact ? t("posExact") : t("posApprox", {how: lang === "el" ? c.how_el : c.how_en}))); });
+    pts.push({kind: "cam", x, y, dashed: !allExact && !stand, hollow: stand, label: cl.map(q => q.c.cams[0]).sort((a, b) => a - b).join(", "),
+              title: lang === "el" ? cl[0].c.where_el : cl[0].c.where_en, lines});
+  });
+  const order = {park: 0, bike: 1, air: 2, bt: 3, det: 4, cam: 5};
+  pts.sort((a, b) => order[a.kind] - order[b.kind]);
+  const show = (p, gx, gy) => {
+    tip.replaceChildren(el("div", {class: "t"}, p.title));
+    p.lines.forEach(l => tip.appendChild(el("div", {style: "white-space:pre-wrap"}, l)));
+    tip.style.display = "block";
+    const W_ = wrap.clientWidth, sx = (gx - V[0]) * (W_ / Wm), sy = (V[3] - gy) * (W_ / Wm);
+    tip.style.left = Math.max(4, Math.min(W_ - tip.offsetWidth - 4, sx + 12)) + "px";
+    tip.style.top = Math.max(4, sy - tip.offsetHeight - 10) + "px";
+  };
+  const hide = () => { tip.style.display = "none"; };
+  pts.forEach(p => { if (!inView(p.x, p.y, P(10))) return;
+    const size = p.kind === "park" ? P(1.8) : p.kind === "bike" ? P(3.6) : P(6);
+    const g = mkShape(p.kind, size, {hollow: p.hollow, dashed: p.dashed});
+    g.setAttribute("transform", `translate(${p.x} ${-p.y})`);
+    if (!p.quiet) { g.classList.add("mk"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button"); g.setAttribute("aria-label", p.title + ". " + p.lines.join(". "));
+      g.appendChild(sv("circle", {r: Math.max(size * 1.8, P(11)), fill: "transparent"}));
+      g.addEventListener("mouseenter", () => show(p, p.x, p.y)); g.addEventListener("mouseleave", hide);
+      g.addEventListener("focus", () => show(p, p.x, p.y)); g.addEventListener("blur", hide);
+      g.addEventListener("click", ev => { ev.stopPropagation(); tip.style.display === "block" && tip.firstChild && tip.firstChild.textContent === p.title ? hide() : show(p, p.x, p.y); }); }
+    svg.appendChild(g);
+    if (p.label && mapView === "near") { const tx = sv("text", {x: p.x + P(9), y: -p.y + P(4), "font-size": P(11.5), "font-weight": 600, fill: "var(--ink)",
+        "paint-order": "stroke", stroke: "var(--surface)", "stroke-width": P(3), "stroke-linejoin": "round"}); tx.textContent = p.label; svg.appendChild(tx); }
+  });
+  if (trialLbl && inView(trialLbl[0], trialLbl[1], 0)) { const tx = sv("text", {x: trialLbl[0] + P(14), y: -trialLbl[1] - P(14), "font-size": P(12.5), "font-weight": 700, fill: "var(--ink)",
+      "paint-order": "stroke", stroke: "var(--surface)", "stroke-width": P(3.5), "stroke-linejoin": "round"}); tx.textContent = t("lg_trialShort"); svg.appendChild(tx); }
+  svg.addEventListener("click", hide);
+  // scale bar + attribution
+  const sb_ = sv("g", {}), x0 = V[0] + P(14), y0 = -V[1] - P(16), len = mapView === "near" ? 200 : 500;
+  sb_.appendChild(sv("line", {x1: x0, y1: y0, x2: x0 + len, y2: y0, stroke: "var(--ink2)", "stroke-width": P(2)}));
+  const st_ = sv("text", {x: x0, y: y0 - P(5), "font-size": P(10.5), fill: "var(--ink2)"}); st_.textContent = len + " μ."; sb_.appendChild(st_); svg.appendChild(sb_);
+  const at = sv("text", {x: V[2] - P(8), y: -V[1] - P(8), "font-size": P(10), fill: "var(--ink2)", "text-anchor": "end"}); at.textContent = "© OpenStreetMap contributors"; svg.appendChild(at);
+  box.appendChild(el("p", {class: "mapnote"}, t("mapNote", {n: (L_.parking || []).length})));
+  // table view
+  const rows = [];
+  L_.cameras.forEach(c => rows.push([t("lg_cam"), t("camN", {c: c.cams[0]}) + " · " + c.name, (c.uses.map(u => u[lang]).join("; ") || t("camNoUse")), c.exact ? t("posExactShort") : t("posApproxShort")]));
+  (L_.bluetooth || []).forEach(p => rows.push([t("lg_bt"), p.id + " · " + (lang === "el" ? p.el : p.en), t("btWhat"), t("posExactShort")]));
+  if (L_.detector) rows.push([t("lg_det"), t("sb_detector"), t("sbg_detector"), t("posExactShort")]);
+  (L_.air || []).forEach(p => rows.push([t("lg_air"), p[lang] || p.en, t("aqWhat"), t("posExactShort")]));
+  (L_.smartsense || []).forEach(p => rows.push([t("lg_air"), "Smart Nicosia " + (p.station || p.id), t("ssWhat"), t("posExactShort")]));
+  (L_.bikes || []).forEach(p => rows.push([t("lg_bike"), p.name, t("bikeWhat"), t("posExactShort")]));
+  const tv = tableView([t("mType"), t("mName"), t("mWhat"), t("mPos")], rows); box.appendChild(tv);
+  tv.querySelectorAll("td").forEach(td => td.classList.add("txt"));
+}
+
 function renderStandby(box) {
   if (!D.standby || !D.standby.length) return;
   const c = card(box, t("sbTitle"), t("sbMeta")); c.classList.add("wide");
@@ -993,7 +1195,7 @@ function render() {
   [["dl1", base + "/raw/main/downloads/daily.csv"], ["dl2", base + "/raw/main/downloads/weekly.csv"], ["dl3", base + "/blob/main/reports/latest.md"], ["dl4", base + "#readme"]]
     .forEach(([k, h]) => dl.appendChild(el("a", {href: h}, t(k))));
   document.getElementById("updated").textContent = t("updated", {d: D.generated});
-  renderSources(); renderTiles(); renderCounts(); renderTimes(); renderLive(); renderAir(); renderWeather(); renderQuality(); renderNotes();
+  renderSources(); renderTiles(); renderMap(); renderCounts(); renderTimes(); renderLive(); renderAir(); renderWeather(); renderQuality(); renderNotes();
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("mk-lang", lang); render(); }));
 document.querySelectorAll("[data-range]").forEach(b => b.addEventListener("click", () => { range = +b.dataset.range; localStorage.setItem("mk-range", range); render(); }));
