@@ -1,0 +1,112 @@
+name: live recorder
+
+# Records the sources that keep no history (bus positions every 30 s; Bluetooth journey times,
+# Waze alerts, nextbike every 5 min) with no server of our own.
+#
+# How it stays on: each run records for up to 5.5 h (GitHub's job limit is 6 h), and shortly
+# before it ends it starts the next run, which waits for it to finish (concurrency group), so the
+# hand-over gap is a minute or two. Recording happens only inside the windows in collect/windows.py
+# (Mon-Fri 06:30-22:15, Sat-Sun 08:30-17:30, Cyprus time). An hourly watchdog run starts the first
+# recording of the day and restarts recording after any failure; when a recording is already
+# running, the watchdog exits within seconds.
+#
+# Fallback: if GitHub ever objects to this use, run collect/live_poller.py on any always-on machine
+# instead (poller/README.md). The data format is the same.
+
+on:
+  schedule:
+    - cron: "10 * * * *"
+  workflow_dispatch:
+    inputs:
+      chain:
+        description: "set by the recorder itself when it hands over; leave false"
+        default: "false"
+      minutes:
+        description: "how long to record (a short value is a quick test; it does not hand over)"
+        default: "330"
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.c.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHAIN: ${{ github.event.inputs.chain }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          if ! python3 collect/windows.py; then echo "go=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$CHAIN" = "true" ]; then echo "go=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          busy=$(gh run list -R "$REPO" --workflow recorder.yml --limit 20 --json databaseId,status \
+                 -q "[.[] | select(.status != \"completed\" and .databaseId != $RUN_ID)] | length")
+          if [ "$busy" -gt 0 ]; then
+            echo "a recording is already running or queued"
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  record:
+    needs: check
+    if: needs.check.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    concurrency:
+      group: recorder
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: record
+        env:
+          MINUTES: ${{ github.event.inputs.minutes }}
+        run: |
+          date +%s > "$RUNNER_TEMP/started"
+          python collect/live_poller.py --window --minutes "${MINUTES:-330}"
+      - name: hand over to the next run if the window is still open
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref_name }}
+        run: |
+          # only after a real recording (>= 60 min), so a crash cannot loop; the watchdog covers the rest
+          started=$(cat "$RUNNER_TEMP/started" 2>/dev/null || date +%s)
+          ran=$(( $(date +%s) - started ))
+          if [ "$ran" -ge 3600 ] && python collect/windows.py; then
+            gh workflow run recorder.yml -R "$REPO" --ref "$REF" -f chain=true
+          fi
+      - name: bus traversals for today
+        if: always()
+        run: |
+          D=$(TZ=Asia/Nicosia date +%F)
+          if [ -f "raw/bus/$D.csv" ]; then python collect/bus_traversals.py --date "$D"; fi
+      - name: keep the raw bus positions for 90 days (too big for git)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-bus-${{ github.run_id }}
+          path: raw/bus/
+          retention-days: 90
+          if-no-files-found: ignore
+      - name: commit
+        if: always()
+        run: |
+          git config user.name "makariou-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/bus data/bluetooth data/waze data/nextbike data/poller 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "data: live recorder $(TZ=Asia/Nicosia date '+%F %H:%M')"
+          for i in 1 2 3 4 5; do git pull --rebase --autostash && git push && break; sleep $((i * 10)); done

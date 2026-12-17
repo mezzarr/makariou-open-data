@@ -1,0 +1,40 @@
+{
+ "version": "1 (17 Dec 2026), fixed before the trial starts. Change only with a dated note in METHOD.md.",
+ "trial": {
+  "description": "Private cars allowed one-way northbound on Makariou north, Mon-Fri 09:00-17:00, 6-month pilot (council vote 16 Dec 2026; Traffic Body and Ministry approval pending).",
+  "start_date": null,
+  "end_date": null,
+  "window": {"weekdays": [0, 1, 2, 3, 4], "hours": [9, 10, 11, 12, 13, 14, 15, 16]},
+  "buffer_hours_after": [17, 18],
+  "control_note": "Control = same lines on weekend days 09-17 and weekday hours outside 09-19. Effect ~ (window_after - window_before) - (control_after - control_before)."
+ },
+ "camera_indicators": [
+  {"id": "N_cars_in_lpr",    "group": "Makariou north (trial stretch)", "label": "Cars entering, i-storm LPR camera", "cam_id": 86, "lines": ["Makariou (i-storm) LPR IN"], "measure": "car"},
+  {"id": "N_cars_out_lpr",   "group": "Makariou north (trial stretch)", "label": "Cars leaving, i-storm LPR camera", "cam_id": 86, "lines": ["Makariou (i-storm) LPR OUT"], "measure": "car"},
+  {"id": "N_cars_police",    "group": "Makariou north (trial stretch)", "label": "Cars at trial entry, from Police St. (cam 83, silent in Nov 2026)", "cam_id": 83, "lines": ["MK (From Police St.) IN"], "measure": "car"},
+  {"id": "N_cars_mid",       "group": "Makariou north (trial stretch)", "label": "Cars, mid-stretch (Beer & Beer, both directions)", "cam_id": 46, "lines": ["MK Beer & Beer IN V", "MK Beer & Beer OUT V"], "measure": "car"},
+  {"id": "N_buses_mid",      "group": "Makariou north (trial stretch)", "label": "Buses, mid-stretch (Beer & Beer, both directions)", "cam_id": 46, "lines": ["MK Beer & Beer IN V", "MK Beer & Beer OUT V"], "measure": "bus"},
+  {"id": "N_bikes_mid",      "group": "Makariou north (trial stretch)", "label": "Bicycles, mid-stretch (Beer & Beer, both directions)", "cam_id": 46, "lines": ["MK Beer & Beer IN V", "MK Beer & Beer OUT V"], "measure": "bike"},
+  {"id": "N_peds_istorm",    "group": "Makariou north (trial stretch)", "label": "Pedestrians, i-storm pavement (north end)", "cam_id": 48, "lines": ["MK istorm P"], "measure": "people"},
+  {"id": "N_peds_arnaldas",  "group": "Makariou north (trial stretch)", "label": "Pedestrians, Arnaldas pavement", "cam_id": 44, "lines": ["MK Arnaldas P"], "measure": "people"},
+  {"id": "N_peds_stasandrou","group": "Makariou north (trial stretch)", "label": "Pedestrians, Stasandrou pavement", "cam_id": 43, "lines": ["MK Stasandrou P"], "measure": "people"},
+  {"id": "S_cars_ethnikis",  "group": "Makariou south", "label": "Cars, Makariou at Ethnikis Frouras", "cam_id": 107, "lines": ["Arch. Makariou (Ethnikis Froura Gonia)"], "measure": "car"},
+  {"id": "K_mnasiadou_turn", "group": "Knock-on streets", "label": "Cars turning into Mnasiadou from Makariou (parking turn)", "cam_id": 67, "lines": ["ST Mnasiadou from Makariou IN V"], "measure": "car"},
+  {"id": "K_stasik_cars",    "group": "Knock-on streets", "label": "Cars, Stasikratous x Mnasiadou", "cam_id": 117, "lines": ["Stasikratous (Mnasiadou crosspoint)"], "measure": "car"},
+  {"id": "K_stasik_peds",    "group": "Knock-on streets", "label": "Pedestrians, Stasikratous x Mnasiadou", "cam_id": 117, "lines": ["Stasikratous (Mnasiadou crosspoint)"], "measure": "people"},
+  {"id": "K_evagorou_cars",  "group": "Knock-on streets", "label": "Cars, Evagorou at Makariou junction", "cam_id": 45, "lines": ["MK Evagorou (istorm) V"], "measure": "car"},
+  {"id": "K_spyrou_cars",    "group": "Knock-on streets", "label": "Cars, Spyrou Kyprianou (Stasikratous camera)", "cam_id": 55, "lines": ["ST Spyrou Kyprianou V"], "measure": "car"},
+  {"id": "C_ledras_peds",    "group": "Controls (away from the trial)", "label": "Pedestrians, Ledra St at Eleftheria Sq", "cam_id": 102, "lines": ["Ledras Start (Square)"], "measure": "people"},
+  {"id": "C_onasagorou_peds","group": "Controls (away from the trial)", "label": "Pedestrians, Onasagorou St", "cam_id": 109, "lines": ["Onasagorou Start (Square)"], "measure": "people"},
+  {"id": "C_matsi_cars",     "group": "Controls (away from the trial)", "label": "Cars, Kyriakou Matsi (Junior, both directions)", "cam_id": 31, "lines": ["KM Junior IN V", "KM Junior OUT V"], "measure": "car"}
+ ],
+ "bluetooth_pairs": {
+  "1012->7098": "Makariou south, northbound (Lemesou/Kennedy -> Lykavitou)",
+  "7098->1012": "Makariou south, southbound (Lykavitou -> Lemesou/Kennedy)",
+  "7098->7099": "Lykavitou -> Griva Digeni II (westbound)",
+  "7099->7098": "Griva Digeni II -> Lykavitou (eastbound)",
+  "1014->1011": "Makariou/Evagorou -> Griva/Severi",
+  "1014->1003": "Makariou/Evagorou -> Nikis/Griva/D. Akrita"
+ },
+ "air_quality": {"pollutants": ["NO2", "PM10", "PM2.5"], "stations": {"nicosia_traffic": "Nicosia Traffic station (~2 km SW, city reference)", "nicosia_residential": "Nicosia Residential station (background)"}}
+}

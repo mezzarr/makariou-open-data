@@ -1,0 +1,15 @@
+# /etc/systemd/system/makariou-poller.service   (Raspberry Pi / Linux VPS)
+[Unit]
+Description=Makariou open data live poller (bus, Bluetooth, Waze, nextbike)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/makariou-open-data
+ExecStart=/home/pi/makariou-open-data/.venv/bin/python collect/live_poller.py
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

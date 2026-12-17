@@ -1,0 +1,119 @@
+cam_id,cam_name,status,created_utc,line,line_direction,line_count_type,line_types
+31,Kyriakou Matsi cam01,started,2023-08-03,KM Junior IN V,2,0,"car,motorcycle,bus,truck"
+31,Kyriakou Matsi cam01,started,2023-08-03,KM Junior OUT V,1,0,"car,motorcycle,bus,truck"
+32,Kyriakou Matsi cam02,started,2023-08-03,KM Agathonos IN V,1,0,"car,motorcycle,bus,truck"
+32,Kyriakou Matsi cam02,started,2023-08-03,KM Agathonos OUT V,2,0,"car,motorcycle,bus,truck"
+32,Kyriakou Matsi cam02,started,2023-08-03,KM Junior P 1,0,0,people
+33,Kyriakou Matsi cam03,started,2023-08-03,KM P,0,0,people
+34,Kyriakou Matsi cam05,started,2023-08-03,KM Daidalou IN V,1,0,"car,motorcycle,bus,truck"
+34,Kyriakou Matsi cam05,started,2023-08-03,KM Daidalou OUT V,2,0,"car,motorcycle,bus,truck"
+35,Kyriakou Matsi cam06,started,2023-08-03,KM Glafkou IN V,2,0,"bike,car,motorcycle,bus,truck"
+35,Kyriakou Matsi cam06,started,2023-08-03,KM Glafkou OUT V,1,0,"bike,car,motorcycle,bus,truck"
+35,Kyriakou Matsi cam06,started,2023-08-03,KM Kratinou IN V,2,0,"bike,car,motorcycle,bus,truck"
+35,Kyriakou Matsi cam06,started,2023-08-03,KM Kratinou OUT V,1,0,"bike,car,motorcycle,bus,truck"
+36,Kyriakou Matsi cam07,started,2023-08-03,KM Petrolina P 1,0,0,people
+36,Kyriakou Matsi cam07,started,2023-08-03,KM Petrolina P 2,0,0,people
+37,Kyriakou Matsi cam08,started,2023-08-03,KM Chiou IN V,2,0,"bike,car,motorcycle,bus,truck"
+37,Kyriakou Matsi cam08,started,2023-08-03,KM Chiou OUT V,1,0,"bike,car,motorcycle,bus,truck"
+37,Kyriakou Matsi cam08,started,2023-08-03,KM Vino C. IN V,2,0,"bike,car,motorcycle,bus,truck"
+37,Kyriakou Matsi cam08,started,2023-08-03,KM Vino C. OUT V,1,0,"bike,car,motorcycle,bus,truck"
+39,Makariou Avenue cam09,started,2023-08-03,MK Iras P,0,0,people
+39,Makariou Avenue cam09,started,2023-08-03,MK Iras V,1,0,"bike,car,motorcycle,bus,truck"
+40,Makariou Avenue cam08,started,2023-08-03,MK Mpoumpoulinas P,0,0,people
+40,Makariou Avenue cam08,started,2023-08-03,MK Mpoumpoulinas V IN/OUT,0,1,"bike,car,motorcycle,bus,truck"
+41,Makariou Avenue cam07,started,2023-08-03,MK Gregoriou Xen. P,0,0,people
+41,Makariou Avenue cam07,started,2023-08-03,MK Gregoriou Xen. V IN,0,1,"bike,car,motorcycle,bus,truck"
+42,Makariou Avenue cam06,started,2023-08-03,MK Ayias Elenis P,0,0,people
+42,Makariou Avenue cam06,started,2023-08-03,MK Ayias Elenis V IN,0,1,"bike,car,motorcycle,bus,truck"
+43,Makariou Avenue cam05,started,2023-08-03,MK Stasandrou P,0,0,people
+44,Makariou Avenue cam04,started,2023-08-03,MK Arnaldas P,0,0,people
+45,Makariou Avenue cam02,started,2023-08-03,MK Evagorou (istorm) V,0,0,"bike,car,motorcycle,bus,truck"
+45,Makariou Avenue cam02,started,2023-08-03,MK Leventi (storm) V,0,0,"bike,car,motorcycle,bus,truck"
+46,Makariou Avenue cam11,started,2023-08-03,MK Beer & Beer IN V,1,0,"bike,car,motorcycle,bus,truck"
+46,Makariou Avenue cam11,started,2023-08-03,MK Beer & Beer OUT V,2,0,"bike,car,motorcycle,bus,truck"
+47,Makariou Avenue cam11,started,2023-08-03,MK Beer & Beer P,0,0,people
+48,Makariou Avenue cam03,started,2023-08-03,MK istorm P,0,0,people
+49,Makariou Avenue cam03,started,2023-08-03,MK istorm IN V,1,0,"bike,car,motorcycle,bus,truck"
+49,Makariou Avenue cam03,started,2023-08-03,MK istorm OUT V,2,0,"bike,car,motorcycle,bus,truck"
+50,Makariou Avenue cam10,started,2023-08-03,MK Annis Komninis P,0,0,"people,bike,motorcycle"
+51,Makariou (Iras) cam14,started,2023-08-03,Iras P,0,0,people
+51,Makariou (Iras) cam14,started,2023-08-03,Iras V,0,0,"bike,car,motorcycle,bus,truck"
+52,Makariou (Aphrodites) cam18,started,2023-08-03,Aphroditis IN V,2,0,"bike,car,motorcycle,bus,truck"
+52,Makariou (Aphrodites) cam18,started,2023-08-03,Aphroditis OUT V,1,0,"bike,car,motorcycle,bus,truck"
+53,Makariou (Grigoriou Xenopoulou) cam16,started,2023-08-03,Gregoriou Xenopoulou P,0,0,people
+53,Makariou (Grigoriou Xenopoulou) cam16,started,2023-08-03,Gregoriou Xenopoulou V,0,0,"bike,car,motorcycle,bus,truck"
+54,Makariou (Agias Elenis) cam17,started,2023-08-03,Ayias Elenis P,0,0,people
+54,Makariou (Agias Elenis) cam17,started,2023-08-03,Ayias Elenis V,0,0,"bike,car,motorcycle,bus,truck"
+55,Stasikratous cam39,started,2023-08-03,ST Entrance IN V,1,0,"car,motorcycle,bus,truck"
+55,Stasikratous cam39,started,2023-08-03,ST Entrance OUT V,2,0,"car,motorcycle,bus,truck"
+55,Stasikratous cam39,started,2023-08-03,ST Spyrou Kyprianou V,1,0,"car,motorcycle,bus,truck"
+56,Stasikratous cam38,started,2023-08-03,ST Entrance P,0,0,people
+56,Stasikratous cam38,started,2023-08-03,ST Entrance V IN,1,1,"bike,car,motorcycle,bus,truck"
+57,Stasikratous cam34,started,2023-08-03,ST Pathway cam34 P,0,0,people
+58,Stasikratous cam30,started,2023-08-03,ST next to parking cam30 P,0,0,people
+60,Stasikratous cam18,started,2023-08-03,ST Stefanou Koumanoudi IN V,2,0,"bike,car,motorcycle,bus,truck"
+60,Stasikratous cam18,started,2023-08-03,ST Stefanou Koumanoudi OUT V,1,0,"bike,car,motorcycle,bus,truck"
+60,Stasikratous cam18,started,2023-08-03,ST Stefanou Koumanoudi P,0,0,people
+62,Stasikratous (Mnasiadou) cam05,started,2023-08-03,ST Mnasiadou to Zinas Kanther IN V,2,0,"bike,car,motorcycle,bus,truck"
+62,Stasikratous (Mnasiadou) cam05,started,2023-08-03,ST Mnasiadou to Zinas Kanther OUT V,1,0,"bike,car,motorcycle,bus,truck"
+62,Stasikratous (Mnasiadou) cam05,started,2023-08-03,ST Mnasiadou to Zinas Kanther P,0,0,people
+63,Stasikratous (Zinas Kanther) cam01,started,2023-08-03,ST Zinas Kanther IN V,2,0,"bike,car,motorcycle,bus,truck"
+63,Stasikratous (Zinas Kanther) cam01,started,2023-08-03,ST Zinas Kanther OUT V,1,0,"bike,car,motorcycle,bus,truck"
+63,Stasikratous (Zinas Kanther) cam01,started,2023-08-03,ST Zinas Kanther P,0,0,people
+64,Stasikratous (Theophanous Theodotou) cam10,started,2023-08-03,ST Theophanous Theodotou P,0,0,"people,bike,motorcycle"
+65,Stasikratous cam03,started,2023-08-03,ST Th. Dervi/Th. Theodotou IN V,0,0,"bike,car,motorcycle,bus,truck"
+65,Stasikratous cam03,started,2023-08-03,ST Themistokli Dervi OUT V,0,0,"bike,car,motorcycle,bus,truck"
+66,Stasikratous (Theophanous Theodotou) cam07,started,2023-08-03,ST Th. Theodotou IN V,1,0,"bike,car,motorcycle,bus,truck"
+66,Stasikratous (Theophanous Theodotou) cam07,started,2023-08-03,ST Th. Theodotou OUT V,2,0,"bike,car,motorcycle,bus,truck"
+67,Stasikratous (Mnasiadou) cam01,started,2023-08-03,ST Mnasiadou from Makariou IN V,1,0,"bike,car,motorcycle,bus,truck"
+67,Stasikratous (Mnasiadou) cam01,started,2023-08-03,ST Mnasiadou from Makariou OUT V,2,0,"bike,car,motorcycle,bus,truck"
+67,Stasikratous (Mnasiadou) cam01,started,2023-08-03,ST Mnasiadou from Makariou P,0,0,people
+68,Stasikratous (Evagorou&Zinas Kanther) cam01,started,2023-08-03,ST Evagorou & Zinas Kanther IN V,1,0,"bike,car,motorcycle,bus,truck"
+68,Stasikratous (Evagorou&Zinas Kanther) cam01,started,2023-08-03,ST Evagorou & Zinas Kanther OUT V,2,0,"bike,car,motorcycle,bus,truck"
+68,Stasikratous (Evagorou&Zinas Kanther) cam01,started,2023-08-03,ST Evagorou & Zinas Kanther P1,0,0,people
+69,Stasikratous cam10,started,2023-08-03,ST Promitheos IN V,0,0,"bike,car,motorcycle,bus,truck"
+69,Stasikratous cam10,started,2023-08-03,ST Stasikratous cam10 P,0,1,people
+83,Makariou Avenue Cam 12 - LPR,started,2023-08-03,MK (From Police St.) IN,2,1,"people,bike,car,motorcycle,bus,truck"
+83,Makariou Avenue Cam 12 - LPR,started,2023-08-03,MK (From Police St.) V OUT,1,2,"people,bike,car,motorcycle,bus,truck"
+84,Anastasiou Leventi 2,started,2023-08-03,A. Leventi (Entry) IN,0,1,"people,bike,car,motorcycle,bus,truck"
+85,Anastasiou Leventi (Ethniki Froura),started,2023-08-03,A. Leventi (Ethniki Froura) IN,0,1,"people,bike,car,motorcycle,bus,truck"
+86,Makariou Entrance (i-storm) LRP,started,2023-08-03,Makariou (i-storm) LPR IN,1,1,"bike,car,motorcycle,bus,truck"
+86,Makariou Entrance (i-storm) LRP,started,2023-08-03,Makariou (i-storm) LPR OUT,2,1,"bike,car,motorcycle,bus,truck"
+87,Kallipoleos,started,2023-08-03,Kallipoleos V,0,1,"people,bike,car,motorcycle,bus,truck"
+88,Kallipoleos (Agora Agiou Antoniou),started,2023-08-03,Agora Agiou Ant. (Digeni Akrita pros Aglantzia),0,1,"people,bike,car,motorcycle,bus,truck"
+88,Kallipoleos (Agora Agiou Antoniou),started,2023-08-03,Agora Agiou Ant. (Digenis Akritas pros Kentro),0,1,"people,bike,car,motorcycle,bus,truck"
+88,Kallipoleos (Agora Agiou Antoniou),started,2023-08-03,Agora Agiou Ant. (From Evgenias/Theodotou),0,1,"people,bike,car,motorcycle,bus,truck"
+88,Kallipoleos (Agora Agiou Antoniou),started,2023-08-03,Agora Agiou Ant. (Pros Kallipoleos),0,1,"people,bike,car,motorcycle,bus,truck"
+89,Kallipoleos (Ipatias),started,2023-08-03,Ypatias (from Chalkokondyli) V,0,1,"bike,car,motorcycle,bus,truck"
+89,Kallipoleos (Ipatias),started,2023-08-03,Ypatias (to Kallipoleos) V,0,1,"bike,car,motorcycle,bus,truck"
+90,Makariou (Annis Komninis),started,2023-08-03,MK Annis Komninis,0,1,"people,bike,car,motorcycle,bus,truck"
+91,Makariou (Arnaldas),started,2023-08-03,MK Arnaldas,0,1,"people,bike,car,motorcycle,bus,truck"
+92,Makariou (Mpoumpoulinas),started,2023-08-03,MK Mpoumpoulinas,0,1,"people,bike,car,motorcycle,bus,truck"
+97,Ledras (odofragma),started,2024-04-07,Ledras (Odofragma),0,1,"people,bike"
+98,Ledras End (Hellenic Bank) Vehicles,started,2024-04-07,Ledras End (Hellenic Bank),0,1,"bike,car,motorcycle,truck"
+99,Ledras End (Hellenic Bank) People,started,2024-04-07,Ledras End (Hellenic Bank) People,0,1,"people,bike,car,motorcycle,truck"
+100,Ledras St. cam05 (H&M),started,2024-04-07,Ledras St. (H&M),0,1,people
+102,Ledras Square,started,2024-04-07,Ledras Start (Square),0,1,"people,bike,car,motorcycle,bus,truck"
+102,Ledras Square,started,2024-04-07,Rigenis Start (Ledras Square),0,1,"people,bike,car,motorcycle,bus,truck"
+103,Onasagorou (from Sofocleous),started,2024-04-07,Onasagorou (from Sofocleous),0,1,"people,bike,car,motorcycle,bus,truck"
+104,Faneromenis Church (from Neokleous),started,2024-04-07,Faneromenis Church (from Neokleous),0,1,"people,bike,car,motorcycle,bus,truck"
+105,Onasagorou (from Ipokratous),started,2024-04-07,Ledras (from Ipokratous),0,1,people
+105,Onasagorou (from Ipokratous),started,2024-04-07,Onasagorou (from Ipokratous),0,1,"people,bike,car,motorcycle,bus,truck"
+106,Ermou,started,2024-04-08,Ermou,0,1,"people,bike,car,motorcycle,bus,truck"
+107,Ethnikis Frouras,started,2024-04-09,Arch. Makariou (Ethnikis Froura Gonia),0,1,"people,bike,car,motorcycle,bus,truck"
+107,Ethnikis Frouras,started,2024-04-09,Ethnikis Frouras,0,1,"people,bike,car,motorcycle,bus,truck"
+108,CYENS Centre,started,2024-04-09,CYENS Centre (Platia Dimarxias),0,1,"people,bike,car,motorcycle,bus,truck"
+108,CYENS Centre,started,2024-04-09,CYENS Centre (from Alkiviadis),0,1,"people,bike,car,motorcycle,bus,truck"
+109,Onasagorou Start (Square),started,2024-04-09,Onasagorou Start (Square),0,1,"people,bike,car,motorcycle,bus,truck"
+110,Ektoros End (Athinas Street cam),started,2024-04-25,Ektoros End,0,1,"people,bike,car,motorcycle,bus,truck"
+111,Ledras St. (from Lykourgou),started,2024-04-25,Ledras (from Lykourgou),0,1,"people,bike,car,motorcycle,bus,truck"
+112,Arxaia (Next to Nicosia Mun.),started,2024-04-25,Arxaia (Next to Nicosia Mun.),0,1,"people,bike,car,motorcycle,bus,truck"
+114,Rigainis street,started,2025-02-11,Rigenis Street,0,1,"people,bike,car,motorcycle,bus,truck"
+115,Voulgaroktonou,started,2025-02-11,Voulgaroktonou,0,1,"bike,car,motorcycle,bus,truck"
+117,Stasikratous (Mnasiadou crosspoint),started,2025-12-04,Stasikratous (Mnasiadou crosspoint),0,1,"people,bike,car,motorcycle,truck"
+118,Trikoupi Cam11,started,2026-07-06,Trikoupi (cam 11 from OXI),0,1,"people,bike,car,motorcycle,bus,truck"
+119,Trikoupi Cam17,started,2026-07-06,Trikoupi (cam17 from car park),0,1,"people,bike,car,motorcycle,bus,truck"
+121,Archiepiskopou Makariou 2_LPR_Outbound,started,2026-11-10,A. Makariou II,0,1,"people,bike,car,motorcycle,bus,truck"
+128,Pily Pafou inbound,started,2026-11-11,Pily Pafou,0,1,"bike,car,motorcycle,bus,truck"
+130,Vasileos Georgiou B_OC/LPR_Inbound,started,2026-11-30,Vasileos Georgiou,0,1,"people,bike,car,motorcycle,bus,truck"
+131,Plateia Solomou_LPR_Inbound,started,2026-11-30,Plateia Solomou,0,1,"people,bike,car,motorcycle,bus,truck"

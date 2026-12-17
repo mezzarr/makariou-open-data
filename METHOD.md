@@ -1,0 +1,53 @@
+# Method
+
+Fixed on 17 Dec 2026, before the trial starts. Any later change gets a dated entry in the change log at the end. Indicators live in `config/panel.json`.
+
+## 1. Question
+What changes on Makariou and around it when private cars are allowed onto Makariou north (northbound, Mon–Fri 09:00–17:00), compared with what would have happened anyway?
+
+## 2. Design: windows and controls
+| Period | Definition (local time) | Role |
+|---|---|---|
+| **Window** | Mon–Fri 09:00–16:59 | the hours cars are allowed (treatment) |
+| **Buffer** | Mon–Fri 17:00–18:59 | cars parked before 17:00 still leave: not used as control |
+| **Evening control** | Mon–Fri 19:00–21:59 | same street, no cars |
+| **Weekend control** | Sat–Sun 09:00–16:59 | same hours, no cars |
+| **Year-on-year** | the same ISO week one year earlier | season, holidays, heat |
+
+Trial effect on an indicator ≈ (window during − window before) − (control during − control before), checked against the same weeks a year earlier. The "before" baseline is the 8 comparable weeks before the start date, excluding holiday weeks (Christmas–New Year, Green Monday, Easter) and outage weeks. Once the start date is set in `panel.json`, the baseline weeks are listed here **before** the first trial week's report.
+
+Known threats, stated in advance:
+- **Spill-over into the control.** Cars may enter just before 17:00 or habits may shift to evenings, so the effect can leak into the control. That is why there is a buffer, and the evening control is read separately from the weekend control.
+- **Seasonality.** The trial runs roughly Feb–Aug: Green Monday, Easter, school holidays and the August exodus all fall inside it. That is why the year-on-year comparison is a gate, not an optional extra.
+- **Concurrent changes**, such as roadworks, events, strikes or new shops, are logged in `data/context/`.
+
+## 3. Rules for the city camera counts (Smart Nicosia)
+- One indicator = one camera count line (or the IN + OUT lines of **one** cross-section). Lines at different places are **never added**: one person or car crosses several.
+- Counts are hourly per line, collected as 24 one-hour windows a day ([h, h+1 h − 1 ms]). These sum exactly to the platform's daily totals (checked 17 Dec 2026).
+- **No data is not zero.** If a camera reported nothing at all in a period, that day is "no data". Coverage (the share of window hours with any report) is printed next to every figure, and below 80 % is flagged ⚠️.
+- A re-fetch that comes back below 50 % of what is already held for the same hour does not overwrite it (the platform occasionally returns partial results). Logged in `data/smartnicosia/fetch_log.csv`.
+- The object classes are the vendor's video analytics: people, bike, car, motorcycle, bus, truck. Some lines give implausible splits (e.g. ~3,000 "trucks"/day on the Evagorou line). Trends within one line are more trustworthy than absolute levels or comparisons between classes.
+- Known outage: from about 26 Oct to 9 Nov 2026 11:00, only 12 cameras reported. Days are listed in `data/smartnicosia/coverage.csv`.
+
+## 4. Bus travel times
+- Source: national GTFS-RT vehicle positions, polled every 30 s. Only vehicles within 1.3 km of the corridor are kept.
+- Each position is projected onto the Makariou centreline (OSM; north = 648 m shared space, south = 1,314 m four-lane). A **traversal** is recorded when a trip's positions bracket both ends of a segment; entry and exit times are interpolated linearly. Direction: NB = south end → north end.
+- Dropped: traversals whose bracketing positions are more than 120 s apart, or longer than 1 h. Kept as-is: dwell time at stops is part of the travel time.
+- Reported: count, median and 85th-percentile time, median speed, Mon–Fri 09–17.
+- Privacy: the feed's `vehicle.label` looks like a registration plate and is never stored. `vehicle.id` (fleet number) is kept only to join a bus's consecutive positions.
+
+## 5. Car journey times (Bluetooth)
+Public Works publishes the current median journey time and speed per sensor pair (one snapshot every ~5 min). We store each new snapshot for pairs within ~1.5 km and report the median and 85th percentile Mon–Fri 09–17. `-1` = no value (stored as blank). No pair covers the trial stretch itself (7098 ↔ 1014); Makariou south is covered both ways (1012 ↔ 7098).
+
+## 6. Other sources
+- **Air quality**: the Nicosia Traffic station is ~2 km south-west of Makariou. It is a **city-level** reference, not a corridor measurement. The Residential station is background.
+- **Weather**: Open-Meteo hourly at the corridor centre, used to explain footfall and cycling swings (rain, heat).
+- **nextbike**: bikes available per station every 5 min. Activity = the sum of absolute changes between snapshots (a proxy, not trips).
+- **Waze alerts**: unique alert ids by type and street within 2 km.
+- **Shop vacancy walk**: monthly, same route, same template, with photos. Status: open / closed (temporarily) / vacant / to let / works.
+
+## 7. Privacy
+No video, images, plates or personal data are collected. Camera data are aggregate counts as published by the platform. Internal stream addresses that appear in the camera API are not stored. nextbike bike numbers are not stored.
+
+## Change log
+- 2026-12-17: v1 of the method and panel.

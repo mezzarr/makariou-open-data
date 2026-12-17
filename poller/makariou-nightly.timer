@@ -1,0 +1,10 @@
+# /etc/systemd/system/makariou-nightly.timer  (+ a matching makariou-nightly.service running poller/nightly.sh)
+[Unit]
+Description=Nightly commit of live-polled Makariou data
+
+[Timer]
+OnCalendar=*-*-* 02:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

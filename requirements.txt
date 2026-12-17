@@ -1,0 +1,6 @@
+requests>=2.31
+pandas>=2.1
+python-dateutil>=2.8
+matplotlib>=3.8
+gtfs-realtime-bindings>=1.0
+protobuf>=4.25

@@ -1,0 +1,8 @@
+# bulky live captures stay on the poller machine (see poller/README.md)
+raw/
+*.tmp
+__pycache__/
+.venv/
+.env
+# local dashboard preview (built and deployed by .github/workflows/pages.yml)
+site/
