@@ -20,6 +20,8 @@ All times are Cyprus local time. **"09–17"** means 09:00–16:59, the hours pr
 | Car journey time, *route* (median s) | the median car journey time between two Public Works Bluetooth sensors, 09–17. Starts 17 Dec 2026 |
 | Air, Nicosia traffic station, NO2 / PM10 (µg/m³) | the 09–17 average at the official station. **It is ~2 km from Makariou**, so it tracks the city, not the avenue |
 | Temperature (°C), Rain (mm) | the 09–17 average temperature and the total rain at Makariou (Open-Meteo) |
+| Parking occupancy, *zone* (%) | the share of time the Municipality's on-street parking spaces were occupied, 09–17, from its space sensors (Smart Nicosia). Zones: within 150 m of Makariou north (the trial stretch), 150–300 m from it, within 300 m of Makariou south. Starts Sep 2023. Method: [`../analysis/iot.py`](../analysis/iot.py) |
+| Noise, Smart Nicosia AirQ#20x *place* (dB) | the 09–17 energy-average noise level at a Smart Nicosia unit (Municipal Theatre, City Hall, Kyriakou Matsi, Agios Antonios market). **Starts May 2026 only**: the sensors were replaced or recalibrated in Mar–May 2026. Their NO2/PM readings are not used (unreliable); raw values are in `../data/smartnicosia/air/` |
 
 ## weekly.csv columns
 Weeks are ISO weeks (Monday to Sunday). `week_starts` is the Monday.
@@ -44,6 +46,6 @@ Source credits must stay with any reuse: Smart Nicosia, City of Nicosia (camera 
 ---
 
 ### Στα ελληνικά, σύντομα
-- **daily.csv:** μία γραμμή ανά ημέρα από τον Αύγουστο 2023. Κάθε στήλη είναι ένα μέτρο για τις ώρες 09:00–17:00: καταμετρήσεις καμερών, χρόνος διέλευσης λεωφορείων, χρόνοι διαδρομής αυτοκινήτων, αέρας, καιρός. **Κενό κελί = δεν υπάρχουν δεδομένα, όχι μηδέν.**
+- **daily.csv:** μία γραμμή ανά ημέρα από τον Αύγουστο 2023. Κάθε στήλη είναι ένα μέτρο για τις ώρες 09:00–17:00: καταμετρήσεις καμερών, χρόνος διέλευσης λεωφορείων, χρόνοι διαδρομής αυτοκινήτων, πληρότητα στάθμευσης (από Σεπτ. 2023), θόρυβος (από Μάιο 2026), αέρας, καιρός. **Κενό κελί = δεν υπάρχουν δεδομένα, όχι μηδέν.**
 - **weekly.csv:** μία γραμμή ανά εβδομάδα και δείκτη. Η κύρια στήλη είναι `weekday_09_17_avg_per_day`, ο μέσος όρος καθημερινής 09–17, δηλαδή οι ώρες με αυτοκίνητα. Τα Σαββατοκύριακα και τα βράδια είναι οι **ομάδες ελέγχου** χωρίς αυτοκίνητα. Η στήλη `change_vs_last_year_pct` δίνει τη μεταβολή σε σχέση με την ίδια εβδομάδα πέρσι.
 - **Τίμια ανάγνωση:** η επίδραση της πιλοτικής εφαρμογής είναι η διαφορά ανάμεσα στις ώρες με αυτοκίνητα και στις ομάδες ελέγχου, όχι η απλή μεταβολή.
