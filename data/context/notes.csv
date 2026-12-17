@@ -1,3 +1,3 @@
-date_from,date_to,type,note,source
-2026-12-16,2026-12-16,decision,"Nicosia council approves 6-month trial: private cars northbound on Makariou north, Mon-Fri 09-17 (pending Traffic Body and Ministry)",Cyprus Mail 16 Dec 2026
-2026-10-22,2026-11-09,data_gap,Smart Nicosia outage: only 12 of 65 cameras reported (all key Makariou cameras silent) from 22 Oct 2026 14:00 to 9 Nov 2026 11:00,"hourly API data, checked 17 Dec 2026"
+date_from,date_to,type,note,source,note_el
+2026-12-16,2026-12-16,decision,"Nicosia council approves 6-month trial: private cars northbound on Makariou north, Mon-Fri 09-17 (pending Traffic Body and Ministry)",Cyprus Mail 16 Dec 2026,"Το Δημοτικό Συμβούλιο Λευκωσίας εγκρίνει εξάμηνη πιλοτική εφαρμογή: ιδιωτικά αυτοκίνητα προς βορρά στη Μακαρίου βόρεια, Δευτ.–Παρ. 09–17 (εκκρεμούν οι εγκρίσεις της αρμόδιας αρχής κυκλοφορίας και του Υπουργείου Μεταφορών)"
+2026-10-22,2026-11-09,data_gap,Smart Nicosia outage: only 12 of 65 cameras reported (all key Makariou cameras silent) from 22 Oct 2026 14:00 to 9 Nov 2026 11:00,"hourly API data, checked 17 Dec 2026",Διακοπή Smart Nicosia: μόνο 12 από τις 65 κάμερες έστελναν δεδομένα (όλες οι βασικές κάμερες της Μακαρίου σιωπηλές) από 22 Οκτ. 2026 14:00 έως 9 Νοε. 2026 11:00

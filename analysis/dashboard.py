@@ -78,6 +78,7 @@ AQ = [("nicosia_traffic", "NO2", "Διοξείδιο του αζώτου (NO₂)
       ("nicosia_traffic", "PM2.5", "Σωματίδια PM2.5, σταθμός κυκλοφορίας", "Particles PM2.5, Nicosia traffic station"),
       ("nicosia_residential", "NO2", "NO₂, οικιστικός σταθμός Λευκωσίας (υπόβαθρο)", "NO₂, Nicosia residential station (background)")]
 WAZE_CAT = {"JAM": "jam", "ROAD_CLOSED": "closed"}  # everything else -> "other"
+SEG_LEN: dict = {}
 TILES = ["N_cars_in_lpr", "N_buses_mid", "N_bikes_mid", "N_peds_istorm"]
 
 
@@ -97,6 +98,9 @@ def rnd(v, k=1):
 
 def main():
     panel = load_json(ROOT / "config" / "panel.json")
+    corridor = load_json(ROOT / "config" / "corridor.json")
+    global SEG_LEN
+    SEG_LEN = {k: v.get("length_m") for k, v in corridor.get("segments", {}).items()}
     cal = pd.read_csv(DATA / "context" / "calendar.csv", parse_dates=["date"])
     hol = set(cal.date.dt.date)
     now = dt.datetime.now(TZ)
@@ -127,7 +131,7 @@ def main():
         x = wk[wk.measure == ind["label"]]
         ok_wd = x.weekday_09_17_days_with_data >= MIN_WEEKDAYS
         ok_ev = x.weekday_19_22_days_with_data >= MIN_WEEKDAYS
-        m = {"id": ind["id"], "cam": ind["cam_id"], "type": ind["measure"],
+        m = {"id": ind["id"], "cam": ind["cam_id"], "type": ind["measure"], "lines": ind["lines"],
              "el": EL.get(ind["id"], ind["label"]), "en": ind["label"],
              "wd": wseries(zip(x.week[ok_wd], x.weekday_09_17_avg_per_day[ok_wd])),
              "we": wseries(zip(x.week, x.weekend_09_17_avg_per_day)),
@@ -153,7 +157,8 @@ def main():
             x = a[(a.station == st) & (a.pollutant == pol)]
             wdm = x[(x.wd < 5) & ~x.date.isin(hol)].groupby("week").value.mean()
             wem = x[x.wd >= 5].groupby("week").value.mean()
-            air.append({"el": el_, "en": en, "unit": "µg/m³", "wd": wseries(wdm.items()), "we": wseries(wem.items())})
+            air.append({"el": el_, "en": en, "unit": "µg/m³", "station": st, "pollutant": pol,
+                        "wd": wseries(wdm.items()), "we": wseries(wem.items())})
 
     # weather, weekly
     weather = {}
@@ -202,7 +207,7 @@ def main():
         t = t[ts.dt.hour.isin(WINDOW_H)].assign(date=ts[ts.dt.hour.isin(WINDOW_H)].dt.date)
         for (seg, dr), lab in SEG.items():
             x = t[(t.segment == seg) & (t.direction == dr)].groupby("date").travel_s.agg(["median", "size"])
-            times.append({"kind": "bus", "el": lab[0], "en": lab[1],
+            times.append({"kind": "bus", "el": lab[0], "en": lab[1], "seg": seg, "dir": dr, "len_m": SEG_LEN.get(seg),
                           "v": dseries(x["median"].items(), 0), "n": dseries(x["size"].items(), 0)})
     b = read_all("*.csv", "bluetooth")
     if len(b):
@@ -211,7 +216,7 @@ def main():
         b = b[ts.dt.hour.isin(WINDOW_H)].assign(date=ts[ts.dt.hour.isin(WINDOW_H)].dt.date)
         for pair, lab in panel["bluetooth_pairs"].items():
             x = b[b.pair == pair].groupby("date").travel_time_s.agg(["median", "size"])
-            times.append({"kind": "bt", "el": BT_EL.get(pair, lab), "en": lab,
+            times.append({"kind": "bt", "el": BT_EL.get(pair, lab), "en": lab, "pair": pair,
                           "v": dseries(x["median"].items(), 0), "n": dseries(x["size"].items(), 0)})
 
     waze = {}
@@ -264,7 +269,8 @@ def main():
     p = DATA / "context" / "notes.csv"
     if p.exists():
         for r in pd.read_csv(p).itertuples():
-            notes.append({"from": r.date_from, "to": r.date_to, "type": r.type, "text": str(r.note), "src": str(r.source)})
+            notes.append({"from": r.date_from, "to": r.date_to, "type": r.type, "text": str(r.note), "src": str(r.source),
+                          "text_el": str(getattr(r, "note_el", "") or "") if isinstance(getattr(r, "note_el", ""), str) else ""})
     gaps = [n for n in notes if n["type"] == "data_gap"]
     p = DATA / "context" / "roadworks.csv"
     roadworks = []
@@ -278,7 +284,7 @@ def main():
             "holidays": sorted(d_.isoformat() for d_ in hol if d_ >= first),
             "weeks": weeks, "groups": groups, "air": air, "weather": weather, "comp": comp,
             "days": [d_.isoformat() for d_ in days], "times": times, "waze": waze, "bike": bike, "rec": rec,
-            "live_tiles": live_tiles, "notes": notes, "gaps": gaps, "roadworks": roadworks, "tiles": TILES}
+            "live_tiles": live_tiles, "centre": [35.16456, 33.36394], "waze_km": WAZE_KM, "notes": notes, "gaps": gaps, "roadworks": roadworks, "tiles": TILES}
     SITE.mkdir(exist_ok=True)
     html = TEMPLATE.replace("/*DATA*/", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     (SITE / "index.html").write_text(html, encoding="utf-8")
@@ -318,7 +324,7 @@ nav a:hover{box-shadow:inset 0 0 0 1.5px var(--acc,var(--ink2))}
 [data-sec=air]{--acc:#0d7064;--tint:#e7f5f2}
 [data-sec=weather]{--acc:#3f5a70;--tint:#edf2f6}
 [data-sec=quality]{--acc:#6e5c44;--tint:#f5f1ea}
-[data-sec=notes],[data-sec=dl]{--acc:#555555;--tint:#f1f1f1}
+[data-sec=notes],[data-sec=dl],[data-sec=src]{--acc:#555555;--tint:#f1f1f1}
 @media (prefers-color-scheme:dark){
 [data-sec=counts]{--acc:#a495f2;--tint:#1d1930}
 [data-sec=times]{--acc:#e889b4;--tint:#2a1822}
@@ -326,7 +332,7 @@ nav a:hover{box-shadow:inset 0 0 0 1.5px var(--acc,var(--ink2))}
 [data-sec=air]{--acc:#4cc9b4;--tint:#12251f}
 [data-sec=weather]{--acc:#a9bdd0;--tint:#1a2027}
 [data-sec=quality]{--acc:#cdbda5;--tint:#24201a}
-[data-sec=notes],[data-sec=dl]{--acc:#b0b0b0;--tint:#202020}}
+[data-sec=notes],[data-sec=dl],[data-sec=src]{--acc:#b0b0b0;--tint:#202020}}
 .sec{background:var(--tint);border-radius:14px;padding:6px 14px 14px;margin-top:22px;scroll-margin-top:60px}
 .sec>h2{display:flex;align-items:center;gap:8px;margin:12px 0 4px}
 .sec>h2::before{content:"";width:5px;height:24px;border-radius:3px;background:var(--acc);margin-right:2px}
@@ -334,6 +340,11 @@ nav a:hover{box-shadow:inset 0 0 0 1.5px var(--acc,var(--ink2))}
 .sec .card{border-top:3px solid var(--acc)}
 .sec h3.group{color:var(--acc)}
 .tile[data-sec]{border-top:3px solid var(--acc)}
+.src{font-size:12.5px;color:var(--ink2);margin:-4px 0 12px;line-height:1.6}
+.src a,#srcTable a,.card .meta a{color:var(--acc);text-decoration:underline;text-underline-offset:2px}
+.src b{color:var(--ink);font-weight:600}
+#srcTable td{vertical-align:top;white-space:normal;text-align:left;font-size:12.5px}
+#srcTable th{text-align:left}
 .tile[data-sec] .l::before{content:attr(data-ico) " "}
 .langs button,.range button{font:inherit;font-size:13px;padding:5px 10px;border:0;border-radius:6px;background:transparent;color:var(--ink2);cursor:pointer}
 .langs,.range{display:inline-flex;gap:2px;padding:2px;border-radius:8px;background:var(--surface);box-shadow:0 0 0 1px var(--ring)}
@@ -415,12 +426,14 @@ footer a,.how a{color:inherit}
 <section class="sec" data-sec="counts" id="s-counts">
 <h2><span class="ico" aria-hidden="true">📷</span><span data-t="countsTitle"></span></h2>
 <p class="sub" data-t="countsSub"></p>
+<p class="src" id="src-counts"></p>
 <div id="groups"></div>
 </section>
 
 <section class="sec" data-sec="times" id="s-times">
 <h2><span class="ico" aria-hidden="true">⏱️</span><span data-t="timesTitle"></span></h2>
 <p class="sub" data-t="timesSub"></p>
+<p class="src" id="src-times"></p>
 <h3 class="group" data-t="busTitle"></h3>
 <div class="grid" id="timesBus"></div>
 <h3 class="group" data-t="btTitle"></h3>
@@ -430,30 +443,41 @@ footer a,.how a{color:inherit}
 <section class="sec" data-sec="live" id="s-live">
 <h2><span class="ico" aria-hidden="true">🚦</span><span data-t="liveTitle"></span></h2>
 <p class="sub" data-t="liveSub"></p>
+<p class="src" id="src-live"></p>
 <div class="grid" id="live"></div>
 </section>
 
 <section class="sec" data-sec="air" id="s-air">
 <h2><span class="ico" aria-hidden="true">🌫️</span><span data-t="airTitle"></span></h2>
 <p class="sub" data-t="airSub"></p>
+<p class="src" id="src-air"></p>
 <div class="grid" id="air"></div>
 </section>
 
 <section class="sec" data-sec="weather" id="s-weather">
 <h2><span class="ico" aria-hidden="true">🌤️</span><span data-t="weatherTitle"></span></h2>
 <p class="sub" data-t="weatherSub"></p>
+<p class="src" id="src-weather"></p>
 <div class="grid" id="weather"></div>
 </section>
 
 <section class="sec" data-sec="quality" id="s-quality">
 <h2><span class="ico" aria-hidden="true">🔎</span><span data-t="qualityTitle"></span></h2>
 <p class="sub" data-t="qualitySub"></p>
+<p class="src" id="src-quality"></p>
 <div class="grid" id="quality"></div>
 </section>
 
 <section class="sec" data-sec="notes" id="s-notes">
 <h2><span class="ico" aria-hidden="true">📝</span><span data-t="notesTitle"></span></h2>
 <div class="list" id="notes"></div>
+<p class="src" id="src-notes"></p>
+</section>
+
+<section class="sec" data-sec="src" id="s-src">
+<h2><span class="ico" aria-hidden="true">📚</span><span data-t="srcTitle"></span></h2>
+<p class="sub" data-t="srcSub"></p>
+<div class="list"><div class="tablewrap" style="max-height:none" id="srcTable"></div></div>
 </section>
 
 <section class="sec" data-sec="dl" id="s-dl">
@@ -464,6 +488,7 @@ footer a,.how a{color:inherit}
 <footer>
  <p data-t="neutral"></p>
  <p data-t="sources"></p>
+ <p><a data-t="srcAll" href="#s-src"></a></p>
  <p id="updated"></p>
 </footer>
 </div>
@@ -472,7 +497,13 @@ footer a,.how a{color:inherit}
 "use strict";
 const D = JSON.parse(document.getElementById("data").textContent);
 const T = {
- el:{title:"Λεωφόρος Μακαρίου: ανοικτά δεδομένα",
+ el:{  srcLabel:"Πηγή", noLic:"όροι δεν αναφέρονται· με αναφορά πηγής", ourCopy:"το αντίγραφό μας", howCalc:"πώς υπολογίζεται",
+  srcTitle:"Πηγές και άδειες", srcSub:"Από πού προέρχεται κάθε αριθμός της σελίδας. Οι σύνδεσμοι οδηγούν στον πάροχο, στην άδεια, στο αντίγραφο των δεδομένων μας και στον κώδικα που τα συλλέγει.",
+  c_src:"Πηγή", c_what:"Τι δίνει", c_lic:"Άδεια", c_since:"Από", c_every:"Συχνότητα", c_copy:"Δεδομένα και κώδικας", nav_src:"Πηγές", srcAll:"Όλες οι πηγές και οι άδειες ↑",
+  camMeta:"Κάμερα {c} · γραμμή μέτρησης: {l} · τύπος: {ty}", busMeta:"Τμήμα {len} μ. κατά μήκος του άξονα (OpenStreetMap) · από θέσεις GTFS-Realtime", btMeta:"Ζεύγος αισθητήρων Bluetooth {p}",
+  wazeMeta:"Ακτίνα {km} χλμ. από {c}", aqMeta:"Σταθμός: {st} · ρύπος: {p}", omMeta:"Σημείο μοντέλου: {c}",
+  ty_car:"αυτοκίνητα", ty_bus:"λεωφορεία", ty_bike:"ποδήλατα", ty_motorcycle:"μοτοσικλέτες", ty_truck:"φορτηγά", ty_people:"πεζοί",
+  title:"Λεωφόρος Μακαρίου: ανοικτά δεδομένα",
   subtitle:"Ανεξάρτητη, ανοικτή καταγραφή για να διαβάζουμε την πιλοτική επαναλειτουργία της Μακαρίου για ιδιωτικά αυτοκίνητα, εβδομάδα με εβδομάδα.",
   before:"Η πιλοτική εφαρμογή δεν έχει ξεκινήσει. Ό,τι βλέπετε εδώ είναι η εικόνα «πριν». Αυτοκίνητα θα επιτρέπονται στη Μακαρίου βόρεια, προς βορρά, Δευτέρα–Παρασκευή 09:00–17:00.",
   started:"Η πιλοτική εφαρμογή ξεκίνησε στις {d}. Αυτοκίνητα επιτρέπονται στη Μακαρίου βόρεια, προς βορρά, Δευτέρα–Παρασκευή 09:00–17:00.",
@@ -504,7 +535,13 @@ const T = {
   neutral:"Το έργο δεν παίρνει θέση για την πιλοτική εφαρμογή και δεν συνδέεται με τον Δήμο Λευκωσίας ή άλλη αρχή. Οι δείκτες ορίστηκαν πριν από την έναρξή της.",
   sources:"Πηγές: Smart Nicosia, Δήμος Λευκωσίας (καταμετρήσεις) · Τμήμα Δημοσίων Έργων / Εθνικό Σημείο Πρόσβασης (θέσεις λεωφορείων, Bluetooth, Waze· CC BY 4.0) · Τμήμα Επιθεώρησης Εργασίας (αέρας· CC BY-SA 4.0) · nextbike · Open-Meteo (CC BY 4.0) · © OpenStreetMap.",
   updated:"Ενημερώθηκε: {d}", sec:"δευτ.", median:"Διάμεσος", n:"Μετρήσεις", none:"Δεν υπάρχουν ακόμη δεδομένα."},
- en:{title:"Makariou Avenue: open data",
+ en:{  srcLabel:"Source", noLic:"no terms stated; credited", ourCopy:"our copy", howCalc:"how it is calculated",
+  srcTitle:"Sources and licences", srcSub:"Where every number on this page comes from. Links go to the provider, the licence, our copy of the data and the code that collects it.",
+  c_src:"Source", c_what:"What it gives", c_lic:"Licence", c_since:"Since", c_every:"Frequency", c_copy:"Data and code", nav_src:"Sources", srcAll:"All sources and licences ↑",
+  camMeta:"Camera {c} · counting line: {l} · type: {ty}", busMeta:"Segment of {len} m along the centreline (OpenStreetMap) · from GTFS-Realtime positions", btMeta:"Bluetooth sensor pair {p}",
+  wazeMeta:"Within {km} km of {c}", aqMeta:"Station: {st} · pollutant: {p}", omMeta:"Model point: {c}",
+  ty_car:"cars", ty_bus:"buses", ty_bike:"bicycles", ty_motorcycle:"motorcycles", ty_truck:"trucks", ty_people:"pedestrians",
+  title:"Makariou Avenue: open data",
   subtitle:"An independent, open record for reading the trial that lets private cars back onto Makariou, week by week.",
   before:"The trial has not started yet. What you see here is the “before” picture. Cars will be allowed on Makariou north, northbound, Monday–Friday 09:00–17:00.",
   started:"The trial started on {d}. Cars are allowed on Makariou north, northbound, Monday–Friday 09:00–17:00.",
@@ -548,7 +585,65 @@ const el = (tag, attrs, text) => { const e = document.createElement(tag); for (c
 const NS = "http://www.w3.org/2000/svg";
 const sv = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const a in attrs) e.setAttribute(a, attrs[a]); return e; };
 const HOL = new Set(D.holidays);
-const ICON = {counts: "📷", times: "⏱️", live: "🚦", air: "🌫️", weather: "🌤️", quality: "🔎", notes: "📝", dl: "⬇️"};
+const ICON = {counts: "📷", times: "⏱️", live: "🚦", air: "🌫️", weather: "🌤️", quality: "🔎", notes: "📝", src: "📚", dl: "⬇️"};
+const GH = "https://github.com/" + D.repo, TREE = GH + "/tree/main/", BLOB = GH + "/blob/main/";
+const LIC = {by: ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"], bysa: ["CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0/"],
+  odbl: ["ODbL", "https://www.openstreetmap.org/copyright"], none: null};
+// every source the page uses: provider, where to verify it, licence, our copy, our script
+const SRC = {
+  sn: {el: "Smart Nicosia, Δήμος Λευκωσίας (κάμερες με ανάλυση βίντεο)", en: "Smart Nicosia, City of Nicosia (video-analytics cameras)", url: "https://nokia.smartnicosia.eu/api-docs/", lic: "none",
+       what: {el: "Ωριαίες καταμετρήσεις ανά κάμερα, γραμμή μέτρησης και τύπο", en: "Hourly counts per camera, counting line and type"}, since: "2023-08", every: {el: "ωριαία, λήψη κάθε πρωί", en: "hourly, fetched every morning"},
+       data: "data/smartnicosia/hourly", script: "collect/smartnicosia.py"},
+  rt: {el: "Θέσεις λεωφορείων GTFS-Realtime, Εθνικό Σημείο Πρόσβασης (Τμήμα Δημοσίων Έργων)", en: "Bus positions GTFS-Realtime, National Access Point (Public Works Department)", url: "https://www.traffic4cyprus.org.cy/", lic: "by",
+       what: {el: "Θέση κάθε λεωφορείου ανά ~30 δευτ.· από αυτές υπολογίζουμε τον χρόνο διέλευσης", en: "Each bus's position every ~30 s; we derive crossing times"}, since: "2026-12-17", every: {el: "ανά 30 δευτ.", en: "every 30 s"},
+       data: "data/bus", script: "collect/bus_traversals.py"},
+  bt: {el: "Χρόνοι διαδρομής Bluetooth, Τμήμα Δημοσίων Έργων (Εθνικό Σημείο Πρόσβασης)", en: "Bluetooth journey times, Public Works Department (National Access Point)", url: "https://www.traffic4cyprus.org.cy/", lic: "by",
+       what: {el: "Χρόνος διαδρομής μεταξύ ζευγών αισθητήρων", en: "Journey time between sensor pairs"}, since: "2026-12-17", every: {el: "ανά 5 λεπτά", en: "every 5 min"},
+       data: "data/bluetooth", script: "collect/live_poller.py"},
+  waze: {el: "Ειδοποιήσεις Waze, μέσω του Εθνικού Σημείου Πρόσβασης", en: "Waze alerts, via the National Access Point", url: "https://fixcyprus.cy/gnosis/open/api/nap/datasets/waze_alerts/", lic: "by",
+       what: {el: "Μποτιλιαρίσματα, κλειστοί δρόμοι, ατυχήματα, κίνδυνοι", en: "Jams, closures, accidents, hazards"}, since: "2026-12-17", every: {el: "ανά 5 λεπτά", en: "every 5 min"},
+       data: "data/waze", script: "collect/live_poller.py"},
+  bike: {el: "nextbike Κύπρου, ζωντανή κατάσταση σταθμών", en: "nextbike Cyprus, live station status", url: "https://api.nextbike.net/maps/nextbike-live.json?city=206", lic: "none",
+       what: {el: "Διαθέσιμα ποδήλατα ανά σταθμό", en: "Bikes available per station"}, since: "2026-12-17", every: {el: "ανά 5 λεπτά", en: "every 5 min"},
+       data: "data/nextbike", script: "collect/live_poller.py"},
+  aq: {el: "Τμήμα Επιθεώρησης Εργασίας, Ποιότητα Αέρα", en: "Department of Labour Inspection, Air Quality", url: "https://www.airquality.dli.mlsi.gov.cy/", lic: "bysa",
+       what: {el: "Ωριαίες τιμές NO₂, PM10, PM2.5 ανά σταθμό", en: "Hourly NO₂, PM10, PM2.5 per station"}, since: "2023-08", every: {el: "ωριαία, λήψη κάθε πρωί", en: "hourly, fetched every morning"},
+       data: "data/air_quality", script: "collect/air_quality.py"},
+  om: {el: "Open-Meteo (μοντέλο καιρού, σημείο στη Μακαρίου)", en: "Open-Meteo (weather model, point on Makariou)", url: "https://open-meteo.com/", lic: "by",
+       what: {el: "Ωριαία θερμοκρασία, βροχή, άνεμος", en: "Hourly temperature, rain, wind"}, since: "2023-08", every: {el: "ωριαία, λήψη κάθε πρωί", en: "hourly, fetched every morning"},
+       data: "data/weather", script: "collect/weather.py"},
+  sit: {el: "Οδικά έργα και συμβάντα, Τμήμα Δημοσίων Έργων (Εθνικό Σημείο Πρόσβασης)", en: "Roadworks and events, Public Works Department (National Access Point)", url: "https://www.traffic4cyprus.org.cy/", lic: "by",
+       what: {el: "Έργα σε ακτίνα 2 χλμ.", en: "Works within 2 km"}, since: "2026-12-17", every: {el: "καθημερινά", en: "daily"},
+       data: "data/context", script: "collect/context.py"},
+  osm: {el: "OpenStreetMap (άξονας της Μακαρίου)", en: "OpenStreetMap (Makariou centreline)", url: "https://www.openstreetmap.org/copyright", lic: "odbl",
+       what: {el: "Γεωμετρία των τμημάτων βόρεια (648 μ.) και νότια (1.314 μ.)", en: "Geometry of the north (648 m) and south (1,314 m) segments"}, since: "", every: {el: "μία φορά", en: "once"},
+       data: "config/corridor.json", script: "collect/build_corridor.py"},
+};
+const SEC_SRC = {counts: ["sn"], times: ["rt", "bt", "osm"], live: ["waze", "bike"], air: ["aq"], weather: ["om"], quality: ["sn", "rt"], notes: ["sit"]};
+function link(text, href) { return el("a", {href, target: "_blank", rel: "noopener"}, text); }
+function srcLine(p, keys) {
+  p.replaceChildren(el("b", null, t("srcLabel") + ": "));
+  keys.forEach((k, n) => { const s = SRC[k]; if (n) p.appendChild(document.createTextNode(" · "));
+    p.appendChild(link(s[lang], s.url));
+    const lic = LIC[s.lic]; p.appendChild(document.createTextNode(" ("));
+    if (lic) p.appendChild(link(lic[0], lic[1])); else p.appendChild(document.createTextNode(t("noLic")));
+    p.appendChild(document.createTextNode(", ")); p.appendChild(link(t("ourCopy"), TREE + s.data)); p.appendChild(document.createTextNode(")")); });
+  p.appendChild(document.createTextNode(" · ")); p.appendChild(link(t("howCalc"), BLOB + "METHOD.md"));
+}
+function renderSources() {
+  Object.entries(SEC_SRC).forEach(([sec, keys]) => { const p = document.getElementById("src-" + sec); if (p) srcLine(p, keys); });
+  const box = document.getElementById("srcTable"); box.replaceChildren();
+  const tb = el("table"), hr = el("tr"); [t("c_src"), t("c_what"), t("c_lic"), t("c_since"), t("c_every"), t("c_copy")].forEach(c => hr.appendChild(el("th", null, c))); tb.appendChild(hr);
+  Object.values(SRC).forEach(s => { const tr = el("tr");
+    const a = el("td"); a.appendChild(link(s[lang], s.url)); tr.appendChild(a);
+    tr.appendChild(el("td", null, s.what[lang]));
+    const l = el("td"), lic = LIC[s.lic]; if (lic) l.appendChild(link(lic[0], lic[1])); else l.appendChild(document.createTextNode(t("noLic"))); tr.appendChild(l);
+    tr.appendChild(el("td", null, s.since ? dfmt(s.since.length === 7 ? s.since + "-01" : s.since, s.since.length === 7 ? {month: "short", year: "numeric"} : {day: "numeric", month: "short", year: "numeric"}) : "–"));
+    tr.appendChild(el("td", null, s.every[lang]));
+    const c = el("td"); c.appendChild(link(s.data, TREE + s.data)); c.appendChild(el("br")); c.appendChild(link(s.script, BLOB + s.script)); tr.appendChild(c);
+    tb.appendChild(tr); });
+  box.appendChild(tb);
+}
 
 // ---- weekly axis ----
 const W = D.weeks, WI = Object.fromEntries(W.map((w, i) => [w.w, i]));
@@ -689,7 +784,7 @@ function renderTiles() {
 function renderCounts() {
   const box = document.getElementById("groups"); box.replaceChildren();
   D.groups.forEach(g => { box.appendChild(el("h3", {class: "group"}, g[lang])); const grid = el("div", {class: "grid"}); box.appendChild(grid);
-    g.measures.forEach(mm => controlCard(grid, mm[lang], t("cam", {c: mm.cam}), mm.wd, mm.we, mm.ev, mm.days, "", 0)); });
+    g.measures.forEach(mm => controlCard(grid, mm[lang], t("camMeta", {c: mm.cam, l: mm.lines.join(" + "), ty: t("ty_" + mm.type)}), mm.wd, mm.we, mm.ev, mm.days, "", 0)); });
 }
 
 function renderTimes() {
@@ -699,7 +794,7 @@ function renderTimes() {
     const list = D.times.filter(s => s.kind === kind);
     if (!list.length || !DD.length) { box.appendChild(el("p", {class: "empty"}, t("none"))); return; }
     list.forEach(s => {
-      const c = card(box, s[lang]);
+      const c = card(box, s[lang], s.kind === "bus" ? t("busMeta", {len: num(s.len_m)}) : t("btMeta", {p: s.pair.replace("->", " → ")}));
       const wd = s.v.map((v, i) => isWeekday(DD[i]) ? v : null), we = s.v.map((v, i) => isWeekday(DD[i]) ? null : v);
       const lastWd = [...wd].reverse().find(v => v != null);
       nowLine(c, t("median") + " (" + t("s_wd").toLowerCase() + ")", num(lastWd), t("sec"));
@@ -715,7 +810,7 @@ function renderLive() {
   const box = document.getElementById("live"); box.replaceChildren(); const A = dayAxis();
   if (!DD.length) { box.appendChild(el("p", {class: "empty"}, t("none"))); return; }
   const z = D.waze;
-  if (z.jam) { const c = card(box, t("wazeTitle"));
+  if (z.jam) { const c = card(box, t("wazeTitle"), t("wazeMeta", {km: num(D.waze_km, 1), c: D.centre.join(", ")}));
     c.appendChild(miniLegend([[t("jam"), "var(--s1)"], [t("closed"), "var(--s2)"], [t("other"), "var(--s3)"]]));
     c.appendChild(chart(c, [{name: t("jam"), color: "var(--s1)", vals: z.jam}, {name: t("closed"), color: "var(--s2)", vals: z.closed}, {name: t("other"), color: "var(--s3)", vals: z.other}], {axis: A, aria: t("wazeTitle")}));
     const rows = (z.streets || []).map(([s, n]) => [s, num(n)]);
@@ -730,13 +825,13 @@ function renderLive() {
 function renderAir() {
   const box = document.getElementById("air"); box.replaceChildren();
   if (!D.air.length) { box.appendChild(el("p", {class: "empty"}, t("none"))); return; }
-  D.air.forEach(a => controlCard(box, a[lang], null, a.wd, a.we, null, null, "µg/m³", 1));
+  D.air.forEach(a => controlCard(box, a[lang], t("aqMeta", {st: a.station, p: a.pollutant}), a.wd, a.we, null, null, "µg/m³", 1));
 }
 
 function renderWeather() {
   const box = document.getElementById("weather"); box.replaceChildren(); const A = weekAxis();
   [["temp", "°C", 1], ["rain", "mm", 1]].forEach(([k, unit, dg]) => { const v = D.weather[k]; if (!v) return;
-    const c = card(box, t(k)); c.appendChild(miniLegend([[t("tyear"), "var(--s1)"], [t("lyear"), "var(--ly)"]]));
+    const c = card(box, t(k), t("omMeta", {c: D.centre.join(", ")})); c.appendChild(miniLegend([[t("tyear"), "var(--s1)"], [t("lyear"), "var(--ly)"]]));
     const ly = lyOf(v);
     c.appendChild(chart(c, [{name: t("tyear"), color: "var(--s1)", vals: v, unit, digits: dg}, {name: t("lyear"), color: "var(--ly)", vals: ly, unit, digits: dg}], {axis: A, aria: t(k)}));
     const rows = []; for (let i = L; i >= A.lo; i--) rows.push([W[i].w, num(v[i], dg), num(ly[i], dg)]);
@@ -759,7 +854,7 @@ function renderNotes() {
   const box = document.getElementById("notes"); box.replaceChildren();
   D.notes.slice().sort((a, b) => b.from.localeCompare(a.from)).forEach(n => { const p = el("p");
     p.appendChild(el("span", {class: "when"}, dfmt(n.from, {day: "numeric", month: "short", year: "numeric"}) + (n.to && n.to !== n.from ? " – " + dfmt(n.to, {day: "numeric", month: "short", year: "numeric"}) : "") + " · " + n.src));
-    p.appendChild(document.createTextNode(n.text)); box.appendChild(p); });
+    p.appendChild(document.createTextNode(lang === "el" && n.text_el ? n.text_el : n.text)); box.appendChild(p); });
   D.roadworks.forEach(r => { const p = el("p");
     p.appendChild(el("span", {class: "when"}, t("roadworks") + " · " + dfmt(r.start, {day: "numeric", month: "short"}) + " – " + dfmt(r.end, {day: "numeric", month: "short", year: "numeric"})));
     p.appendChild(document.createTextNode(r.type.replace(/([a-z])([A-Z])/g, "$1 $2") + " · " + num(r.km, 1) + " " + t("km"))); box.appendChild(p); });
@@ -780,7 +875,7 @@ function render() {
   [["dl1", base + "/raw/main/downloads/daily.csv"], ["dl2", base + "/raw/main/downloads/weekly.csv"], ["dl3", base + "/blob/main/reports/latest.md"], ["dl4", base + "#readme"]]
     .forEach(([k, h]) => dl.appendChild(el("a", {href: h}, t(k))));
   document.getElementById("updated").textContent = t("updated", {d: D.generated});
-  renderTiles(); renderCounts(); renderTimes(); renderLive(); renderAir(); renderWeather(); renderQuality(); renderNotes();
+  renderSources(); renderTiles(); renderCounts(); renderTimes(); renderLive(); renderAir(); renderWeather(); renderQuality(); renderNotes();
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("mk-lang", lang); render(); }));
 document.querySelectorAll("[data-range]").forEach(b => b.addEventListener("click", () => { range = +b.dataset.range; localStorage.setItem("mk-range", range); render(); }));
