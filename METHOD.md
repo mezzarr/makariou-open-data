@@ -27,7 +27,7 @@ Known threats, stated in advance:
 - **No data is not zero.** If a camera reported nothing at all in a period, that day is "no data". Coverage (the share of window hours with any report) is printed next to every figure, and below 80 % is flagged ⚠️.
 - A re-fetch that comes back below 50 % of what is already held for the same hour does not overwrite it (the platform occasionally returns partial results). Logged in `data/smartnicosia/fetch_log.csv`.
 - The object classes are the vendor's video analytics: people, bike, car, motorcycle, bus, truck. Some lines give implausible splits (e.g. ~3,000 "trucks"/day on the Evagorou line). Trends within one line are more trustworthy than absolute levels or comparisons between classes.
-- Known outage: from about 26 Oct to 9 Nov 2026 11:00, only 12 cameras reported. Days are listed in `data/smartnicosia/coverage.csv`.
+- Known outage: from 22 Oct 2026 14:00 to 9 Nov 2026 11:00, only 12 of 65 cameras reported (all key Makariou cameras silent). Days are listed in `data/smartnicosia/coverage.csv`.
 
 ## 4. Bus travel times
 - Source: national GTFS-RT vehicle positions, polled every 30 s. Only vehicles within 1.3 km of the corridor are kept.
@@ -53,3 +53,4 @@ No video, images, plates or personal data are collected. Camera data are aggrega
 - 2026-12-17: v1 of the method and panel.
 - 2026-12-17 (same day, before publication of any reading): weekday averages leave out Cyprus public holidays, in the scorecard and in `downloads/` alike. Display label of cam 83 corrected to "silent since late Oct 2026" (its weekday data end in ISO week 2026-W43). No indicator definitions changed.
 - 2026-12-17: the live recorder runs on GitHub Actions inside recording windows (weekdays 06:30–22:15, weekends 08:30–17:30, Cyprus time) instead of on an own machine 24/7. All design periods fall inside the windows.
+- 2026-12-17: panel additions before the trial: motorcycles and trucks at mid-stretch (cam 46, same lines as the cars) and buses at Ethnikis Frouras (cam 107). Outage dates corrected from the hourly data: 22 Oct 2026 14:00 to 9 Nov 2026 11:00 (65 → 12 cameras, abrupt).

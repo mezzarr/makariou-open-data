@@ -1,13 +1,16 @@
 """One-page public dashboard: site/index.html (self-contained, data inlined; deployed to GitHub Pages).
 
-  python analysis/dashboard.py            # reads downloads/weekly.csv, data/bus, data/bluetooth
+  python analysis/dashboard.py
 
-Shows, for the last complete ISO week and the weeks before it:
-  - headline tiles (weekday 09-17 per day vs the same week a year earlier)
-  - every panel camera indicator as a small chart: weekdays 09-17 (car hours in the trial) against
-    weekends 09-17 (control, no cars) and the same weeks a year earlier
-  - bus travel time and car journey time (weekly medians, weekdays 09-17), once recorded
-Greek first, English on a toggle. Definitions are those of downloads.py / scorecard.py / METHOD.md.
+Everything the project collects, on one page (Greek first, English on a toggle):
+  1. headline tiles for the last complete ISO week
+  2. camera counts, every panel indicator (cars, buses, bicycles, motorcycles, trucks, pedestrians):
+     weekdays 09-17 (car hours in the trial) vs weekends 09-17 (control) vs the same weeks last year
+  3. journey times, daily since 17 Dec 2026: buses (from live positions) and cars (Bluetooth)
+  4. Waze alerts and nextbike activity, daily
+  5. air quality (weekly, same form as the cameras) and weather (weekly)
+  6. data completeness (cameras weekly, live recorder daily) and notes / roadworks
+Definitions are those of downloads.py / scorecard.py / METHOD.md.
 """
 from __future__ import annotations
 
@@ -27,18 +30,22 @@ SITE = ROOT / "site"
 REPO = os.environ.get("GITHUB_REPOSITORY", "mezzarr/makariou-open-data")
 WINDOW_H = range(9, 17)
 MIN_WEEKDAYS = 3  # a weekday average from fewer days is not shown
+WAZE_KM = 1.0
 
 EL = {
     "N_cars_in_lpr": "Αυτοκίνητα που μπαίνουν (κάμερα πινακίδων, i-storm)",
     "N_cars_out_lpr": "Αυτοκίνητα που βγαίνουν (κάμερα πινακίδων, i-storm)",
-    "N_cars_police": "Αυτοκίνητα στην είσοδο της πιλοτικής, από Αστυνομία (κάμερα 83, χωρίς δεδομένα από τα τέλη Οκτ. 2026)",
+    "N_cars_police": "Αυτοκίνητα στην είσοδο της πιλοτικής, από Αστυνομία (κάμερα 83, χωρίς δεδομένα από τη διακοπή της 22ας Οκτ. 2026)",
     "N_cars_mid": "Αυτοκίνητα, μέσο του τμήματος (Beer & Beer, και οι δύο κατευθύνσεις)",
     "N_buses_mid": "Λεωφορεία, μέσο του τμήματος (Beer & Beer)",
     "N_bikes_mid": "Ποδήλατα, μέσο του τμήματος (Beer & Beer)",
+    "N_motos_mid": "Μοτοσικλέτες, μέσο του τμήματος (Beer & Beer)",
+    "N_trucks_mid": "Φορτηγά, μέσο του τμήματος (Beer & Beer)",
     "N_peds_istorm": "Πεζοί, πεζοδρόμιο i-storm (βόρειο άκρο)",
     "N_peds_arnaldas": "Πεζοί, πεζοδρόμιο Arnaldas",
     "N_peds_stasandrou": "Πεζοί, πεζοδρόμιο Στασάνδρου",
     "S_cars_ethnikis": "Αυτοκίνητα, Μακαρίου στην Εθνικής Φρουράς",
+    "S_buses_ethnikis": "Λεωφορεία, Μακαρίου στην Εθνικής Φρουράς",
     "K_mnasiadou_turn": "Αυτοκίνητα που στρίβουν στη Μνασιάδου (στάθμευση)",
     "K_stasik_cars": "Αυτοκίνητα, Στασικράτους × Μνασιάδου",
     "K_stasik_peds": "Πεζοί, Στασικράτους × Μνασιάδου",
@@ -66,7 +73,12 @@ SEG = {("makariou_north", "NB"): ("Μακαρίου βόρεια (τμήμα π�
        ("makariou_north", "SB"): ("Μακαρίου βόρεια (τμήμα πιλοτικής), προς νότο", "Makariou north (trial stretch), southbound"),
        ("makariou_south", "NB"): ("Μακαρίου νότια, προς βορρά", "Makariou south, northbound"),
        ("makariou_south", "SB"): ("Μακαρίου νότια, προς νότο", "Makariou south, southbound")}
-TILES = ["N_cars_in_lpr", "N_cars_mid", "N_peds_istorm", "N_bikes_mid"]
+AQ = [("nicosia_traffic", "NO2", "Διοξείδιο του αζώτου (NO₂), σταθμός κυκλοφορίας Λευκωσίας", "Nitrogen dioxide (NO₂), Nicosia traffic station"),
+      ("nicosia_traffic", "PM10", "Σωματίδια PM10, σταθμός κυκλοφορίας", "Particles PM10, Nicosia traffic station"),
+      ("nicosia_traffic", "PM2.5", "Σωματίδια PM2.5, σταθμός κυκλοφορίας", "Particles PM2.5, Nicosia traffic station"),
+      ("nicosia_residential", "NO2", "NO₂, οικιστικός σταθμός Λευκωσίας (υπόβαθρο)", "NO₂, Nicosia residential station (background)")]
+WAZE_CAT = {"JAM": "jam", "ROAD_CLOSED": "closed"}  # everything else -> "other"
+TILES = ["N_cars_in_lpr", "N_buses_mid", "N_bikes_mid", "N_peds_istorm"]
 
 
 def week_label(d: dt.date) -> str:
@@ -74,92 +86,203 @@ def week_label(d: dt.date) -> str:
     return f"{y}-W{w:02d}"
 
 
-def weekday_window(df: pd.DataFrame, ts_col: str, hol: set) -> pd.DataFrame:
-    ts = pd.to_datetime(df[ts_col])
-    keep = (ts.dt.weekday < 5) & ts.dt.hour.isin(WINDOW_H) & ~ts.dt.date.isin(hol)
-    out = df[keep].copy()
-    out["week"] = ts[keep].dt.strftime("%G-W%V")
-    return out
+def read_all(pattern: str, folder: str) -> pd.DataFrame:
+    parts = [pd.read_csv(p) for p in sorted((DATA / folder).glob(pattern))]
+    return pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+
+
+def rnd(v, k=1):
+    return None if v is None or pd.isna(v) else round(float(v), k)
 
 
 def main():
     panel = load_json(ROOT / "config" / "panel.json")
     cal = pd.read_csv(DATA / "context" / "calendar.csv", parse_dates=["date"])
     hol = set(cal.date.dt.date)
-    today = dt.datetime.now(TZ).date()
+    now = dt.datetime.now(TZ)
+    today = now.date()
     last_sunday = today - dt.timedelta(days=today.weekday() + 1)
     last_week = week_label(last_sunday)
 
+    # ---------------- weekly axis ----------------
     wk = pd.read_csv(ROOT / "downloads" / "weekly.csv", encoding="utf-8-sig")
     first = pd.to_datetime(wk.week_starts).min().date()
     weeks, d = [], first
     while d <= last_sunday:
         weeks.append({"w": week_label(d), "start": d.isoformat()})
         d += dt.timedelta(days=7)
-    idx = {w["w"]: i for i, w in enumerate(weeks)}
-    n = len(weeks)
+    widx = {w["w"]: i for i, w in enumerate(weeks)}
+    nw = len(weeks)
 
-    def series(x: pd.DataFrame, col: str, days_col: str | None = None, min_days: int = 1):
-        out = [None] * n
-        for r in x.itertuples():
-            i = idx.get(r.week)
-            v = getattr(r, col)
-            if i is None or pd.isna(v):
-                continue
-            if days_col and getattr(r, days_col) < min_days:
-                continue
-            out[i] = round(float(v), 1)
+    def wseries(pairs):
+        out = [None] * nw
+        for w, v in pairs:
+            if w in widx and v is not None and not pd.isna(v):
+                out[widx[w]] = rnd(v)
         return out
 
+    # camera indicators
     groups = []
     for ind in panel["camera_indicators"]:
         x = wk[wk.measure == ind["label"]]
-        days = [None] * n
+        ok_wd = x.weekday_09_17_days_with_data >= MIN_WEEKDAYS
+        ok_ev = x.weekday_19_22_days_with_data >= MIN_WEEKDAYS
+        m = {"id": ind["id"], "cam": ind["cam_id"], "type": ind["measure"],
+             "el": EL.get(ind["id"], ind["label"]), "en": ind["label"],
+             "wd": wseries(zip(x.week[ok_wd], x.weekday_09_17_avg_per_day[ok_wd])),
+             "we": wseries(zip(x.week, x.weekend_09_17_avg_per_day)),
+             "ev": wseries(zip(x.week[ok_ev], x.weekday_19_22_avg_per_day[ok_ev])),
+             "days": [None] * nw}
         for r in x.itertuples():
-            if r.week in idx and not pd.isna(r.weekday_09_17_days_with_data):
-                days[idx[r.week]] = int(r.weekday_09_17_days_with_data)
-        m = {"id": ind["id"], "cam": ind["cam_id"], "el": EL.get(ind["id"], ind["label"]), "en": ind["label"],
-             "wd": series(x, "weekday_09_17_avg_per_day", "weekday_09_17_days_with_data", MIN_WEEKDAYS),
-             "we": series(x, "weekend_09_17_avg_per_day"),
-             "ev": series(x, "weekday_19_22_avg_per_day", "weekday_19_22_days_with_data", MIN_WEEKDAYS),
-             "days": days}
+            if r.week in widx and not pd.isna(r.weekday_09_17_days_with_data):
+                m["days"][widx[r.week]] = int(r.weekday_09_17_days_with_data)
         g = next((g for g in groups if g["en"] == ind["group"]), None)
         if g is None:
             g = {"en": ind["group"], "el": GROUP_EL.get(ind["group"], ind["group"]), "measures": []}
             groups.append(g)
         g["measures"].append(m)
 
+    # air quality, weekly: weekday 09-17 (no holidays) vs weekend 09-17
+    air = []
+    a = read_all("*.csv.gz", "air_quality")
+    if len(a):
+        ts = pd.to_datetime(a.datetime_local)
+        a = a.assign(week=ts.dt.strftime("%G-W%V"), wd=ts.dt.weekday, h=ts.dt.hour, date=ts.dt.date)
+        a = a[a.h.isin(WINDOW_H)]
+        for st, pol, el_, en in AQ:
+            x = a[(a.station == st) & (a.pollutant == pol)]
+            wdm = x[(x.wd < 5) & ~x.date.isin(hol)].groupby("week").value.mean()
+            wem = x[x.wd >= 5].groupby("week").value.mean()
+            air.append({"el": el_, "en": en, "unit": "µg/m³", "wd": wseries(wdm.items()), "we": wseries(wem.items())})
+
+    # weather, weekly
+    weather = {}
+    w = read_all("*.csv", "weather")
+    if len(w):
+        ts = pd.to_datetime(w.datetime_local)
+        w = w.assign(week=ts.dt.strftime("%G-W%V"), h=ts.dt.hour)
+        weather["temp"] = wseries(w[w.h.isin(WINDOW_H)].groupby("week").temperature_2m.mean().items())
+        weather["rain"] = wseries(w.groupby("week").precipitation.sum().items())
+
+    # camera completeness, weekly (weekdays 09-17)
+    comp = [None] * nw
+    dd = pd.read_csv(ROOT / "downloads" / "daily.csv", encoding="utf-8-sig")
+    col = "Camera data completeness 09-17 (%)"
+    if col in dd:
+        dts = pd.to_datetime(dd.Date)
+        x = dd[(dts.dt.weekday < 5)].assign(week=dts.dt.strftime("%G-W%V"))
+        comp = wseries(x.groupby("week")[col].mean().items())
+
+    # ---------------- daily axis (live sources) ----------------
+    hb = read_all("heartbeat_*.csv", "poller")
+    days, live = [], {}
+    if len(hb):
+        hb["t"] = pd.to_datetime(hb.ts_utc, utc=True).dt.tz_convert(TZ)
+        hb["date"] = hb.t.dt.date
+        d0 = hb.date.min()
+        days = [(d0 + dt.timedelta(days=i)) for i in range((today - d0).days + 1)]
+    didx = {d: i for i, d in enumerate(days)}
+    nd = len(days)
+
+    def dseries(pairs, k=1):
+        out = [None] * nd
+        for d_, v in pairs:
+            if d_ in didx and v is not None and not pd.isna(v):
+                out[didx[d_]] = rnd(v, k)
+        return out
+
+    def polled(source):
+        """days on which this source was polled successfully (so zero means zero)."""
+        return set(hb[(hb.source == source) & (hb.ok == 1)].date) if len(hb) else set()
+
     times = []
-    parts = [pd.read_csv(p) for p in (DATA / "bus").glob("traversals_*.csv")]
-    if parts:
-        t = weekday_window(pd.concat(parts, ignore_index=True), "enter_local", hol)
+    t = read_all("traversals_*.csv", "bus")
+    if len(t):
+        ts = pd.to_datetime(t.enter_local)
+        t = t[ts.dt.hour.isin(WINDOW_H)].assign(date=ts[ts.dt.hour.isin(WINDOW_H)].dt.date)
         for (seg, dr), lab in SEG.items():
-            x = t[(t.segment == seg) & (t.direction == dr)].groupby("week").travel_s.agg(["median", "size"]).reset_index()
-            times.append({"kind": "bus", "el": "Λεωφορεία: " + lab[0], "en": "Buses: " + lab[1],
-                          "v": series(x, "median"), "n": series(x, "size")})
-    parts = [pd.read_csv(p) for p in (DATA / "bluetooth").glob("*.csv")]
-    if parts:
-        b = pd.concat(parts, ignore_index=True)
-        b = weekday_window(b[b.travel_time_s.notna()], "ts_local", hol)
+            x = t[(t.segment == seg) & (t.direction == dr)].groupby("date").travel_s.agg(["median", "size"])
+            times.append({"kind": "bus", "el": lab[0], "en": lab[1],
+                          "v": dseries(x["median"].items(), 0), "n": dseries(x["size"].items(), 0)})
+    b = read_all("*.csv", "bluetooth")
+    if len(b):
+        b = b[b.travel_time_s.notna()]
+        ts = pd.to_datetime(b.ts_local)
+        b = b[ts.dt.hour.isin(WINDOW_H)].assign(date=ts[ts.dt.hour.isin(WINDOW_H)].dt.date)
         for pair, lab in panel["bluetooth_pairs"].items():
-            x = b[b.pair == pair].groupby("week").travel_time_s.agg(["median", "size"]).reset_index()
-            times.append({"kind": "bt", "el": "Αυτοκίνητα: " + BT_EL.get(pair, lab), "en": "Cars: " + lab,
-                          "v": series(x, "median"), "n": series(x, "size")})
+            x = b[b.pair == pair].groupby("date").travel_time_s.agg(["median", "size"])
+            times.append({"kind": "bt", "el": BT_EL.get(pair, lab), "en": lab,
+                          "v": dseries(x["median"].items(), 0), "n": dseries(x["size"].items(), 0)})
 
-    gaps = []
-    notes_p = DATA / "context" / "notes.csv"
-    if notes_p.exists():
-        for r in pd.read_csv(notes_p).itertuples():
-            if r.type == "data_gap":
-                gaps.append({"from": r.date_from, "to": r.date_to, "note": str(r.note).split(";")[0]})
+    waze = {}
+    z = read_all("sightings_*.csv", "waze")
+    if len(z):
+        z = z[z.dist_km <= WAZE_KM]
+        z["date"] = pd.to_datetime(z.seen_utc, utc=True).dt.tz_convert(TZ).dt.date
+        z["cat"] = z.type.map(WAZE_CAT).fillna("other")
+        z = z.drop_duplicates(["date", "alert_id"])
+        ok = polled("waze")
+        for cat in ("jam", "closed", "other"):
+            cnt = z[z.cat == cat].groupby("date").size()
+            waze[cat] = [(int(cnt.get(d_, 0)) if d_ in ok else None) for d_ in days]
+        top = z.groupby(["street"]).size().sort_values(ascending=False).head(8)
+        waze["streets"] = [[s if isinstance(s, str) and s else "?", int(n)] for s, n in top.items()]
 
-    data = {"generated": dt.datetime.now(TZ).strftime("%Y-%m-%d %H:%M"), "last_week": last_week,
+    bike = {}
+    k = read_all("*.csv", "nextbike")
+    if len(k):
+        k["t"] = pd.to_datetime(k.ts_utc, utc=True).dt.tz_convert(TZ)
+        k["date"] = k.t.dt.date
+        k = k.sort_values("t")
+        k["moves"] = k.groupby(["station_uid", "date"]).bikes.diff().abs()
+        per_day = k.groupby("date").moves.sum()
+        ok = polled("nextbike")
+        bike["moves"] = [(int(per_day.get(d_, 0)) if d_ in ok else None) for d_ in days]
+        last = k[k.t == k.t.max()]
+        bike["now"] = int(last.bikes_available.sum()) if "bikes_available" in last else None
+        bike["stations"] = int(k.station_uid.nunique())
+
+    rec = [None] * nd
+    if len(hb):
+        x = hb[(hb.source == "bus") & (hb.ok == 1)]
+        hrs = x.groupby("date").t.apply(lambda s: s.dt.hour.nunique())
+        rec = dseries(hrs.items(), 0)
+
+    # live tiles: last 7 days, weekdays 09-17
+    since = today - dt.timedelta(days=7)
+    live_tiles = []
+    if len(t):
+        x = t[(t.segment == "makariou_north") & (t.date >= since) & t.date.map(lambda d_: d_.weekday() < 5 and d_ not in hol)]
+        live_tiles.append({"el": "Λεωφορεία: χρόνος διέλευσης Μακαρίου βόρεια (και οι δύο κατευθύνσεις)", "en": "Buses: time to cross Makariou north (both directions)",
+                           "v": rnd(x.travel_s.median(), 0) if len(x) else None, "n": int(len(x)), "unit": "s"})
+    if len(b):
+        x = b[(b.pair == "1012->7098") & (b.date >= since) & b.date.map(lambda d_: d_.weekday() < 5 and d_ not in hol)]
+        live_tiles.append({"el": "Αυτοκίνητα: χρόνος διαδρομής Μακαρίου νότια, προς βορρά", "en": "Cars: journey time Makariou south, northbound",
+                           "v": rnd(x.travel_time_s.median(), 0) if len(x) else None, "n": int(len(x)), "unit": "s"})
+
+    notes = []
+    p = DATA / "context" / "notes.csv"
+    if p.exists():
+        for r in pd.read_csv(p).itertuples():
+            notes.append({"from": r.date_from, "to": r.date_to, "type": r.type, "text": str(r.note), "src": str(r.source)})
+    gaps = [n for n in notes if n["type"] == "data_gap"]
+    p = DATA / "context" / "roadworks.csv"
+    roadworks = []
+    if p.exists():
+        for r in pd.read_csv(p).itertuples():
+            roadworks.append({"start": str(r.start)[:10], "end": str(r.end)[:10],
+                              "type": str(r.type).split(":")[-1], "km": rnd(r.dist_km, 1)})
+
+    data = {"generated": now.strftime("%Y-%m-%d %H:%M"), "last_week": last_week, "today": today.isoformat(),
             "trial_start": panel.get("trial", {}).get("start_date"), "repo": REPO,
-            "weeks": weeks, "groups": groups, "times": times, "gaps": gaps, "tiles": TILES}
+            "holidays": sorted(d_.isoformat() for d_ in hol if d_ >= first),
+            "weeks": weeks, "groups": groups, "air": air, "weather": weather, "comp": comp,
+            "days": [d_.isoformat() for d_ in days], "times": times, "waze": waze, "bike": bike, "rec": rec,
+            "live_tiles": live_tiles, "notes": notes, "gaps": gaps, "roadworks": roadworks, "tiles": TILES}
     SITE.mkdir(exist_ok=True)
     html = TEMPLATE.replace("/*DATA*/", json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
     (SITE / "index.html").write_text(html, encoding="utf-8")
-    print("wrote", SITE / "index.html", f"{len(html) / 1024:.0f} KB,", n, "weeks, last", last_week)
+    print("wrote", SITE / "index.html", f"{len(html) / 1024:.0f} KB:", nw, "weeks, last", last_week, "·", nd, "live days")
 
 
 TEMPLATE = r"""<!DOCTYPE html>
@@ -172,22 +295,25 @@ TEMPLATE = r"""<!DOCTYPE html>
 <style>
 :root{color-scheme:light;
  --page:#f9f9f9;--surface:#ffffff;--ink:#191919;--ink2:#666666;--grid:#e7e7e7;--axis:#c2c2c2;
- --s1:#257de0;--s2:#f47230;--ly:#9c9c9c;--gap:#f1f1f1;--ring:rgba(11,11,11,.10);--tip:#ffffff;}
+ --s1:#257de0;--s2:#f47230;--s3:#00b894;--ly:#9c9c9c;--gap:#f1f1f1;--ring:rgba(11,11,11,.10);--tip:#ffffff;}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;
  --page:#0b0b0b;--surface:#191919;--ink:#efefef;--ink2:#9c9c9c;--grid:#303030;--axis:#474747;
- --s1:#338ced;--s2:#e76624;--ly:#7a7a7a;--gap:#232323;--ring:rgba(255,255,255,.10);--tip:#232323;}}
+ --s1:#338ced;--s2:#e76624;--s3:#00a888;--ly:#7a7a7a;--gap:#232323;--ring:rgba(255,255,255,.10);--tip:#232323;}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
 .wrap{max-width:1100px;margin:0 auto;padding:16px}
 header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
 h1{font-size:22px;margin:0 0 4px;font-weight:650}
-h2{font-size:17px;margin:28px 0 10px;font-weight:650}
-.sub{color:var(--ink2);margin:0}
+h2{font-size:19px;margin:34px 0 4px;font-weight:650}
+h3.group{font-size:15px;margin:20px 0 8px;font-weight:650;color:var(--ink2)}
+.sub{color:var(--ink2);margin:0 0 10px;font-size:14px}
 .status{margin:14px 0 0;padding:10px 12px;border-radius:8px;background:var(--surface);box-shadow:0 0 0 1px var(--ring)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+nav a{font-size:13px;padding:5px 10px;border-radius:999px;background:var(--surface);box-shadow:0 0 0 1px var(--ring);color:var(--ink);text-decoration:none}
 .langs button,.range button{font:inherit;font-size:13px;padding:5px 10px;border:0;border-radius:6px;background:transparent;color:var(--ink2);cursor:pointer}
 .langs,.range{display:inline-flex;gap:2px;padding:2px;border-radius:8px;background:var(--surface);box-shadow:0 0 0 1px var(--ring)}
 .langs button[aria-pressed=true],.range button[aria-pressed=true]{background:var(--page);color:var(--ink);font-weight:600}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px}
 .tile{background:var(--surface);border-radius:10px;padding:12px;box-shadow:0 0 0 1px var(--ring)}
 .tile .l{font-size:13px;color:var(--ink2);min-height:2.6em}
 .tile .v{font-size:28px;font-weight:600;margin-top:4px}
@@ -195,16 +321,17 @@ h2{font-size:17px;margin:28px 0 10px;font-weight:650}
 .tile .d{font-size:13px;color:var(--ink2);margin-top:2px}
 .how{background:var(--surface);border-radius:10px;padding:12px 14px;box-shadow:0 0 0 1px var(--ring);margin-top:14px}
 .how p{margin:4px 0}
-.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:24px;position:sticky;top:0;background:var(--page);padding:8px 0;z-index:5}
+.controls{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;position:sticky;top:0;background:var(--page);padding:8px 0;z-index:5}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--ink2)}
 .key{display:inline-block;width:16px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
 .grid{display:grid;grid-template-columns:1fr;gap:10px}
 @media (min-width:760px){.grid{grid-template-columns:1fr 1fr}}
 .card{background:var(--surface);border-radius:10px;padding:12px 12px 6px;box-shadow:0 0 0 1px var(--ring);position:relative;min-width:0}
-.card h3{font-size:14px;font-weight:600;margin:0}
+.card h4{font-size:14px;font-weight:600;margin:0}
 .card .meta{font-size:12px;color:var(--ink2);margin:2px 0 4px}
 .card .now{font-size:13px;color:var(--ink2);margin:0 0 2px}
 .card .now b{color:var(--ink);font-size:15px}
+.card .legend{font-size:12px;gap:10px;margin:2px 0 2px}
 svg{display:block;width:100%;overflow:visible;touch-action:pan-y}
 svg:focus{outline:2px solid var(--s1);outline-offset:2px;border-radius:4px}
 .tick{font-size:11px;fill:var(--ink2);font-variant-numeric:tabular-nums}
@@ -217,8 +344,12 @@ summary{cursor:pointer}
 table{border-collapse:collapse;width:100%;margin-top:6px;font-variant-numeric:tabular-nums}
 th,td{padding:3px 6px;text-align:right;border-bottom:1px solid var(--grid);white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
+td.txt{text-align:left;white-space:normal}
 .tablewrap{max-height:260px;overflow:auto}
-.empty{color:var(--ink2);font-size:13px;padding:18px 0}
+.empty{color:var(--ink2);font-size:13px;padding:10px 0}
+.list{background:var(--surface);border-radius:10px;padding:6px 12px;box-shadow:0 0 0 1px var(--ring);font-size:14px}
+.list p{margin:8px 0}
+.list .when{color:var(--ink2);font-size:12px;display:block}
 .dl{display:flex;gap:8px;flex-wrap:wrap}
 .dl a{display:inline-block;padding:9px 12px;border-radius:8px;background:var(--surface);box-shadow:0 0 0 1px var(--ring);color:var(--ink);text-decoration:none;font-size:14px}
 footer{color:var(--ink2);font-size:12px;margin:30px 0 20px}
@@ -237,9 +368,11 @@ footer a,.how a{color:inherit}
  </div>
 </header>
 <div class="status" id="status"></div>
+<nav id="nav"></nav>
 
 <h2 id="weekTitle"></h2>
 <div class="tiles" id="tiles"></div>
+<div class="tiles" id="liveTiles"></div>
 
 <div class="how">
  <p><b data-t="howTitle"></b></p>
@@ -253,13 +386,38 @@ footer a,.how a{color:inherit}
   <button data-range="26"></button><button data-range="52"></button><button data-range="0"></button>
  </div>
 </div>
+
+<h2 id="s-counts" data-t="countsTitle"></h2>
+<p class="sub" data-t="countsSub"></p>
 <div id="groups"></div>
 
-<h2 data-t="timesTitle"></h2>
+<h2 id="s-times" data-t="timesTitle"></h2>
 <p class="sub" data-t="timesSub"></p>
-<div class="grid" id="times" style="margin-top:10px"></div>
+<h3 class="group" data-t="busTitle"></h3>
+<div class="grid" id="timesBus"></div>
+<h3 class="group" data-t="btTitle"></h3>
+<div class="grid" id="timesBt"></div>
 
-<h2 data-t="dlTitle"></h2>
+<h2 id="s-live" data-t="liveTitle"></h2>
+<p class="sub" data-t="liveSub"></p>
+<div class="grid" id="live"></div>
+
+<h2 id="s-air" data-t="airTitle"></h2>
+<p class="sub" data-t="airSub"></p>
+<div class="grid" id="air"></div>
+
+<h2 id="s-weather" data-t="weatherTitle"></h2>
+<p class="sub" data-t="weatherSub"></p>
+<div class="grid" id="weather"></div>
+
+<h2 id="s-quality" data-t="qualityTitle"></h2>
+<p class="sub" data-t="qualitySub"></p>
+<div class="grid" id="quality"></div>
+
+<h2 id="s-notes" data-t="notesTitle"></h2>
+<div class="list" id="notes"></div>
+
+<h2 id="s-dl" data-t="dlTitle"></h2>
 <div class="dl" id="dl"></div>
 
 <footer>
@@ -278,123 +436,164 @@ const T = {
   before:"Η πιλοτική εφαρμογή δεν έχει ξεκινήσει. Ό,τι βλέπετε εδώ είναι η εικόνα «πριν». Αυτοκίνητα θα επιτρέπονται στη Μακαρίου βόρεια, προς βορρά, Δευτέρα–Παρασκευή 09:00–17:00.",
   started:"Η πιλοτική εφαρμογή ξεκίνησε στις {d}. Αυτοκίνητα επιτρέπονται στη Μακαρίου βόρεια, προς βορρά, Δευτέρα–Παρασκευή 09:00–17:00.",
   week:"Εβδομάδα {w} · {a} – {b}", perday:"ανά ημέρα", vsly:"σε σχέση με την ίδια εβδομάδα πέρσι", nodata:"χωρίς δεδομένα",
-  days:"{n} από 5 καθημερινές", noly:"χωρίς σύγκριση με πέρσι",
+  days:"{n} από 5 καθημερινές", noly:"χωρίς σύγκριση με πέρσι", last7:"τελευταίες 7 ημέρες, καθημερινές 09–17 · {n} μετρήσεις",
   howTitle:"Πώς διαβάζονται τα διαγράμματα",
-  how1:"Η μπλε γραμμή είναι οι καθημερινές 09:00–17:00, δηλαδή οι ώρες που θα έχει αυτοκίνητα. Η πορτοκαλί είναι οι ίδιες ώρες τα Σαββατοκύριακα, χωρίς αυτοκίνητα: είναι η ομάδα ελέγχου. Η γκρι είναι οι ίδιες εβδομάδες πέρσι.",
-  how2:"Αν η μπλε και η πορτοκαλί αλλάζουν μαζί, η αιτία είναι η εποχή, ο καιρός ή γενικότερη τάση, όχι η πιλοτική. Η επίδραση της πιλοτικής είναι η διαφορά ανάμεσά τους. Τα σημεία είναι μέσοι όροι ανά ημέρα, ανά εβδομάδα. Κενό στη γραμμή σημαίνει ότι η κάμερα δεν έστειλε δεδομένα.",
-  s_wd:"Καθημερινές 09–17 (ώρες με αυτοκίνητα)", s_we:"Σαββατοκύριακο 09–17 (χωρίς αυτοκίνητα)", s_ly:"Καθημερινές 09–17, πέρσι",
-  s_ev:"Καθημερινές 19–22", s_days:"Ημέρες", wk:"Εβδομάδα",
+  how1:"Μπλε: καθημερινές 09:00–17:00, οι ώρες που θα έχει αυτοκίνητα. Πορτοκαλί: οι ίδιες ώρες τα Σαββατοκύριακα, χωρίς αυτοκίνητα (η ομάδα ελέγχου). Γκρι: οι ίδιες εβδομάδες πέρσι.",
+  how2:"Αν η μπλε και η πορτοκαλί αλλάζουν μαζί, η αιτία είναι η εποχή, ο καιρός ή γενικότερη τάση, όχι η πιλοτική. Η επίδραση της πιλοτικής είναι η διαφορά ανάμεσά τους. Κενό σε γραμμή σημαίνει ότι δεν υπάρχουν δεδομένα, όχι μηδέν. Περάστε το δάχτυλο ή το ποντίκι πάνω από ένα διάγραμμα για τις τιμές.",
+  s_wd:"Καθημερινές 09–17", s_we:"Σαββατοκύριακο 09–17", s_ly:"Καθημερινές 09–17, πέρσι",
+  s_ev:"Καθημερινές 19–22", s_days:"Ημέρες", wk:"Εβδομάδα", day:"Ημέρα",
   r26:"6 μήνες", r52:"1 χρόνος", r0:"Όλα", table:"Πίνακας", cam:"Κάμερα {c}",
-  thisweek:"Αυτή την εβδομάδα: {v} ανά ημέρα", gap:"Διακοπή δεδομένων",
+  thisweek:"Αυτή την εβδομάδα: {v} ανά ημέρα", gap:"Διακοπή δεδομένων", partial:"η ημέρα δεν έχει ολοκληρωθεί", holiday:"αργία",
   trialline:"Έναρξη πιλοτικής",
-  timesTitle:"Χρόνοι διαδρομής", timesSub:"Διάμεσος χρόνος, καθημερινές 09–17. Λεωφορεία: από τις θέσεις τους ανά 30 δευτερόλεπτα. Αυτοκίνητα: αισθητήρες Bluetooth του Τμήματος Δημοσίων Έργων. Καταγράφονται από τις 17 Δεκ. 2026.",
-  sec:"δευτ.", median:"Διάμεσος", n:"Μετρήσεις", collecting:"Η καταγραφή ξεκίνησε στις 17 Δεκ. 2026. Τα πρώτα εβδομαδιαία στοιχεία εμφανίζονται μόλις κλείσει η πρώτη πλήρης εβδομάδα.",
-  dlTitle:"Κατεβάστε τα δεδομένα", dl1:"Ημερήσια (Excel)", dl2:"Εβδομαδιαία (Excel)", dl3:"Εβδομαδιαία αναφορά", dl4:"Μέθοδος και πηγές",
+  nav_counts:"Καταμετρήσεις", nav_times:"Χρόνοι διαδρομής", nav_live:"Waze & ποδήλατα", nav_air:"Αέρας", nav_weather:"Καιρός", nav_quality:"Πληρότητα", nav_notes:"Σημειώσεις", nav_dl:"Λήψη",
+  countsTitle:"Καταμετρήσεις από τις κάμερες της πόλης", countsSub:"Πεζοί, ποδήλατα, αυτοκίνητα, λεωφορεία, μοτοσικλέτες και φορτηγά, από τις κάμερες Smart Nicosia του Δήμου. Μέσος όρος ανά ημέρα, ανά εβδομάδα, από τον Αύγουστο 2023.",
+  timesTitle:"Χρόνοι διαδρομής", timesSub:"Διάμεσος χρόνος ανά ημέρα, 09:00–17:00. Καταγράφονται από τις 17 Δεκ. 2026: οι πηγές αυτές δεν κρατούν ιστορικό.",
+  busTitle:"Λεωφορεία: χρόνος διέλευσης (από τις θέσεις τους ανά 30 δευτερόλεπτα)", btTitle:"Αυτοκίνητα: χρόνος διαδρομής (αισθητήρες Bluetooth, Τμήμα Δημοσίων Έργων)",
+  liveTitle:"Waze και κοινόχρηστα ποδήλατα", liveSub:"Ανά ημέρα, από τις 17 Δεκ. 2026.",
+  wazeTitle:"Ειδοποιήσεις Waze σε ακτίνα 1 χλμ.", jam:"Μποτιλιαρίσματα", closed:"Κλειστοί δρόμοι", other:"Ατυχήματα και κίνδυνοι",
+  streets:"Δρόμοι με τις περισσότερες ειδοποιήσεις", bikeTitle:"nextbike: κινήσεις ποδηλάτων στους σταθμούς κοντά στη Μακαρίου", bikeMeta:"{s} σταθμοί σε ακτίνα 800 μ. · τώρα διαθέσιμα: {n}",
+  moves:"Κινήσεις (εκτίμηση: αλλαγές στον αριθμό ποδηλάτων)", alerts:"ειδοποιήσεις",
+  airTitle:"Ποιότητα αέρα", airSub:"Τμήμα Επιθεώρησης Εργασίας. Ο πλησιέστερος σταθμός είναι ~2 χλμ. από τη Μακαρίου: δείχνει την εικόνα της πόλης, όχι της λεωφόρου. Μέσοι όροι 09:00–17:00.",
+  weatherTitle:"Καιρός", weatherSub:"Open-Meteo, στη Μακαρίου. Ο καιρός εξηγεί πολλές αλλαγές στους πεζούς και τα ποδήλατα.",
+  temp:"Θερμοκρασία 09–17 (°C)", rain:"Βροχή, σύνολο εβδομάδας (mm)", tyear:"Φέτος", lyear:"Πέρσι",
+  qualityTitle:"Πληρότητα δεδομένων", qualitySub:"Πόσο πλήρη είναι τα δεδομένα. Χαμηλή πληρότητα σημαίνει ότι οι αριθμοί εκείνης της περιόδου θέλουν προσοχή.",
+  compTitle:"Κάμερες: ώρες με δεδομένα, καθημερινές 09–17 (%)", recTitle:"Καταγραφή ζωντανών δεδομένων: ώρες ανά ημέρα", recMeta:"Αναμενόμενο: ~16 ώρες τις καθημερινές, ~9 τα Σαββατοκύριακα.", hours:"Ώρες",
+  notesTitle:"Σημειώσεις, διακοπές και έργα", roadworks:"Οδικά έργα σε ακτίνα 2 χλμ.", km:"χλμ.",
+  dlTitle:"Κατεβάστε τα δεδομένα", dl1:"Ημερήσια (Excel)", dl2:"Εβδομαδιαία (Excel)", dl3:"Εβδομαδιαία αναφορά", dl4:"Όλα τα δεδομένα, μέθοδος και πηγές",
   neutral:"Το έργο δεν παίρνει θέση για την πιλοτική εφαρμογή και δεν συνδέεται με τον Δήμο Λευκωσίας ή άλλη αρχή. Οι δείκτες ορίστηκαν πριν από την έναρξή της.",
-  sources:"Πηγές: Smart Nicosia, Δήμος Λευκωσίας (καταμετρήσεις καμερών) · Τμήμα Δημοσίων Έργων / Εθνικό Σημείο Πρόσβασης (θέσεις λεωφορείων, Bluetooth· CC BY 4.0) · Open-Meteo · © OpenStreetMap.",
-  updated:"Ενημερώθηκε: {d}"},
+  sources:"Πηγές: Smart Nicosia, Δήμος Λευκωσίας (καταμετρήσεις) · Τμήμα Δημοσίων Έργων / Εθνικό Σημείο Πρόσβασης (θέσεις λεωφορείων, Bluetooth, Waze· CC BY 4.0) · Τμήμα Επιθεώρησης Εργασίας (αέρας· CC BY-SA 4.0) · nextbike · Open-Meteo (CC BY 4.0) · © OpenStreetMap.",
+  updated:"Ενημερώθηκε: {d}", sec:"δευτ.", median:"Διάμεσος", n:"Μετρήσεις", none:"Δεν υπάρχουν ακόμη δεδομένα."},
  en:{title:"Makariou Avenue: open data",
   subtitle:"An independent, open record for reading the trial that lets private cars back onto Makariou, week by week.",
   before:"The trial has not started yet. What you see here is the “before” picture. Cars will be allowed on Makariou north, northbound, Monday–Friday 09:00–17:00.",
   started:"The trial started on {d}. Cars are allowed on Makariou north, northbound, Monday–Friday 09:00–17:00.",
   week:"Week {w} · {a} – {b}", perday:"per day", vsly:"vs the same week last year", nodata:"no data",
-  days:"{n} of 5 weekdays", noly:"no comparison with last year",
+  days:"{n} of 5 weekdays", noly:"no comparison with last year", last7:"last 7 days, weekdays 09–17 · {n} readings",
   howTitle:"How to read the charts",
-  how1:"The blue line is weekdays 09:00–17:00, the hours that will have cars. The orange line is the same hours at weekends, without cars: the control. The grey line is the same weeks a year earlier.",
-  how2:"If blue and orange move together, the cause is the season, the weather or a wider trend, not the trial. The trial's effect is the gap between them. Points are averages per day, per week. A break in a line means the camera sent no data.",
-  s_wd:"Weekdays 09–17 (hours with cars)", s_we:"Weekends 09–17 (no cars)", s_ly:"Weekdays 09–17, a year earlier",
-  s_ev:"Weekdays 19–22", s_days:"Days", wk:"Week",
+  how1:"Blue: weekdays 09:00–17:00, the hours that will have cars. Orange: the same hours at weekends, without cars (the control). Grey: the same weeks a year earlier.",
+  how2:"If blue and orange move together, the cause is the season, the weather or a wider trend, not the trial. The trial's effect is the gap between them. A break in a line means no data, not zero. Hover or drag over a chart for the values.",
+  s_wd:"Weekdays 09–17", s_we:"Weekends 09–17", s_ly:"Weekdays 09–17, a year earlier",
+  s_ev:"Weekdays 19–22", s_days:"Days", wk:"Week", day:"Day",
   r26:"6 months", r52:"1 year", r0:"All", table:"Table", cam:"Camera {c}",
-  thisweek:"This week: {v} per day", gap:"Data outage",
+  thisweek:"This week: {v} per day", gap:"Data outage", partial:"day not finished", holiday:"public holiday",
   trialline:"Trial starts",
-  timesTitle:"Journey times", timesSub:"Median time, weekdays 09–17. Buses: from their positions every 30 seconds. Cars: Public Works Bluetooth sensors. Recorded since 17 Dec 2026.",
-  sec:"s", median:"Median", n:"Readings", collecting:"Recording started on 17 Dec 2026. The first weekly figures appear once the first full week has closed.",
-  dlTitle:"Download the data", dl1:"Daily (Excel)", dl2:"Weekly (Excel)", dl3:"Weekly report", dl4:"Method and sources",
+  nav_counts:"Counts", nav_times:"Journey times", nav_live:"Waze & bikes", nav_air:"Air", nav_weather:"Weather", nav_quality:"Completeness", nav_notes:"Notes", nav_dl:"Download",
+  countsTitle:"Counts from the city cameras", countsSub:"Pedestrians, bicycles, cars, buses, motorcycles and trucks from the Municipality's Smart Nicosia cameras. Average per day, per week, since August 2023.",
+  timesTitle:"Journey times", timesSub:"Median time per day, 09:00–17:00. Recorded since 17 Dec 2026: these sources keep no history.",
+  busTitle:"Buses: time to cross (from their positions every 30 seconds)", btTitle:"Cars: journey time (Public Works Bluetooth sensors)",
+  liveTitle:"Waze and shared bikes", liveSub:"Per day, since 17 Dec 2026.",
+  wazeTitle:"Waze alerts within 1 km", jam:"Traffic jams", closed:"Road closures", other:"Accidents and hazards",
+  streets:"Streets with the most alerts", bikeTitle:"nextbike: bike movements at stations near Makariou", bikeMeta:"{s} stations within 800 m · available now: {n}",
+  moves:"Movements (estimate: changes in bike counts)", alerts:"alerts",
+  airTitle:"Air quality", airSub:"Department of Labour Inspection. The nearest station is ~2 km from Makariou: it shows the city, not the avenue. Averages 09:00–17:00.",
+  weatherTitle:"Weather", weatherSub:"Open-Meteo, at Makariou. Weather explains many changes in walking and cycling.",
+  temp:"Temperature 09–17 (°C)", rain:"Rain, weekly total (mm)", tyear:"This year", lyear:"A year earlier",
+  qualityTitle:"Data completeness", qualitySub:"How complete the data are. Low completeness means that period's numbers need care.",
+  compTitle:"Cameras: hours with data, weekdays 09–17 (%)", recTitle:"Live recording: hours per day", recMeta:"Expected: ~16 hours on weekdays, ~9 at weekends.", hours:"Hours",
+  notesTitle:"Notes, outages and roadworks", roadworks:"Roadworks within 2 km", km:"km",
+  dlTitle:"Download the data", dl1:"Daily (Excel)", dl2:"Weekly (Excel)", dl3:"Weekly report", dl4:"All data, method and sources",
   neutral:"This project takes no position on the trial and is not affiliated with the Municipality of Nicosia or any other authority. Its indicators were fixed before the trial started.",
-  sources:"Sources: Smart Nicosia, City of Nicosia (camera counts) · Public Works Department / National Access Point (bus positions, Bluetooth; CC BY 4.0) · Open-Meteo · © OpenStreetMap.",
-  updated:"Updated: {d}"}
+  sources:"Sources: Smart Nicosia, City of Nicosia (counts) · Public Works Department / National Access Point (bus positions, Bluetooth, Waze; CC BY 4.0) · Department of Labour Inspection (air; CC BY-SA 4.0) · nextbike · Open-Meteo (CC BY 4.0) · © OpenStreetMap.",
+  updated:"Updated: {d}", sec:"s", median:"Median", n:"Readings", none:"No data yet."}
 };
-let lang = (localStorage.getItem("mk-lang") || (navigator.language || "el").slice(0, 2)) === "en" ? "en" : "el";
+let lang = localStorage.getItem("mk-lang") === "en" ? "en" : "el";  // Greek by default; English on the toggle
 let range = +(localStorage.getItem("mk-range") || 52);
 const t = (k, o) => { let s = T[lang][k] || k; for (const x in (o || {})) s = s.replace("{" + x + "}", o[x]); return s; };
 const loc = () => lang === "el" ? "el-GR" : "en-GB";
-const num = v => v == null ? "–" : Math.round(v).toLocaleString(loc());
+const num = (v, k) => v == null ? "–" : (+v).toLocaleString(loc(), {maximumFractionDigits: k || 0, minimumFractionDigits: k || 0});
 const dfmt = (iso, o) => new Date(iso + "T12:00:00").toLocaleDateString(loc(), o || {day: "numeric", month: "short"});
-const W = D.weeks, WI = Object.fromEntries(W.map((w, i) => [w.w, i]));
-const lyIdx = i => { const [y, k] = W[i].w.split("-W"); const j = WI[(+y - 1) + "-W" + k]; return j == null ? null : j; };
-const L = WI[D.last_week] != null ? WI[D.last_week] : W.length - 1;
+const addDays = (iso, n) => new Date(new Date(iso + "T12:00:00").getTime() + n * 864e5).toISOString().slice(0, 10);
 const el = (tag, attrs, text) => { const e = document.createElement(tag); for (const a in (attrs || {})) e.setAttribute(a, attrs[a]); if (text != null) e.textContent = text; return e; };
 const NS = "http://www.w3.org/2000/svg";
 const sv = (tag, attrs) => { const e = document.createElementNS(NS, tag); for (const a in attrs) e.setAttribute(a, attrs[a]); return e; };
-const gapWeeks = new Set();
-D.gaps.forEach(g => W.forEach((w, i) => { const s = w.start, e = new Date(new Date(s).getTime() + 6 * 864e5).toISOString().slice(0, 10); if (e >= g.from && s <= g.to) gapWeeks.add(i); }));
-const trialIdx = D.trial_start ? W.findIndex(w => { const e = new Date(new Date(w.start).getTime() + 6 * 864e5).toISOString().slice(0, 10); return e >= D.trial_start; }) : -1;
+const HOL = new Set(D.holidays);
+
+// ---- weekly axis ----
+const W = D.weeks, WI = Object.fromEntries(W.map((w, i) => [w.w, i]));
+const L = WI[D.last_week] != null ? WI[D.last_week] : W.length - 1;
+const lyIdx = i => { const [y, k] = W[i].w.split("-W"); const j = WI[(+y - 1) + "-W" + k]; return j == null ? null : j; };
+const lyOf = arr => W.map((_, i) => { const j = lyIdx(i); return j == null ? null : arr[j]; });
+const inGap = (a, b) => D.gaps.some(g => b >= g.from && a <= g.to);
+function weekAxis() {
+  const lo = range ? Math.max(0, L - range + 1) : 0;
+  return {lo, hi: L, date: i => W[i].start,
+    head: i => t("wk") + " " + W[i].w.split("-W")[1] + " · " + dfmt(W[i].start, {day: "numeric", month: "short", year: "numeric"}),
+    gap: i => inGap(W[i].start, addDays(W[i].start, 6)), note: () => null,
+    trial: D.trial_start ? W.findIndex(w => addDays(w.start, 6) >= D.trial_start) : -1};
+}
+// ---- daily axis ----
+const DD = D.days;
+function dayAxis() {
+  const hi = DD.length - 1, lo = range ? Math.max(0, hi - range * 7 + 1) : 0;
+  return {lo, hi, daily: true, date: i => DD[i],
+    head: i => dfmt(DD[i], {weekday: "short", day: "numeric", month: "short", year: "numeric"}),
+    gap: i => inGap(DD[i], DD[i]),
+    note: i => DD[i] === D.today ? t("partial") : HOL.has(DD[i]) ? t("holiday") : null,
+    trial: D.trial_start ? DD.findIndex(d => d >= D.trial_start) : -1};
+}
+const isWeekday = iso => { const g = new Date(iso + "T12:00:00").getDay(); return g >= 1 && g <= 5 && !HOL.has(iso); };
 
 function niceMax(v) { if (!(v > 0)) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); for (const m of [1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]) if (m * p >= v) return m * p; return 10 * p; }
 
 function chart(card, seriesList, opts) {
-  // seriesList: [{name, color, vals:[...aligned with W], unit}]
-  const lo = range ? Math.max(0, L - range + 1) : 0, hi = L;
-  const xs = []; for (let i = lo; i <= hi; i++) xs.push(i);
+  // seriesList: [{name, color, vals:[aligned with the axis], unit, connect}] ; opts: {axis, aria, extra(i)}
+  const A = opts.axis, lo = A.lo, hi = A.hi, xs = []; for (let i = lo; i <= hi; i++) xs.push(i);
   const width = Math.max(280, card.clientWidth - 24), height = 170, m = {l: 40, r: 10, t: 8, b: 22};
   const pw = width - m.l - m.r, ph = height - m.t - m.b;
   let vmax = 0; seriesList.forEach(s => xs.forEach(i => { if (s.vals[i] != null) vmax = Math.max(vmax, s.vals[i]); }));
-  const ymax = niceMax(vmax * 1.05);
-  const X = i => m.l + (xs.length < 2 ? pw / 2 : (i - lo) / (hi - lo) * pw), Y = v => m.t + ph - v / ymax * ph;
-  const svg = sv("svg", {viewBox: `0 0 ${width} ${height}`, height, role: "img", tabindex: 0,
-    "aria-label": opts.aria});
-  // outage bands
-  const step = xs.length > 1 ? pw / (hi - lo) : pw;
-  xs.forEach(i => { if (gapWeeks.has(i)) svg.appendChild(sv("rect", {x: X(i) - step / 2, y: m.t, width: step, height: ph, fill: "var(--gap)"})); });
-  // grid + y labels
+  const ymax = opts.ymax || niceMax(vmax * 1.05);
+  const X = i => m.l + (hi === lo ? pw / 2 : (i - lo) / (hi - lo) * pw), Y = v => m.t + ph - v / ymax * ph;
+  const svg = sv("svg", {viewBox: `0 0 ${width} ${height}`, height, role: "img", tabindex: 0, "aria-label": opts.aria || ""});
+  const step = hi > lo ? pw / (hi - lo) : pw;
+  xs.forEach(i => { if (A.gap(i)) svg.appendChild(sv("rect", {x: X(i) - step / 2, y: m.t, width: step, height: ph, fill: "var(--gap)"})); });
   for (let k = 0; k <= 3; k++) {
     const v = ymax * k / 3, y = Y(v);
     svg.appendChild(sv("line", {x1: m.l, x2: width - m.r, y1: y, y2: y, stroke: k ? "var(--grid)" : "var(--axis)", "stroke-width": 1}));
-    const tx = sv("text", {x: m.l - 6, y: y + 4, "text-anchor": "end", class: "tick"}); tx.textContent = num(v); svg.appendChild(tx);
+    const tx = sv("text", {x: m.l - 6, y: y + 4, "text-anchor": "end", class: "tick"}); tx.textContent = num(v, ymax < 6 ? 1 : 0); svg.appendChild(tx);
   }
-  // x labels: first week of a month, thinned
-  const monthsEvery = xs.length > 80 ? 6 : xs.length > 30 ? 3 : 1; let lastM = null, cnt = 0;
-  xs.forEach(i => { const d = new Date(W[i].start + "T12:00:00"); const mk = d.getFullYear() * 12 + d.getMonth();
-    if (mk !== lastM) { if (lastM !== null && (mk % monthsEvery === 0)) { const tx = sv("text", {x: X(i), y: height - 6, "text-anchor": "middle", class: "tick"});
-      tx.textContent = d.toLocaleDateString(loc(), d.getMonth() === 0 || monthsEvery > 1 ? {month: "short", year: "2-digit"} : {month: "short"}); svg.appendChild(tx); cnt++; } lastM = mk; } });
-  // trial start
-  if (trialIdx >= lo && trialIdx <= hi) {
-    svg.appendChild(sv("line", {x1: X(trialIdx), x2: X(trialIdx), y1: m.t, y2: m.t + ph, stroke: "var(--ink2)", "stroke-width": 1.5, "stroke-dasharray": "6 4"}));
-    const tx = sv("text", {x: X(trialIdx) + 4, y: m.t + 10, class: "tick"}); tx.textContent = t("trialline"); svg.appendChild(tx);
+  // x ticks
+  const ticks = [];
+  if (A.daily) { const every = Math.max(1, Math.ceil(xs.length / 6)); xs.forEach((i, k) => { if (k % every === 0) ticks.push([i, dfmt(A.date(i))]); }); }
+  else { const every = xs.length > 80 ? 6 : xs.length > 30 ? 3 : 1; let lastM = null;
+    xs.forEach(i => { const d = new Date(A.date(i) + "T12:00:00"), mk = d.getFullYear() * 12 + d.getMonth();
+      if (mk !== lastM) { if (lastM !== null && mk % every === 0) ticks.push([i, d.toLocaleDateString(loc(), {month: "short", year: "2-digit"})]); lastM = mk; } }); }
+  let lastX = -1e9; ticks.forEach(([i, s]) => { if (X(i) - lastX < 46) return; lastX = X(i);
+    const tx = sv("text", {x: X(i), y: height - 6, "text-anchor": "middle", class: "tick"}); tx.textContent = s; svg.appendChild(tx); });
+  if (A.trial >= lo && A.trial <= hi) {
+    svg.appendChild(sv("line", {x1: X(A.trial), x2: X(A.trial), y1: m.t, y2: m.t + ph, stroke: "var(--ink2)", "stroke-width": 1.5, "stroke-dasharray": "6 4"}));
+    const tx = sv("text", {x: X(A.trial) + 4, y: m.t + 10, class: "tick"}); tx.textContent = t("trialline"); svg.appendChild(tx);
   }
-  // lines (last-year first, so it sits underneath)
+  const fewPoints = xs.length <= 45;
   seriesList.slice().reverse().forEach(s => {
     let d = "", pen = false;
-    xs.forEach(i => { const v = s.vals[i]; if (v == null) { pen = false; return; } d += (pen ? "L" : "M") + X(i).toFixed(1) + "," + Y(v).toFixed(1); pen = true; });
+    xs.forEach(i => { const v = s.vals[i]; if (v == null) { if (!s.connect) pen = false; return; } d += (pen ? "L" : "M") + X(i).toFixed(1) + "," + Y(v).toFixed(1); pen = true; });
     if (d) svg.appendChild(sv("path", {d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round"}));
-    // isolated points get a dot
-    xs.forEach(i => { const v = s.vals[i]; if (v == null) return; const p = s.vals[i - 1], n = s.vals[i + 1];
-      if ((p == null || i === lo) && (n == null || i === hi)) svg.appendChild(sv("circle", {cx: X(i), cy: Y(v), r: 4, fill: s.color, stroke: "var(--surface)", "stroke-width": 2})); });
+    xs.forEach(i => { const v = s.vals[i]; if (v == null) return;
+      const iso = (s.connect || fewPoints) || ((s.vals[i - 1] == null || i === lo) && (s.vals[i + 1] == null || i === hi));
+      if (iso && (fewPoints || !s.connect)) svg.appendChild(sv("circle", {cx: X(i), cy: Y(v), r: 4, fill: s.color, stroke: "var(--surface)", "stroke-width": 2})); });
   });
-  // end dot on the lead series
-  const lead = seriesList[0]; if (lead.vals[hi] != null) svg.appendChild(sv("circle", {cx: X(hi), cy: Y(lead.vals[hi]), r: 4, fill: lead.color, stroke: "var(--surface)", "stroke-width": 2}));
-  // hover layer
   const cross = sv("line", {y1: m.t, y2: m.t + ph, stroke: "var(--axis)", "stroke-width": 1, visibility: "hidden"}); svg.appendChild(cross);
   const dots = seriesList.map(s => { const c = sv("circle", {r: 4, fill: s.color, stroke: "var(--surface)", "stroke-width": 2, visibility: "hidden"}); svg.appendChild(c); return c; });
-  const hit = sv("rect", {x: m.l, y: 0, width: pw, height, fill: "transparent"}); svg.appendChild(hit);
+  const hit = sv("rect", {x: m.l - 6, y: 0, width: pw + 12, height, fill: "transparent"}); svg.appendChild(hit);
   const tip = el("div", {class: "tip"}); card.appendChild(tip);
   let cur = null;
   function show(i) {
     cur = i; cross.setAttribute("x1", X(i)); cross.setAttribute("x2", X(i)); cross.setAttribute("visibility", "visible");
     seriesList.forEach((s, k) => { const v = s.vals[i]; if (v == null) dots[k].setAttribute("visibility", "hidden"); else { dots[k].setAttribute("cx", X(i)); dots[k].setAttribute("cy", Y(v)); dots[k].setAttribute("visibility", "visible"); } });
-    tip.replaceChildren();
-    tip.appendChild(el("div", {class: "t"}, t("wk") + " " + W[i].w.split("-W")[1] + " · " + dfmt(W[i].start, {day: "numeric", month: "short", year: "numeric"})));
+    tip.replaceChildren(el("div", {class: "t"}, A.head(i)));
     seriesList.forEach(s => { const r = el("div", {class: "r"}); const k = el("span", {class: "key"}); k.style.borderColor = s.color; r.appendChild(k);
-      r.appendChild(el("b", null, s.vals[i] == null ? "–" : num(s.vals[i]) + (s.unit ? " " + s.unit : ""))); r.appendChild(el("span", null, s.name)); tip.appendChild(r); });
-    if (opts.extra) opts.extra(i).forEach(x => tip.appendChild(el("div", {class: "t"}, x)));
-    if (gapWeeks.has(i)) tip.appendChild(el("div", {class: "t"}, t("gap")));
+      r.appendChild(el("b", null, s.vals[i] == null ? "–" : num(s.vals[i], s.digits) + (s.unit ? " " + s.unit : ""))); r.appendChild(el("span", null, s.name)); tip.appendChild(r); });
+    (opts.extra ? opts.extra(i) : []).forEach(x => tip.appendChild(el("div", {class: "t"}, x)));
+    const note = A.note(i); if (note) tip.appendChild(el("div", {class: "t"}, note));
+    if (A.gap(i)) tip.appendChild(el("div", {class: "t"}, t("gap")));
     tip.style.display = "block";
-    const tw = tip.offsetWidth, x = X(i) + 12; tip.style.left = Math.min(Math.max(4, x + 12 + tw > card.clientWidth ? x - tw - 24 : x), card.clientWidth - tw - 4) + "px";
+    const tw = tip.offsetWidth, x = X(i) + 12;
+    tip.style.left = Math.min(Math.max(4, x + 12 + tw > card.clientWidth ? x - tw - 24 : x), card.clientWidth - tw - 4) + "px";
     tip.style.top = (svg.offsetTop + 6) + "px";
   }
   function hide() { cur = null; cross.setAttribute("visibility", "hidden"); dots.forEach(d => d.setAttribute("visibility", "hidden")); tip.style.display = "none"; }
   hit.addEventListener("pointermove", e => { const r = svg.getBoundingClientRect(); const px = (e.clientX - r.left) * width / r.width;
-    const i = Math.round(lo + (px - m.l) / pw * (hi - lo)); show(Math.min(hi, Math.max(lo, i))); });
+    show(Math.min(hi, Math.max(lo, Math.round(lo + (px - m.l) / pw * (hi - lo))))); });
   hit.addEventListener("pointerleave", hide);
   svg.addEventListener("keydown", e => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); show(Math.min(hi, Math.max(lo, (cur == null ? hi : cur) + (e.key === "ArrowRight" ? 1 : -1)))); } if (e.key === "Escape") hide(); });
   svg.addEventListener("blur", hide);
@@ -408,11 +607,18 @@ function tableView(cols, rows) {
   rows.forEach(r => { const tr = el("tr"); r.forEach(c => tr.appendChild(el("td", null, c))); tb.appendChild(tr); });
   wrap.appendChild(tb); det.appendChild(wrap); return det;
 }
+function miniLegend(items) { const lg = el("div", {class: "legend"}); items.forEach(([name, c]) => { const s = el("span"); const k = el("span", {class: "key"}); k.style.borderColor = c; s.appendChild(k); s.appendChild(document.createTextNode(name)); lg.appendChild(s); }); return lg; }
+function card(box, title, meta) { const c = el("div", {class: "card"}); box.appendChild(c); c.appendChild(el("h4", null, title)); if (meta) c.appendChild(el("div", {class: "meta"}, meta)); return c; }
+function nowLine(c, label, v, unit) { const p = el("p", {class: "now"}); p.appendChild(document.createTextNode(label + ": ")); p.appendChild(el("b", null, v)); if (unit) p.appendChild(document.createTextNode(" " + unit)); c.appendChild(p); }
 
-function camSeries(mm) {
-  return [{name: t("s_wd"), color: "var(--s1)", vals: mm.wd},
-          {name: t("s_we"), color: "var(--s2)", vals: mm.we},
-          {name: t("s_ly"), color: "var(--ly)", vals: W.map((_, i) => { const j = lyIdx(i); return j == null ? null : mm.wd[j]; })}];
+// weekly "window vs control vs last year" card: cameras and air
+function controlCard(box, title, meta, wd, we, ev, days, unit, digits) {
+  const c = card(box, title, meta), ly = lyOf(wd), A = weekAxis();
+  nowLine(c, t("thisweek", {v: ""}).replace(/[:：].*$/, ""), num(wd[L], digits), unit || t("perday"));
+  const ss = [{name: t("s_wd"), color: "var(--s1)", vals: wd, unit, digits}, {name: t("s_we"), color: "var(--s2)", vals: we, unit, digits}, {name: t("s_ly"), color: "var(--ly)", vals: ly, unit, digits}];
+  c.appendChild(chart(c, ss, {axis: A, aria: title, extra: i => { const x = []; if (days && days[i] != null) x.push(t("s_days") + ": " + days[i] + "/5"); if (ev && ev[i] != null) x.push(t("s_ev") + ": " + num(ev[i], digits)); return x; }}));
+  const rows = []; for (let i = L; i >= A.lo; i--) rows.push([W[i].w, num(wd[i], digits), num(we[i], digits), ev ? num(ev[i], digits) : "", num(ly[i], digits), days && days[i] != null ? String(days[i]) : "–"]);
+  c.appendChild(tableView([t("wk"), t("s_wd"), t("s_we"), ev ? t("s_ev") : "", t("s_ly"), t("s_days")], rows));
 }
 
 function renderTiles() {
@@ -421,51 +627,100 @@ function renderTiles() {
   D.tiles.forEach(id => { const mm = all.find(x => x.id === id); if (!mm) return;
     const v = mm.wd[L], j = lyIdx(L), ly = j == null ? null : mm.wd[j];
     const tile = el("div", {class: "tile"}); tile.appendChild(el("div", {class: "l"}, mm[lang]));
-    const vv = el("div", {class: "v"}, v == null ? "–" : num(v)); vv.appendChild(el("span", {class: "u"}, " " + t("perday"))); tile.appendChild(vv);
-    let d;
-    if (v == null) d = t("nodata");
-    else if (ly == null) d = t("noly");
+    const vv = el("div", {class: "v"}, num(v)); vv.appendChild(el("span", {class: "u"}, " " + t("perday"))); tile.appendChild(vv);
+    let d; if (v == null) d = t("nodata"); else if (ly == null) d = t("noly");
     else { const p = (v / ly - 1) * 100; d = (p >= 0 ? "▲ +" : "▼ −") + Math.abs(p).toFixed(0) + "% " + t("vsly"); }
     tile.appendChild(el("div", {class: "d"}, d));
     if (mm.days[L] != null && mm.days[L] < 5) tile.appendChild(el("div", {class: "d"}, t("days", {n: mm.days[L]})));
     box.appendChild(tile); });
+  const lb = document.getElementById("liveTiles"); lb.replaceChildren();
+  const air = D.air[0]; if (air) { const v = air.wd[L], j = lyIdx(L), ly = j == null ? null : air.wd[j];
+    const tile = el("div", {class: "tile"}); tile.appendChild(el("div", {class: "l"}, air[lang]));
+    const vv = el("div", {class: "v"}, num(v)); vv.appendChild(el("span", {class: "u"}, " µg/m³")); tile.appendChild(vv);
+    tile.appendChild(el("div", {class: "d"}, v == null || ly == null ? t("noly") : ((v / ly - 1) * 100 >= 0 ? "▲ +" : "▼ −") + Math.abs((v / ly - 1) * 100).toFixed(0) + "% " + t("vsly")));
+    lb.appendChild(tile); }
+  D.live_tiles.forEach(x => { const tile = el("div", {class: "tile"}); tile.appendChild(el("div", {class: "l"}, x[lang]));
+    const vv = el("div", {class: "v"}, num(x.v)); vv.appendChild(el("span", {class: "u"}, " " + t("sec"))); tile.appendChild(vv);
+    tile.appendChild(el("div", {class: "d"}, t("last7", {n: num(x.n)}))); lb.appendChild(tile); });
 }
 
-function renderGroups() {
+function renderCounts() {
   const box = document.getElementById("groups"); box.replaceChildren();
-  D.groups.forEach(g => {
-    box.appendChild(el("h2", null, g[lang]));
-    const grid = el("div", {class: "grid"}); box.appendChild(grid);
-    g.measures.forEach(mm => {
-      const card = el("div", {class: "card"}); grid.appendChild(card);
-      card.appendChild(el("h3", null, mm[lang]));
-      card.appendChild(el("div", {class: "meta"}, t("cam", {c: mm.cam})));
-      const now = el("p", {class: "now"}); now.appendChild(document.createTextNode(t("thisweek", {v: ""}).split("{v}")[0]));
-      const parts = t("thisweek", {v: "\u0000"}).split("\u0000"); now.replaceChildren(document.createTextNode(parts[0]), el("b", null, num(mm.wd[L])), document.createTextNode(parts[1] || ""));
-      card.appendChild(now);
-      const ss = camSeries(mm);
-      card.appendChild(chart(card, ss, {aria: mm[lang] + ". " + t("s_wd") + ": " + num(mm.wd[L]),
-        extra: i => mm.days[i] != null ? [t("s_days") + ": " + mm.days[i] + "/5 · " + t("s_ev") + ": " + num(mm.ev[i])] : []}));
-      const lo = range ? Math.max(0, L - range + 1) : 0, rows = [];
-      for (let i = L; i >= lo; i--) rows.push([W[i].w, num(mm.wd[i]), num(mm.we[i]), num(mm.ev[i]), num(ss[2].vals[i]), mm.days[i] == null ? "–" : String(mm.days[i])]);
-      card.appendChild(tableView([t("wk"), t("s_wd"), t("s_we"), t("s_ev"), t("s_ly"), t("s_days")], rows));
+  D.groups.forEach(g => { box.appendChild(el("h3", {class: "group"}, g[lang])); const grid = el("div", {class: "grid"}); box.appendChild(grid);
+    g.measures.forEach(mm => controlCard(grid, mm[lang], t("cam", {c: mm.cam}), mm.wd, mm.we, mm.ev, mm.days, "", 0)); });
+}
+
+function renderTimes() {
+  const A = dayAxis();
+  [["bus", "timesBus"], ["bt", "timesBt"]].forEach(([kind, id]) => {
+    const box = document.getElementById(id); box.replaceChildren();
+    const list = D.times.filter(s => s.kind === kind);
+    if (!list.length || !DD.length) { box.appendChild(el("p", {class: "empty"}, t("none"))); return; }
+    list.forEach(s => {
+      const c = card(box, s[lang]);
+      const wd = s.v.map((v, i) => isWeekday(DD[i]) ? v : null), we = s.v.map((v, i) => isWeekday(DD[i]) ? null : v);
+      const lastWd = [...wd].reverse().find(v => v != null);
+      nowLine(c, t("median") + " (" + t("s_wd").toLowerCase() + ")", num(lastWd), t("sec"));
+      c.appendChild(chart(c, [{name: t("s_wd"), color: "var(--s1)", vals: wd, unit: t("sec"), connect: true}, {name: t("s_we"), color: "var(--s2)", vals: we, unit: t("sec"), connect: true}],
+        {axis: A, aria: s[lang], extra: i => s.n[i] != null ? [t("n") + ": " + num(s.n[i])] : []}));
+      const rows = []; for (let i = A.hi; i >= A.lo; i--) if (s.v[i] != null) rows.push([dfmt(DD[i], {weekday: "short", day: "numeric", month: "short"}), num(s.v[i]), num(s.n[i])]);
+      c.appendChild(tableView([t("day"), t("median") + " (" + t("sec") + ")", t("n")], rows));
     });
   });
 }
 
-function renderTimes() {
-  const box = document.getElementById("times"); box.replaceChildren();
-  const have = D.times.filter(s => s.v.some(v => v != null));
-  if (!have.length) { box.appendChild(el("p", {class: "empty"}, t("collecting"))); return; }
-  have.forEach(s => {
-    const card = el("div", {class: "card"}); box.appendChild(card);
-    card.appendChild(el("h3", null, s[lang]));
-    card.appendChild(el("p", {class: "now"}, t("median") + ": " + num(s.v[L]) + " " + t("sec")));
-    card.appendChild(chart(card, [{name: t("median"), color: "var(--s1)", vals: s.v, unit: t("sec")}],
-      {aria: s[lang], extra: i => s.n[i] != null ? [t("n") + ": " + num(s.n[i])] : []}));
-    const rows = []; for (let i = L; i >= 0; i--) if (s.v[i] != null) rows.push([W[i].w, num(s.v[i]), num(s.n[i])]);
-    card.appendChild(tableView([t("wk"), t("median") + " (" + t("sec") + ")", t("n")], rows));
-  });
+function renderLive() {
+  const box = document.getElementById("live"); box.replaceChildren(); const A = dayAxis();
+  if (!DD.length) { box.appendChild(el("p", {class: "empty"}, t("none"))); return; }
+  const z = D.waze;
+  if (z.jam) { const c = card(box, t("wazeTitle"));
+    c.appendChild(miniLegend([[t("jam"), "var(--s1)"], [t("closed"), "var(--s2)"], [t("other"), "var(--s3)"]]));
+    c.appendChild(chart(c, [{name: t("jam"), color: "var(--s1)", vals: z.jam}, {name: t("closed"), color: "var(--s2)", vals: z.closed}, {name: t("other"), color: "var(--s3)", vals: z.other}], {axis: A, aria: t("wazeTitle")}));
+    const rows = (z.streets || []).map(([s, n]) => [s, num(n)]);
+    const det = tableView([t("streets"), t("alerts")], rows); det.querySelector("summary").textContent = t("streets"); c.appendChild(det); }
+  const b = D.bike;
+  if (b.moves) { const c = card(box, t("bikeTitle"), t("bikeMeta", {s: b.stations, n: num(b.now)}));
+    c.appendChild(chart(c, [{name: t("moves"), color: "var(--s1)", vals: b.moves}], {axis: A, aria: t("bikeTitle")}));
+    const rows = []; for (let i = A.hi; i >= A.lo; i--) if (b.moves[i] != null) rows.push([dfmt(DD[i], {weekday: "short", day: "numeric", month: "short"}), num(b.moves[i])]);
+    c.appendChild(tableView([t("day"), t("moves")], rows)); }
+}
+
+function renderAir() {
+  const box = document.getElementById("air"); box.replaceChildren();
+  if (!D.air.length) { box.appendChild(el("p", {class: "empty"}, t("none"))); return; }
+  D.air.forEach(a => controlCard(box, a[lang], null, a.wd, a.we, null, null, "µg/m³", 1));
+}
+
+function renderWeather() {
+  const box = document.getElementById("weather"); box.replaceChildren(); const A = weekAxis();
+  [["temp", "°C", 1], ["rain", "mm", 1]].forEach(([k, unit, dg]) => { const v = D.weather[k]; if (!v) return;
+    const c = card(box, t(k)); c.appendChild(miniLegend([[t("tyear"), "var(--s1)"], [t("lyear"), "var(--ly)"]]));
+    const ly = lyOf(v);
+    c.appendChild(chart(c, [{name: t("tyear"), color: "var(--s1)", vals: v, unit, digits: dg}, {name: t("lyear"), color: "var(--ly)", vals: ly, unit, digits: dg}], {axis: A, aria: t(k)}));
+    const rows = []; for (let i = L; i >= A.lo; i--) rows.push([W[i].w, num(v[i], dg), num(ly[i], dg)]);
+    c.appendChild(tableView([t("wk"), t("tyear"), t("lyear")], rows)); });
+}
+
+function renderQuality() {
+  const box = document.getElementById("quality"); box.replaceChildren();
+  let A = weekAxis(), c = card(box, t("compTitle"));
+  c.appendChild(chart(c, [{name: t("compTitle"), color: "var(--s1)", vals: D.comp, unit: "%"}], {axis: A, aria: t("compTitle"), ymax: 100}));
+  let rows = []; for (let i = L; i >= A.lo; i--) rows.push([W[i].w, num(D.comp[i])]);
+  c.appendChild(tableView([t("wk"), "%"], rows));
+  if (DD.length) { A = dayAxis(); c = card(box, t("recTitle"), t("recMeta"));
+    c.appendChild(chart(c, [{name: t("hours"), color: "var(--s1)", vals: D.rec}], {axis: A, aria: t("recTitle")}));
+    rows = []; for (let i = A.hi; i >= A.lo; i--) rows.push([dfmt(DD[i], {weekday: "short", day: "numeric", month: "short"}), num(D.rec[i])]);
+    c.appendChild(tableView([t("day"), t("hours")], rows)); }
+}
+
+function renderNotes() {
+  const box = document.getElementById("notes"); box.replaceChildren();
+  D.notes.slice().sort((a, b) => b.from.localeCompare(a.from)).forEach(n => { const p = el("p");
+    p.appendChild(el("span", {class: "when"}, dfmt(n.from, {day: "numeric", month: "short", year: "numeric"}) + (n.to && n.to !== n.from ? " – " + dfmt(n.to, {day: "numeric", month: "short", year: "numeric"}) : "") + " · " + n.src));
+    p.appendChild(document.createTextNode(n.text)); box.appendChild(p); });
+  D.roadworks.forEach(r => { const p = el("p");
+    p.appendChild(el("span", {class: "when"}, t("roadworks") + " · " + dfmt(r.start, {day: "numeric", month: "short"}) + " – " + dfmt(r.end, {day: "numeric", month: "short", year: "numeric"})));
+    p.appendChild(document.createTextNode(r.type.replace(/([a-z])([A-Z])/g, "$1 $2") + " · " + num(r.km, 1) + " " + t("km"))); box.appendChild(p); });
 }
 
 function render() {
@@ -474,20 +729,20 @@ function render() {
   document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === lang));
   document.querySelectorAll("[data-range]").forEach(b => { b.textContent = t("r" + b.dataset.range); b.setAttribute("aria-pressed", +b.dataset.range === range); });
   document.getElementById("status").textContent = D.trial_start ? t("started", {d: dfmt(D.trial_start, {day: "numeric", month: "long", year: "numeric"})}) : t("before");
-  const a = W[L].start, b = new Date(new Date(a).getTime() + 6 * 864e5).toISOString().slice(0, 10);
-  document.getElementById("weekTitle").textContent = t("week", {w: W[L].w.split("-W")[1], a: dfmt(a), b: dfmt(b, {day: "numeric", month: "short", year: "numeric"})});
-  const lg = document.getElementById("legend"); lg.replaceChildren();
-  [["s_wd", "var(--s1)"], ["s_we", "var(--s2)"], ["s_ly", "var(--ly)"]].forEach(([k, c]) => { const s = el("span"); const key = el("span", {class: "key"}); key.style.borderColor = c; s.appendChild(key); s.appendChild(document.createTextNode(t(k))); lg.appendChild(s); });
-  const base = "https://github.com/" + D.repo;
-  const dl = document.getElementById("dl"); dl.replaceChildren();
+  const nav = document.getElementById("nav"); nav.replaceChildren();
+  ["counts", "times", "live", "air", "weather", "quality", "notes", "dl"].forEach(k => nav.appendChild(el("a", {href: "#s-" + k}, t("nav_" + k))));
+  const a = W[L].start;
+  document.getElementById("weekTitle").textContent = t("week", {w: W[L].w.split("-W")[1], a: dfmt(a), b: dfmt(addDays(a, 6), {day: "numeric", month: "short", year: "numeric"})});
+  const lg = document.getElementById("legend"); lg.replaceChildren(...miniLegend([[t("s_wd"), "var(--s1)"], [t("s_we"), "var(--s2)"], [t("s_ly"), "var(--ly)"]]).childNodes);
+  const base = "https://github.com/" + D.repo, dl = document.getElementById("dl"); dl.replaceChildren();
   [["dl1", base + "/raw/main/downloads/daily.csv"], ["dl2", base + "/raw/main/downloads/weekly.csv"], ["dl3", base + "/blob/main/reports/latest.md"], ["dl4", base + "#readme"]]
     .forEach(([k, h]) => dl.appendChild(el("a", {href: h}, t(k))));
   document.getElementById("updated").textContent = t("updated", {d: D.generated});
-  renderTiles(); renderGroups(); renderTimes();
+  renderTiles(); renderCounts(); renderTimes(); renderLive(); renderAir(); renderWeather(); renderQuality(); renderNotes();
 }
 document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => { lang = b.dataset.lang; localStorage.setItem("mk-lang", lang); render(); }));
 document.querySelectorAll("[data-range]").forEach(b => b.addEventListener("click", () => { range = +b.dataset.range; localStorage.setItem("mk-range", range); render(); }));
-let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+let rt, lastW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rt); rt = setTimeout(render, 150); });
 render();
 </script>
 </body>

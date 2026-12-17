@@ -36,7 +36,7 @@ Weeks are ISO weeks (Monday to Sunday). `week_starts` is the Monday.
 ### Reading it fairly
 - **The trial's effect is the difference between the window and the controls.** If weekday 09–17 changes but weekends and evenings change by the same amount, the cause is the season, weather or the economy, not the trial.
 - **A big year-on-year jump on one camera usually means the camera or its counting line changed**, not the street. Cross-check it with the neighbouring cameras before quoting it.
-- **Watch the days with data.** A week built on 2 days is weaker than one built on 5. Known outage: 26 Oct to 9 Nov 2026.
+- **Watch the days with data.** A week built on 2 days is weaker than one built on 5. Known outage: 22 Oct (14:00) to 9 Nov 2026 (11:00).
 - **Counts are machine counts from video.** Good for trends; less reliable for exact totals.
 
 Source credits must stay with any reuse: Smart Nicosia, City of Nicosia (camera counts) · Public Works Department / Cyprus National Access Point (bus positions, Bluetooth; CC BY 4.0) · Department of Labour Inspection (air quality; CC BY-SA 4.0) · Open-Meteo (weather; CC BY 4.0).
