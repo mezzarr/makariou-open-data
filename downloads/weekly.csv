@@ -3798,30 +3798,30 @@
 2026-W50,2026-12-07,Parking occupancy (Smart Nicosia sensors),"Parking occupancy, 150-300 m from Makariou north (%)",67.9,5.0,71.1,2.0,65.5,5.0,59.6,13.9
 2026-W50,2026-12-07,Parking occupancy (Smart Nicosia sensors),"Parking occupancy, within 150 m of Makariou north (%)",61.2,5.0,66.8,2.0,59.9,5.0,66.4,-7.9
 2026-W50,2026-12-07,Parking occupancy (Smart Nicosia sensors),"Parking occupancy, within 300 m of Makariou south (%)",38.1,5.0,20.9,2.0,29.0,5.0,40.6,-6.2
-2026-W51,2026-12-14,Makariou north (trial stretch),"Cars entering, i-storm LPR camera",505.7,3.0,,,44.0,3.0,569.0,-11.1
-2026-W51,2026-12-14,Makariou north (trial stretch),"Cars leaving, i-storm LPR camera",311.0,3.0,,,18.7,3.0,304.2,2.2
-2026-W51,2026-12-14,Makariou north (trial stretch),"Cars, mid-stretch (Beer & Beer, both directions)",788.7,3.0,,,3.7,3.0,,
-2026-W51,2026-12-14,Makariou north (trial stretch),"Buses, mid-stretch (Beer & Beer, both directions)",279.3,3.0,,,0.0,3.0,,
-2026-W51,2026-12-14,Makariou north (trial stretch),"Bicycles, mid-stretch (Beer & Beer, both directions)",238.3,3.0,,,0.0,3.0,,
-2026-W51,2026-12-14,Makariou north (trial stretch),"Trucks, mid-stretch (Beer & Beer, both directions)",134.0,3.0,,,0.0,3.0,,
-2026-W51,2026-12-14,Makariou north (trial stretch),"Motorcycles, mid-stretch (Beer & Beer, both directions)",66.7,3.0,,,0.0,3.0,,
-2026-W51,2026-12-14,Makariou north (trial stretch),"Pedestrians, i-storm pavement (north end)",1578.7,3.0,,,337.7,3.0,2175.8,-27.4
-2026-W51,2026-12-14,Makariou north (trial stretch),"Pedestrians, Arnaldas pavement",662.0,3.0,,,104.3,3.0,651.0,1.7
-2026-W51,2026-12-14,Makariou north (trial stretch),"Pedestrians, Stasandrou pavement",239.0,3.0,,,4.0,2.0,375.2,-36.3
-2026-W51,2026-12-14,Makariou south,"Cars, Makariou at Ethnikis Frouras",4211.0,3.0,,,595.3,3.0,4447.4,-5.3
-2026-W51,2026-12-14,Makariou south,"Buses, Makariou at Ethnikis Frouras",181.7,3.0,,,12.7,3.0,285.0,-36.3
-2026-W51,2026-12-14,Knock-on streets,Cars turning into Mnasiadou from Makariou (parking turn),2.0,3.0,,,0.0,3.0,0.4,400.0
-2026-W51,2026-12-14,Knock-on streets,"Cars, Stasikratous x Mnasiadou",916.0,3.0,,,213.3,3.0,990.0,-7.5
-2026-W51,2026-12-14,Knock-on streets,"Pedestrians, Stasikratous x Mnasiadou",874.7,3.0,,,245.0,3.0,1381.6,-36.7
-2026-W51,2026-12-14,Knock-on streets,"Cars, Evagorou at Makariou junction",7479.7,3.0,,,415.0,3.0,5014.2,49.2
-2026-W51,2026-12-14,Knock-on streets,"Cars, Spyrou Kyprianou (Stasikratous camera)",4498.3,3.0,,,992.3,3.0,4931.2,-8.8
-2026-W51,2026-12-14,Controls (away from the trial),"Pedestrians, Ledra St at Eleftheria Sq",2562.7,3.0,,,1103.7,3.0,4486.0,-42.9
-2026-W51,2026-12-14,Controls (away from the trial),"Pedestrians, Onasagorou St",1194.7,3.0,,,470.3,3.0,1803.8,-33.8
-2026-W51,2026-12-14,Controls (away from the trial),"Cars, Kyriakou Matsi (Junior, both directions)",4231.7,3.0,,,536.7,3.0,8985.8,-52.9
-2026-W51,2026-12-14,Noise near the centre (Smart Nicosia),"Noise, Smart Nicosia AirQ#201 Municipal Theatre (dB)",58.1,4.0,,,56.0,3.0,,
-2026-W51,2026-12-14,Noise near the centre (Smart Nicosia),"Noise, Smart Nicosia AirQ#202 City Hall (dB)",54.0,4.0,,,50.5,3.0,,
-2026-W51,2026-12-14,Noise near the centre (Smart Nicosia),"Noise, Smart Nicosia AirQ#203 Kyriakou Matsi (dB)",69.4,4.0,,,68.1,3.0,,
-2026-W51,2026-12-14,Noise near the centre (Smart Nicosia),"Noise, Smart Nicosia AirQ#205 Agios Antonios market (dB)",60.1,4.0,,,58.1,3.0,,
-2026-W51,2026-12-14,Parking occupancy (Smart Nicosia sensors),"Parking occupancy, 150-300 m from Makariou north (%)",68.1,4.0,,,63.7,3.0,63.1,7.8
-2026-W51,2026-12-14,Parking occupancy (Smart Nicosia sensors),"Parking occupancy, within 150 m of Makariou north (%)",59.1,4.0,,,57.0,3.0,72.6,-18.6
-2026-W51,2026-12-14,Parking occupancy (Smart Nicosia sensors),"Parking occupancy, within 300 m of Makariou south (%)",37.0,4.0,,,29.8,3.0,40.8,-9.2
+2026-W51,2026-12-14,Makariou north (trial stretch),"Cars entering, i-storm LPR camera",505.0,4.0,,,43.2,4.0,569.0,-11.2
+2026-W51,2026-12-14,Makariou north (trial stretch),"Cars leaving, i-storm LPR camera",313.0,4.0,,,19.0,4.0,304.2,2.9
+2026-W51,2026-12-14,Makariou north (trial stretch),"Cars, mid-stretch (Beer & Beer, both directions)",794.2,4.0,,,4.8,4.0,,
+2026-W51,2026-12-14,Makariou north (trial stretch),"Buses, mid-stretch (Beer & Beer, both directions)",290.0,4.0,,,0.0,4.0,,
+2026-W51,2026-12-14,Makariou north (trial stretch),"Bicycles, mid-stretch (Beer & Beer, both directions)",253.8,4.0,,,0.0,4.0,,
+2026-W51,2026-12-14,Makariou north (trial stretch),"Trucks, mid-stretch (Beer & Beer, both directions)",136.5,4.0,,,0.0,4.0,,
+2026-W51,2026-12-14,Makariou north (trial stretch),"Motorcycles, mid-stretch (Beer & Beer, both directions)",69.0,4.0,,,0.0,4.0,,
+2026-W51,2026-12-14,Makariou north (trial stretch),"Pedestrians, i-storm pavement (north end)",1674.0,4.0,,,370.8,4.0,2175.8,-23.1
+2026-W51,2026-12-14,Makariou north (trial stretch),"Pedestrians, Arnaldas pavement",687.5,4.0,,,110.8,4.0,651.0,5.6
+2026-W51,2026-12-14,Makariou north (trial stretch),"Pedestrians, Stasandrou pavement",224.5,4.0,,,4.3,3.0,375.2,-40.2
+2026-W51,2026-12-14,Makariou south,"Cars, Makariou at Ethnikis Frouras",4249.0,4.0,,,754.5,4.0,4447.4,-4.5
+2026-W51,2026-12-14,Makariou south,"Buses, Makariou at Ethnikis Frouras",185.5,4.0,,,18.2,4.0,285.0,-34.9
+2026-W51,2026-12-14,Knock-on streets,Cars turning into Mnasiadou from Makariou (parking turn),2.2,4.0,,,0.0,4.0,0.4,462.5
+2026-W51,2026-12-14,Knock-on streets,"Cars, Stasikratous x Mnasiadou",929.2,4.0,,,265.0,4.0,990.0,-6.1
+2026-W51,2026-12-14,Knock-on streets,"Pedestrians, Stasikratous x Mnasiadou",866.8,4.0,,,247.8,4.0,1381.6,-37.3
+2026-W51,2026-12-14,Knock-on streets,"Cars, Evagorou at Makariou junction",7626.0,4.0,,,543.2,4.0,5014.2,52.1
+2026-W51,2026-12-14,Knock-on streets,"Cars, Spyrou Kyprianou (Stasikratous camera)",4378.8,4.0,,,1034.8,4.0,4931.2,-11.2
+2026-W51,2026-12-14,Controls (away from the trial),"Pedestrians, Ledra St at Eleftheria Sq",2761.5,4.0,,,1091.0,4.0,4486.0,-38.4
+2026-W51,2026-12-14,Controls (away from the trial),"Pedestrians, Onasagorou St",1246.2,4.0,,,454.2,4.0,1803.8,-30.9
+2026-W51,2026-12-14,Controls (away from the trial),"Cars, Kyriakou Matsi (Junior, both directions)",4056.2,4.0,,,584.2,4.0,8985.8,-54.9
+2026-W51,2026-12-14,Noise near the centre (Smart Nicosia),"Noise, Smart Nicosia AirQ#201 Municipal Theatre (dB)",58.3,4.0,,,57.9,4.0,,
+2026-W51,2026-12-14,Noise near the centre (Smart Nicosia),"Noise, Smart Nicosia AirQ#202 City Hall (dB)",54.0,4.0,,,50.7,4.0,,
+2026-W51,2026-12-14,Noise near the centre (Smart Nicosia),"Noise, Smart Nicosia AirQ#203 Kyriakou Matsi (dB)",69.3,4.0,,,68.1,4.0,,
+2026-W51,2026-12-14,Noise near the centre (Smart Nicosia),"Noise, Smart Nicosia AirQ#205 Agios Antonios market (dB)",60.1,4.0,,,58.0,4.0,,
+2026-W51,2026-12-14,Parking occupancy (Smart Nicosia sensors),"Parking occupancy, 150-300 m from Makariou north (%)",67.8,4.0,,,65.6,4.0,63.1,7.4
+2026-W51,2026-12-14,Parking occupancy (Smart Nicosia sensors),"Parking occupancy, within 150 m of Makariou north (%)",59.0,4.0,,,59.2,4.0,72.6,-18.8
+2026-W51,2026-12-14,Parking occupancy (Smart Nicosia sensors),"Parking occupancy, within 300 m of Makariou south (%)",37.0,4.0,,,29.9,4.0,40.8,-9.2
