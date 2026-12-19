@@ -28,7 +28,17 @@ S = session()
 
 
 def fetch(a: dt.date, b: dt.date) -> pd.DataFrame:
-    js = S.get(URL.format(a=a.isoformat(), b=b.isoformat()), timeout=120).json()
+    # The DLI site sometimes answers with an empty page (19 Dec 2026, from GitHub): wait and try again.
+    for wait in (30, 90, 180, None):
+        r = S.get(URL.format(a=a.isoformat(), b=b.isoformat()), timeout=120)
+        try:
+            js = r.json()
+            break
+        except ValueError:
+            print(f"DLI answered {r.status_code} with {len(r.content)} bytes, not JSON" + (f"; retrying in {wait}s" if wait else ""), flush=True)
+            if wait is None:
+                raise
+            polite_sleep(wait)
     rows = []
     for sid, label in STATIONS.items():
         st = (js.get("data") or {}).get(sid) or {}

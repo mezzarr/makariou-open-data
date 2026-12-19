@@ -5,6 +5,9 @@ on:
   schedule:
     - cron: "45 3 * * *"     # every morning, after the daily collect
     - cron: "30 7 * * 1"     # Mondays, after the weekly scorecard
+  workflow_run:               # rebuild as soon as the daily collect has finished (GitHub often delays crons by hours)
+    workflows: ["daily collect"]
+    types: [completed]
   push:
     branches: [main]
     paths: ["analysis/dashboard.py", "config/**", ".github/workflows/pages.yml"]

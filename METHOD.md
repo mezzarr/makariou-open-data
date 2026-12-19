@@ -68,3 +68,8 @@ No video, images, plates or personal data are collected. Camera data are aggrega
   - Compares the last 8 complete weeks with the 8 weeks before and with the same 8 weeks a year earlier (52 weeks back, so the weekdays match).
   - An hour needs at least 3 days with data.
   - Rebuilt every morning after the daily collection.
+- 2026-12-19: Daily job hardened after a failed run (the DLI air-quality site returned an empty page and the whole job stopped before saving).
+  - Each source now runs on its own and the data are always committed.
+  - The DLI fetch retries over about 5 minutes.
+  - `collect/freshness.py` fails the job only when a source's newest data are older than its limit (48–96 h). Look-back windows refill a missed morning, so a single failure is no longer an alarm.
+  - The dashboard is rebuilt as soon as the daily collect finishes, not only on its own schedule (GitHub often starts scheduled jobs hours late).
