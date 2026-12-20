@@ -1,815 +1,815 @@
 route_id,route_short_name,route_long_name,operator_file,feed_version
-100011,10,Makario - Pournara - Makario,9,NPT20261219053736
-10030011,3,Agios Athanasios - Mesa Geitonia - Leontiou EMEL Statio,6,ΕΜΕΛ20261219053736
-10030012,3,Leontiou EMEL Station - Mesa Geitonia - Agios Athanasio,6,ΕΜΕΛ20261219053736
-10040011,4,Road & Traffic Authority - Leontiou EMEL Station,6,ΕΜΕΛ20261219053736
-10040012,4,Leontiou EMEL Station - Road & Traffic Authority,6,ΕΜΕΛ20261219053736
-10040021,4,Technical School C (Hotel School) - Leontiou EMEL St.,6,ΕΜΕΛ20261219053736
-10040022,4,Leontiou EMEL St. - Technical School C (Hotel School),6,ΕΜΕΛ20261219053736
-10050021,5,General Hospital - Agios Ioannis - Leontiou EMEL Statio,6,ΕΜΕΛ20261219053736
-10050022,5,Leontiou EMEL Station - Agios Ioannis - General Hospita,6,ΕΜΕΛ20261219053736
-10070011,7,My Mall- Ypsonas Industrial Area - Leontiou EMEL Statio,6,ΕΜΕΛ20261219053736
-10070012,7,Leontiou EMEL Station - Ypsonas Industrial Area - My Ma,6,ΕΜΕΛ20261219053736
-10090011,9,Palodeia - Agia Fyla - Leontiou EMEL Station,6,ΕΜΕΛ20261219053736
-10090012,9,Leontiou EMEL Station - Agia Fyla - Palodeia,6,ΕΜΕΛ20261219053736
-10090022,9,Leontiou EMEL Station - Agia Fyla - Agia Fyla Lyceum - ,6,ΕΜΕΛ20261219053736
-1010011,101,Tamasos Bus Station - Makario Stadium Bus Station,9,NPT20261219053736
-1010012,101,Makario Stadium Bus Station - Tamasos Bus Station,9,NPT20261219053736
-1010021,101,Tamasos Bus Station - Industrial Area Ergates - Makario,9,NPT20261219053736
-1010022,101,Makario Stadium Bus Station- Industrial Area Ergates-Ta,9,NPT20261219053736
-10110011,11,Ag. Athanasios Housing Finance Agency - Enaerios - Ag. ,6,ΕΜΕΛ20261219053736
-10110012,11,Leontiou EMEL Station - Ag. Athanasios Industrial Area ,6,ΕΜΕΛ20261219053736
-10120011,12,Moutagiaka - Leontiou EMEL Station,6,ΕΜΕΛ20261219053736
-10120012,12,Leontiou EMEL Station - Moutagiaka,6,ΕΜΕΛ20261219053736
-10130011,13,Germasogia - Leontiou EMEL Station,6,ΕΜΕΛ20261219053736
-10130012,13,Leontiou EMEL Station - Germasogia,6,ΕΜΕΛ20261219053736
-10140011,14,Estias (Agios Athanasios) - Leontiou EMEL Station,6,ΕΜΕΛ20261219053736
-10140012,14,Leontiou EMEL Station - Estias (Agios Athanasios),6,ΕΜΕΛ20261219053736
-10150011,15,General Hospital - Makariou - Leontiou EMEL Station,6,ΕΜΕΛ20261219053736
-10150012,15,Leontiou EMEL Station - Makariou - General Hospital,6,ΕΜΕΛ20261219053736
-10160021,16,Kourion Beach - Agios Ermogenis - Episkopi - Episkopian,6,ΕΜΕΛ20261219053736
-10160022,16,Leontiou EMEL Station - Episkopiana Hotel - Episkopi - ,6,ΕΜΕΛ20261219053736
-10170011,17,Kolossi (Castle) - Leontiou EMEL Station,6,ΕΜΕΛ20261219053736
-10170012,17,Leontiou EMEL Station - Kolossi (Castle),6,ΕΜΕΛ20261219053736
-10180021,18,Kourion Beach - Agios Ermogenis - Ypsonas - Agios Silas,6,ΕΜΕΛ20261219053736
-10180022,18,My Mall - General Hospital - Agios Silas - Ypsonas - Ag,6,ΕΜΕΛ20261219053736
-10190011,19,Ellados (Trachoni) - Leontiou EMEL Station,6,ΕΜΕΛ20261219053736
-10190012,19,Leontiou EMEL Station - Ellados (Trachoni),6,ΕΜΕΛ20261219053736
-10200011,20,Taki Christodoulou - My Mall - Agios Nikolaos Fire Brig,6,ΕΜΕΛ20261219053736
-10200012,20,Agios Nikolaos Fire Brigate - My Mall - Taki Christodou,6,ΕΜΕΛ20261219053736
-10210011,21,My Mall - Makariou Avenue - Kolonakiou,6,ΕΜΕΛ20261219053736
-10210012,21,Kolonakiou - Makariou Avenue - My Mall,6,ΕΜΕΛ20261219053736
-10230021,23,Ypsonas Municipality - Ypsonas,6,ΕΜΕΛ20261219053736
-10240011,24,Akrotiri - Asomatos -Trachoni - Leontiou EMEL Station,6,ΕΜΕΛ20261219053736
-10240012,24,Leontiou EMEL Station - Trachoni - Akrotiri,6,ΕΜΕΛ20261219053736
-10250011,25,Agios Tychonas - Leontiou EMEL Station,6,ΕΜΕΛ20261219053736
-10250012,25,Leontiou EMEL Station - Agios Tychonas,6,ΕΜΕΛ20261219053736
-10250021,25,Agios Tychonas - Enaerios - Leontiou EMEL Station,6,ΕΜΕΛ20261219053736
-10250022,25,Leontiou EMEL Station - Enaerios - Agios Tychonas,6,ΕΜΕΛ20261219053736
-10260011,26,Agios Tychonas - Mouttagiaka - Leontiou EMEL Station,6,ΕΜΕΛ20261219053736
-10260012,26,Leontiou EMEL Station - Mouttagiaka - Agios Tychonas,6,ΕΜΕΛ20261219053736
-10260021,26,Agios Tychonas - Armenochori - Mouttagiaka - Leontiou E,6,ΕΜΕΛ20261219053736
-10260022,26,Leontiou EMEL Station - Mouttagiaka - Armenochori - Agi,6,ΕΜΕΛ20261219053736
-10270011,27,Erimi - Kolossi - Leontiou EMEL Station,6,ΕΜΕΛ20261219053736
-10270012,27,Leontiou EMEL Station - Kolossi - Erimi,6,ΕΜΕΛ20261219053736
-10270021,27,Erimi - Kolossi - Ypsonas - Leontiou EMEL Station,6,ΕΜΕΛ20261219053736
-10270022,27,Leontiou EMEL Station - Ypsonas - Kolossi - Erimi,6,ΕΜΕΛ20261219053736
-10300011,30,My Mall - New Port - Parklane Ηotel,6,ΕΜΕΛ20261219053736
-10300012,30,Parklane Hotel - New Port - My Mall,6,ΕΜΕΛ20261219053736
-10300021,30,Municipal Art Gallery - Parklane Ηotel,6,ΕΜΕΛ20261219053736
-10300031,30,Old Port - Parklane Ηotel,6,ΕΜΕΛ20261219053736
-10320011,32,City Centre,6,ΕΜΕΛ20261219053736
-10330011,33,Limassol Marina - My Mall - Waterpark - Kolossi (Castle,6,ΕΜΕΛ20261219053736
-10330012,33,Episkopi (UK Sov. Bases) - Kourion Beach - Kolossi (Cas,6,ΕΜΕΛ20261219053736
-10350011,35,New Port - Old Port,6,ΕΜΕΛ20261219053736
-10350012,35,Old Port - New Port,6,ΕΜΕΛ20261219053736
-10400011,40,Omodos - Pachna - Ag. Amvrosios - Kantou - Lemesos,6,ΕΜΕΛ20261219053736
-10400012,40,Lemesos - Kantou - Ag. Amvrosios - Pachna - Omodos,6,ΕΜΕΛ20261219053736
-10500011,50,Agros - Agios Ioannis - Kalo Chorio - Lemesos,6,ΕΜΕΛ20261219053736
-10500012,50,Lemesos - Kalo Chorio - Agios Ioannis - Agros,6,ΕΜΕΛ20261219053736
-10600011,60,Pelendri - Saittas - Lemesos,6,ΕΜΕΛ20261219053736
-10600012,60,Lemesos - Saittas - Pelendri,6,ΕΜΕΛ20261219053736
-10610011,61,Saittas - Lemesos,6,ΕΜΕΛ20261219053736
-10610012,61,Lemesos - Saittas,6,ΕΜΕΛ20261219053736
-10620011,62,Platres - Lemesos,6,ΕΜΕΛ20261219053736
-10620012,62,Lemesos - Platres,6,ΕΜΕΛ20261219053736
-10640011,64,Botanic Garden - Troodos - Moniatis - Saittas - Lemesos,6,ΕΜΕΛ20261219053736
-10640012,64,Lemesos - Saittas - Moniatis - Troodos - Botanic Garden,6,ΕΜΕΛ20261219053736
-10640021,64,Botanic Garden - Troodos - Moniatis - Saittas - Lemesos,6,ΕΜΕΛ20261219053736
-10640022,64,Botanic Garden - Troodos - Moniatis - Saittas - Lemesos,6,ΕΜΕΛ20261219053736
-10650011,65,Agios Mamas - Limnati - Korfi - Apesia - Lemesos,6,ΕΜΕΛ20261219053736
-10650012,65,Lemesos - Apesia - Korfi - Limnati - Agios Mamas,6,ΕΜΕΛ20261219053736
-10650021,65,Agios Mamas - Limnati - Korfi - Apesia - Agia Fyla High,6,ΕΜΕΛ20261219053736
-10650022,65,Lemesos - Agia Fyla High School - Apesia - Korfi - Limn,6,ΕΜΕΛ20261219053736
-10650031,65,Saittas - Agios Mamas - Limnati - Korfi - Apesia - Leme,6,ΕΜΕΛ20261219053736
-10650032,65,Lemesos - Apesia - Korfi - Limnati - Agios Mamas - Sait,6,ΕΜΕΛ20261219053736
-10660011,66,Saittas - Pelendri - Agros - Lefkosia,6,ΕΜΕΛ20261219053736
-10660012,66,Lefkosia - Agros - Pelendri - Saittas,6,ΕΜΕΛ20261219053736
-10700011,70,Pissouri - Avdimou - Lemesos,6,ΕΜΕΛ20261219053736
-10700012,70,Lemesos - Avdimou - Pissouri,6,ΕΜΕΛ20261219053736
-10710011,71,Prastio - Avdimou - Lemesos,6,ΕΜΕΛ20261219053736
-10710012,71,Lemesos - Avdimou - Prastio,6,ΕΜΕΛ20261219053736
-10800011,80,Arakapas - Eptagoneia - Kellaki - Parekklisia - Kolonak,6,ΕΜΕΛ20261219053736
-10800012,80,Lemesos - Kolonakiou - Parekklisia - Kellaki - Eptagone,6,ΕΜΕΛ20261219053736
-10900011,90,Sanida - Asgata - Moni - Pyrgos - Lemesos,6,ΕΜΕΛ20261219053736
-10900012,90,Lemesos - Pyrgos - Moni - Asgata - Sanida,6,ΕΜΕΛ20261219053736
-10910011,91,Monagrouli - Moni - Lemesos,6,ΕΜΕΛ20261219053736
-10910012,91,Lemesos - Moni - Monagrouli,6,ΕΜΕΛ20261219053736
-10950011,95,Kalavasos - Zygi - Pentakomo - Lemesos,6,ΕΜΕΛ20261219053736
-10950012,95,Lemesos - Pentakomo - Zygi - Kalavasos,6,ΕΜΕΛ20261219053736
-10960011,96,Zygi - Lemesos,6,ΕΜΕΛ20261219053736
-10960012,96,Lemesos - Zygi,6,ΕΜΕΛ20261219053736
-110011,11,Isokratous - Makario Stadium - Solomou Sq.,9,NPT20261219053736
-110012,11,Solomou Sq. - Makario Stadium - Isokratous,9,NPT20261219053736
-120011,12,Al. Panagouli - Makario Stadium - Solomou Sq.,9,NPT20261219053736
-120012,12,Solomou Sq. - Makario Stadium - Al. Panagouli,9,NPT20261219053736
-120021,12,Al. Panagouli - Makario Stadium - Solomou Sq.,9,NPT20261219053736
-120022,12,Solomou Sq. - Makario Stadium - Al. Panagouli,9,NPT20261219053736
-130011,13,Makario Stadium - Solomou Sq.,9,NPT20261219053736
-130012,13,Solomou Sq. - Makario Stadium,9,NPT20261219053736
-150011,15,Lakatameia - Archangelos - Makario Stadium,9,NPT20261219053736
-150012,15,Makario Stadium - Archangelos - Lakatameia,9,NPT20261219053736
-150021,15,Ave. Ag. Georgiou - Alamanas - Makario Stadium Bus Stat,9,NPT20261219053736
-150031,15,Lakatameia - Archangelos - Makario Stadium  Bus Station,9,NPT20261219053736
-150032,15,Makario Stadium - Archangelos - Lakatameia,9,NPT20261219053736
-15030011,9A,Palodeia - Kallithea - Agia Fyla - Leontiou EMEL Statio,6,ΕΜΕΛ20261219053736
-15030012,9A,Leontiou EMEL Station - Agia Fyla - Kallithea - Palodei,6,ΕΜΕΛ20261219053736
-15040011,13A,Akrounta - Germasogia - Leontiou EMEL Station,6,ΕΜΕΛ20261219053736
-15070011,19A,Akrotiri - Asomatos -Trachoni - Leontiou EMEL Station,6,ΕΜΕΛ20261219053736
-15070012,19A,Leontiou EMEL Station - Trachoni - Akrotiri,6,ΕΜΕΛ20261219053736
-15080011,25A,Armenochori - Agios Tychonas - Leontiou EMEL Station,6,ΕΜΕΛ20261219053736
-15080012,25A,Leontiou EMEL Station - Agios Tychonas - Armenochori,6,ΕΜΕΛ20261219053736
-15080021,25A,Armenochori - Linopetra High School & Lyceum - Leontiou,6,ΕΜΕΛ20261219053736
-15080022,25A,Leontiou EMEL Station - Linopetra High School & Lyceum ,6,ΕΜΕΛ20261219053736
-15080031,25A,Armenochori - Agios Tychonas - Enaerios - Leontiou EMEL,6,ΕΜΕΛ20261219053736
-15080032,25A,Leontiou EMEL Station - Enaerios - Agios Tychonas - Arm,6,ΕΜΕΛ20261219053736
-15100011,30N,My Mall - New Port - Parklane Ηotel,6,ΕΜΕΛ20261219053736
-15100012,30N,Parklane Hotel - New Port - My Mall,6,ΕΜΕΛ20261219053736
-15110011,90A,Lemesos - Moni - Pentakomo,6,ΕΜΕΛ20261219053736
-15110012,90A,Pentakomo - Moni - Lemesos,6,ΕΜΕΛ20261219053736
-15120011,95A,Lemesos - Governors Beach,6,ΕΜΕΛ20261219053736
-15120012,95A,Governors Beach - Lemesos,6,ΕΜΕΛ20261219053736
-15140011,13B,Foinikaria - Germasogia - Leontiou EMEL Station,6,ΕΜΕΛ20261219053736
-15140012,13B,Leontiou EMEL Station - Germasogia - Foinikaria,6,ΕΜΕΛ20261219053736
-15150011,13E,Foinikaria - Akrounta - Germasogia - Leontiou EMEL Stat,6,ΕΜΕΛ20261219053736
-15150012,13E,Leontiou EMEL Station - Germasogia - Foinikaria - Akrou,6,ΕΜΕΛ20261219053736
-15220011,14B,Mathikoloni - Agios Athanasios - Leontiou EMEL Station,6,ΕΜΕΛ20261219053736
-15220012,14B,Leontiou EMEL Station - Agios Athanasios - Mathikoloni,6,ΕΜΕΛ20261219053736
-15240011,32B,Apollonia student halls - Old Market - TEPAK,6,ΕΜΕΛ20261219053736
-15240012,32B,Old Market - TEPAK - Apollonia student halls,6,ΕΜΕΛ20261219053736
-15250011,40A,Agios Nikolaos - Arsos - Malia,6,ΕΜΕΛ20261219053736
-15250012,40A,Malia - Arsos - Agios Nikolaos,6,ΕΜΕΛ20261219053736
-15250021,40A,Agios Nikolaos - Arsos - Malia - Vasa - Malia,6,ΕΜΕΛ20261219053736
-15250022,40A,Malia - Vasa - Malia - Arsos - Agios Nikolaos,6,ΕΜΕΛ20261219053736
-15260011,40B,Dora - Malia,6,ΕΜΕΛ20261219053736
-15260012,40B,Malia - Dora,6,ΕΜΕΛ20261219053736
-15260021,40B,Dora - Malia - Potamiou - Malia,6,ΕΜΕΛ20261219053736
-15260022,40B,Malia - Potamiou - Malia - Dora,6,ΕΜΕΛ20261219053736
-15270011,40E,Potamiou - Vasa,6,ΕΜΕΛ20261219053736
-15270012,40E,Vasa - Potamiou,6,ΕΜΕΛ20261219053736
-15280011,40H,Lofou - Agios Therapon - Agios Amvrosios,6,ΕΜΕΛ20261219053736
-15280012,40H,Agios Amvrosios - Lofou ,6,ΕΜΕΛ20261219053736
-15280021,40H,Lofou - Agios Therapon - Agios Amvrosios - Souni - Kant,6,ΕΜΕΛ20261219053736
-15280022,40H,Kantou - Souni - Agios Amvrosios - Agios Therapon - Lof,6,ΕΜΕΛ20261219053736
-15290011,40K,Souni - Zanakia - Sotira - Kantou,6,ΕΜΕΛ20261219053736
-15290012,40K,Kantou - Sotira - Zanakia - Souni,6,ΕΜΕΛ20261219053736
-15300011,40M,Vouni - Agios Amvrosios,6,ΕΜΕΛ20261219053736
-15300012,40M,Agios Amvrosios - Vouni,6,ΕΜΕΛ20261219053736
-15300021,40M,Vouni -  Agios Amvrosios - Zanakia - Sotira - Kantou,6,ΕΜΕΛ20261219053736
-15300022,40M,Kantou - Sotira - Zanakia -  Agios Amvrosios - Vouni,6,ΕΜΕΛ20261219053736
-15310011,40P,Kyvides - Pachna Health Centre,6,ΕΜΕΛ20261219053736
-15310012,40P,Pachna Health Centre - Kyvides,6,ΕΜΕΛ20261219053736
-15320011,50A,Kato Mylos - Agios Ioannis - Agros,6,ΕΜΕΛ20261219053736
-15320012,50A,Agros - Agios Ioannis - Kato Mylos,6,ΕΜΕΛ20261219053736
-15330011,50B,Agridia - Chandria - Kyperounta - Dymes - Potamitissa -,6,ΕΜΕΛ20261219053736
-15330012,50B,Kato Mylos - Potamitissa - Dymes - Kyperounta,6,ΕΜΕΛ20261219053736
-15330021,50B,Agridia - Chandria - Kyperounta - Dymes - Potamitissa -,6,ΕΜΕΛ20261219053736
-15330022,50B,Kato Mylos - Potamitissa - Dymes - Kyperounta,6,ΕΜΕΛ20261219053736
-15340011,50E,Agios Ioannis - Agros - Troodos Hospital,6,ΕΜΕΛ20261219053736
-15340012,50E,Troodos Hospital - Agros - Agios Ioannis,6,ΕΜΕΛ20261219053736
-15350011,50H,Agios Theodoros - Zoopigi - Kalo Chorio,6,ΕΜΕΛ20261219053736
-15350012,50H,Kalo Chorio - Zoopigi - Agios Theodoros,6,ΕΜΕΛ20261219053736
-15350021,50H,Zoopigi - Kalo Chorio,6,ΕΜΕΛ20261219053736
-15350022,50H,Kalo Chorio - Zoopigi,6,ΕΜΕΛ20261219053736
-15360011,50K,Agios Konstantinos - Agios Pavlos - Louvaras - Kalo Cho,6,ΕΜΕΛ20261219053736
-15360012,50K,Kalo Chorio - Louvaras - Ag. Pavlos - Ag. Konstantinos,6,ΕΜΕΛ20261219053736
-15360022,50K,Kalo Chorio - Louvaras - Kalo Chorio - Ag. Pavlos - Ag.,6,ΕΜΕΛ20261219053736
-15370011,50M,Apsiou - Gerasa,6,ΕΜΕΛ20261219053736
-15370012,50M,Gerasa - Apsiou,6,ΕΜΕΛ20261219053736
-15380011,50P,Fasoula - Spitali - Paramytha,6,ΕΜΕΛ20261219053736
-15380012,50P,Paramytha - Spitali - Fasoula,6,ΕΜΕΛ20261219053736
-15400011,60A,Pelendri - Saittas,6,ΕΜΕΛ20261219053736
-15400012,60A,Saittas - Pelendri,6,ΕΜΕΛ20261219053736
-15410011,60B,Kouka - Silikou - Ag. Georgios - Monagri - Doros - Dist,6,ΕΜΕΛ20261219053736
-15410012,60B,Distrato Doros-Laneia - Doros - Monagri - Ag. Georgios ,6,ΕΜΕΛ20261219053736
-15420011,60E,Koilani - Pera Pedi - Moniatis - Saittas,6,ΕΜΕΛ20261219053736
-15420012,60E,Saittas - Moniatis - Pera Pedi - Koilani,6,ΕΜΕΛ20261219053736
-15430011,60H,Potamitissa - Pelendri - Fylagra - Troodos Hospital,6,ΕΜΕΛ20261219053736
-15430012,60H,Troodos Hospital - Fylagra - Pelendri - Potamitissa,6,ΕΜΕΛ20261219053736
-15440011,60K,Chandria - Kyperounta - Saittas,6,ΕΜΕΛ20261219053736
-15440012,60K,Saittas - Kyperounta - Chandria,6,ΕΜΕΛ20261219053736
-15460011,60P,Saittas - Moniatis - Pera Pedi - Mandria - Kato Platres,6,ΕΜΕΛ20261219053736
-15460012,60P,Foini - Pano Platres - Kato Platres - Mandria - Koilani,6,ΕΜΕΛ20261219053736
-15470011,62A,Kaminaria - Treis Elies - Agios Dimitrios,6,ΕΜΕΛ20261219053736
-15470012,62A,Agios Dimitrios - Treis Elies - Kaminaria,6,ΕΜΕΛ20261219053736
-15480011,62B,Prodromos - Lemythou - Foini - Pano Platres - Mandria -,6,ΕΜΕΛ20261219053736
-15480012,62B,Saittas - Mandria - Pano Platres - Foini - Lemythou - P,6,ΕΜΕΛ20261219053736
-15490011,62E,Prodromos - Lemythou - Saittas,6,ΕΜΕΛ20261219053736
-15490012,62E,Saittas - Lemythou - Prodromos,6,ΕΜΕΛ20261219053736
-15500011,62H,Foini - Platres - Mandria - Pera Pedi - Moniatis - Sait,6,ΕΜΕΛ20261219053736
-15500012,62H,Troodos Hospital - Amiantos - Saittas - Moniatis - Pera,6,ΕΜΕΛ20261219053736
-15510011,62K,Kaminaria - Treis Elies - Ag. Dimitrios - Paliomylos - ,6,ΕΜΕΛ20261219053736
-15510012,62K,Troodos Hospital - Troodos - Prodromos - Lemythou - Pal,6,ΕΜΕΛ20261219053736
-15520011,62M,Prodromos - Lemythou - Kaminaria - Treis Elies - Agios ,6,ΕΜΕΛ20261219053736
-15520012,62M,Saittas - Agios Dimitrios - Treis Elies - Kaminaria - L,6,ΕΜΕΛ20261219053736
-15530011,62P,Prodromos - Lemythou - Distrato Ag. Dimitriou - Kaminar,6,ΕΜΕΛ20261219053736
-15530012,62P,Kaminaria - Distrato Ag. Dimitriou - Lemythou - Prodrom,6,ΕΜΕΛ20261219053736
-15540011,62T,Platres - Saittas,6,ΕΜΕΛ20261219053736
-15540012,62T,Saittas - Platres,6,ΕΜΕΛ20261219053736
-15550011,62X,Distrato Ag. Dimitriou - Lemythou - Prodromos,6,ΕΜΕΛ20261219053736
-15550012,62X,Prodromos - Lemythou - Distrato Ag. Dimitriou,6,ΕΜΕΛ20261219053736
-15560011,62Y,Saittas - Platania,6,ΕΜΕΛ20261219053736
-15560012,62Y,Platania - Saittas,6,ΕΜΕΛ20261219053736
-15580011,63A,Amiantos - Saittas,6,ΕΜΕΛ20261219053736
-15580012,63A,Saittas - Amiantos,6,ΕΜΕΛ20261219053736
-15590011,64A,Saittas - Platres - Troodos,6,ΕΜΕΛ20261219053736
-15590012,64A,Troodos - Platres - Saittas,6,ΕΜΕΛ20261219053736
-15600011,66A,Dymes - Potamitissa,6,ΕΜΕΛ20261219053736
-15600012,66A,Potamitissa - Dymes,6,ΕΜΕΛ20261219053736
-1560011,56L,Lympia - Alampra Ind. Area - Alampra Bus Station,9,NPT20261219053736
-1560012,56L,Alampra Bus Station - Alampra Ind. Area - Lympia,9,NPT20261219053736
-15610011,70A,Anogyra - Avdimou,6,ΕΜΕΛ20261219053736
-15610012,70A,Avdimou - Anogyra,6,ΕΜΕΛ20261219053736
-15620011,70B,Pissouri - Avdimou,6,ΕΜΕΛ20261219053736
-15620012,70B,Avdimou - Pissouri,6,ΕΜΕΛ20261219053736
-15630011,70E,Alektora - Agios Thomas - Platanistia - Avdimou,6,ΕΜΕΛ20261219053736
-15630012,70E,Avdimou - Platanistia - Agios Thomas - Alektora,6,ΕΜΕΛ20261219053736
-15640011,70H,Pissouri - Cyta - Columbia,6,ΕΜΕΛ20261219053736
-15640012,70H,Columbia - Cyta - Pissouri,6,ΕΜΕΛ20261219053736
-15650011,70K,Avdimou - Petra tou Romiou,6,ΕΜΕΛ20261219053736
-15650012,70K,Petra tou Romiou - Avdimou,6,ΕΜΕΛ20261219053736
-15660011,70M,Avdimou - Pachna Health Centre,6,ΕΜΕΛ20261219053736
-15660012,70M,Pachna Health Centre - Avdimou,6,ΕΜΕΛ20261219053736
-15670011,80A,Profitis Ilias - Sykopetra - Arakapas,6,ΕΜΕΛ20261219053736
-15670012,80A,Arakapas - Sykopetra - Profitis Ilias,6,ΕΜΕΛ20261219053736
-15680011,80B,Akapnou - Eptagoneia,6,ΕΜΕΛ20261219053736
-15680012,80B,Eptagoneia - Akapnou,6,ΕΜΕΛ20261219053736
-15690011,80E,Melini - Eptagoneia,6,ΕΜΕΛ20261219053736
-15690012,80E,Eptagoneia - Melini,6,ΕΜΕΛ20261219053736
-15700011,80H,Prastio - Panagia Glossa - Kellaki,6,ΕΜΕΛ20261219053736
-15700012,80H,Kellaki - Panagia Glossa - Prastio,6,ΕΜΕΛ20261219053736
-15710011,80K,Klonari - Kellaki,6,ΕΜΕΛ20261219053736
-15710012,80K,Kellaki - Klonari,6,ΕΜΕΛ20261219053736
-15720011,90B,Pentakomo - Moni,6,ΕΜΕΛ20261219053736
-15720012,90B,Moni - Pentakomo,6,ΕΜΕΛ20261219053736
-15740011,62AA,Prodromos - Lemythou - Palaiomylos - Foini - Kato Platr,6,ΕΜΕΛ20261219053736
-15740012,62AA,Kato Platres - Foini - Palaiomylos - Lemythou - Prodrom,6,ΕΜΕΛ20261219053736
-15750011,80M,Dierona - Arakapas,6,ΕΜΕΛ20261219053736
-15750012,80M,Arakapas - Dierona,6,ΕΜΕΛ20261219053736
-15760011,5B,General Hospital - Pylones - Agios Ioannis - Leontiou E,6,ΕΜΕΛ20261219053736
-15760012,5B,Leontiou EMEL Station - Agios Ioannis - Pylones - Gener,6,ΕΜΕΛ20261219053736
-15760021,5B,General Hospital - Pylones - Elaion Park - Agios Ioanni,6,ΕΜΕΛ20261219053736
-15760022,5B,Leontiou EMEL Station - Agios Ioannis - Pylones - Elaio,6,ΕΜΕΛ20261219053736
-15770011,60T,Pelendri Circle Line,6,ΕΜΕΛ20261219053736
-15780021,23A,Ypsonas Municipality Circular Green,6,ΕΜΕΛ20261219053736
-15790011,16A,Episkopi - Episkopiana Hotel - Leontiou EMEL Station,6,ΕΜΕΛ20261219053736
-15790012,16A,Leontiou EMEL Station - Episkopiana Hotel - Episkopi,6,ΕΜΕΛ20261219053736
-15800011,70N,Pissouri - Pissouri Police Station,6,ΕΜΕΛ20261219053736
-15800012,70N,Pissouri Police Station - Pissouri,6,ΕΜΕΛ20261219053736
-15810011,100,Tsireio Stadium - Spyros Kyprianou Athletic Centre,6,ΕΜΕΛ20261219053736
-15810012,100,Spyros Kyprianou Athletic Centre - Tsireio Stadium,6,ΕΜΕΛ20261219053736
-15820011,32K,Tsireio Stadium - Town Centre,6,ΕΜΕΛ20261219053736
-15830011,28,MyMall - Agios Sylas Industrial Area,6,ΕΜΕΛ20261219053736
-15830012,28,Agios Sylas Industrial Area - MyMall,6,ΕΜΕΛ20261219053736
-15840011,8,Agios Athanasios Industrial Area - Agios Sylas Industri,6,ΕΜΕΛ20261219053736
-15840012,8,Agios Sylas Industrial Area - Agios Athanasios Industri,6,ΕΜΕΛ20261219053736
-160011,16,Makario Stadium Bus Station - NICOSIA MALL,9,NPT20261219053736
-160012,16,Nicosia Mall - Makario Stadium,9,NPT20261219053736
-160021,16,Makario Stadium Bus Station - NICOSIA MALL - Makario St,9,NPT20261219053736
-1680011,68B,Michalaki Karaoli - Kythreas - Andrea Zitti - Grigori A,9,NPT20261219053736
-1680012,68B,Andrea Zitti - Grigori Afxentiou Avenue - Michalaki Kar,9,NPT20261219053736
-170021,17,Anthoupoli - Archangel Michael (via UNDERPASS) - Makari,9,NPT20261219053736
-170022,17,Makario Stadium Bus Station - Ave. Eleftherias - Dimokr,9,NPT20261219053736
-170031,17,Ave. Eleftherias - Dimokratias - Makario Stadium Bus St,9,NPT20261219053736
-170041,17,Anthoupoli - Archangel Michael (via UNDERPASS) - Makari,9,NPT20261219053736
-170042,17,Makario Stadium Bus Station - Ave. Eleftherias - Dimokr,9,NPT20261219053736
-190011,19,Strovolos Station - Prodromou - Solomou Square,9,NPT20261219053736
-190012,19,Solomou Square - Prodromou - Strovolos Station,9,NPT20261219053736
-20000011,430,Larnaca Station - Airport - Dromoloxia - Kiti - Pervoli,10,LPT20261219053736
-20000012,430,Pervolia - Kiti - Dromoloxia - Airport - Larnaca statio,10,LPT20261219053736
-20000032,430,Pervolia - Kiti - Dromoloxia - Airport - Larnaca statio,10,LPT20261219053736
-20010011,417,Larnaca Station - Aradippou,10,LPT20261219053736
-20010012,417,Aradippou - Larnaca Station,10,LPT20261219053736
-20010021,417,Larnaca Station - Industrial Area - Aradippou,10,LPT20261219053736
-20010022,417,Aradippou - Industrial Area - Larnaca Station,10,LPT20261219053736
-20030011,431,Larnaca Station-Airport -  Meneou - Dromolaxia,10,LPT20261219053736
-20030012,431,Dromolaxia - Meneou - Airport - Larnaca St.,10,LPT20261219053736
-20040011,418,Larnaca Station - Lividia - Kellia - Troulloi,10,LPT20261219053736
-20040012,418,Troulloi - Kellia - Livadia - Larnaca Station,10,LPT20261219053736
-20050011,419,Larnaca Station - Oroklini,10,LPT20261219053736
-20050012,419,Oroklini - Larnaca Station,10,LPT20261219053736
-20060011,432,Larnaca Station - Airport - Dromoloxia - Kiti - Tersefa,10,LPT20261219053736
-20060012,432,Tersefanou - Kiti - Dromolaxia - Airport - Larnaca Stat,10,LPT20261219053736
-20070011,420,Larnaca Station - Kamares - Kalo Chorio,10,LPT20261219053736
-20070012,420,Kalo Chorio - Kamares - Larnaca Station,10,LPT20261219053736
-20070021,420,Larnaca Station - Kamares - Kalo Chorio,10,LPT20261219053736
-20070022,420,Kalo Chorio - Kamares - (Lyceem) - Larnaca Station,10,LPT20261219053736
-20070042,420,Kalo Chorio - Kamares - (Lyceem) - Larnaca Station,10,LPT20261219053736
-20080021,421,Larnaca Station - Kamares - Free Trade Zone - Larnaca S,10,LPT20261219053736
-20090011,422,Larnaca St. -New Hospital - Vergina ,10,LPT20261219053736
-20090012,422,Kamares 2 -Zinonas -Vergina -New Hospital - Larnaca St.,10,LPT20261219053736
-20090022,422,Kamares 2 -Zinonas-Vergina-New Hospital - Larnaca St.,10,LPT20261219053736
-20090032,422,Kamares 2 -Zinonas-Vergina-New Hospital - Larnaca St.,10,LPT20261219053736
-20100021,418L,Larnaca Station - Chrysopolitissa - Ag. Anargyroi-Livad,10,LPT20261219053736
-20110011,423,Larnaca Station- Faneromeni - Drosia Area -Mall,10,LPT20261219053736
-20110012,423,New Hospital - Drosia Area - Faneromeni - Larnaca Stati,10,LPT20261219053736
-20120021,424,Larnaca Station - Mon. Ypax. Ethn. Frouras Ave. - Epida,10,LPT20261219053736
-20120022,424,Pyla - CTO - Larnaca Station,10,LPT20261219053736
-20120032,424,Pyla - CTO - Larnaca Station,10,LPT20261219053736
-20120041,424,Larnaca St  - Pyla,10,LPT20261219053736
-20120042,424,Pyla - Larnaca St,10,LPT20261219053736
-20150011,425,Dekeleia - C.T.O. - Larnaca Station - Foinikoudes- Make,10,LPT20261219053736
-20150012,425,Airport - Makenzy - Old Hospital - C.T.O. - Dekeleia,10,LPT20261219053736
-20150021,425,Larnaca Station - Foinikoudes - Makenzy - Airport,10,LPT20261219053736
-20150022,425,Airport - Makenzy - Old Hospital - C.T.O. - Larnaca Sta,10,LPT20261219053736
-20150031,425,Dekeleia - C.T.O. - Larnaca Station,10,LPT20261219053736
-20150032,425,Airport - Makenzy - Old Hospital - C.T.O. - Dekeleia (C,10,LPT20261219053736
-20160011,426,Larnaca Station - Kalogera - E.A.C. - New Hospital - Ko,10,LPT20261219053736
-20160012,426,Aradippou - Tsiakkilero - Kokkines - New Hospital - E.A,10,LPT20261219053736
-20170011,427,Larnaca St. - Harbour - Fire Station - Old Hospital - F,10,LPT20261219053736
-20180011,428,Larnaca St. - Tsiakkilero- Aradippou - Pascal Area,10,LPT20261219053736
-20180012,428,Pascal School - Aradippou -Tsiakkilero - Larnaca St. ,10,LPT20261219053736
-20190011,429,Larnaca Station - Airport - Faros,10,LPT20261219053736
-20190012,429,Faros - Meneou - Airport - Larnaca Station,10,LPT20261219053736
-20190022,429,Faros - Meneou - Tekke -  Airport - Larnaca Station,10,LPT20261219053736
-20210011,442,Nightly Larnaca Station - Livadia - Kellia - Troulloi,10,LPT20261219053736
-20210012,442,Nightly Troulloi - Kellia - Livadia - Larnaca station,10,LPT20261219053736
-20220011,443,Nightly Larnaca St. -Harbour - Fire St. - Old Hospital ,10,LPT20261219053736
-20230011,444,Nightly Larnaca St. - Mitropoli - Trifilia - Tsiakkiler,10,LPT20261219053736
-20230012,444,Nightly Aradippou - Vergina - G.S.Z. Stadium - Tsiakkil,10,LPT20261219053736
-20240011,445,Nightly Oroklini - Pyla - Κ.Ο.Τ - Foinikoudes - Makenzy,10,LPT20261219053736
-20240012,445,Nightly Larnaca Station - Makenzy - Foinikoudes - Κ.Ο.Τ,10,LPT20261219053736
-20250011,446,Nightly Larnaca Station - Makenzy - Dromoloxia - Tersef,10,LPT20261219053736
-20250012,446,Nightly Pervolia - Kiti - Tersefanou - Dromoloxia - Air,10,LPT20261219053736
-20260011,401,Mari - Vasiliko - Zygi - Kalavasos - Tochni - Choirokoi,10,LPT20261219053736
-20260012,401,Kofinou Station - Choirokoitia - Tochni - Kalavasos - Z,10,LPT20261219053736
-20270011,402,Maroni - Psematismenos - Choirokoitia - Kofinou - Kofin,10,LPT20261219053736
-20270012,402,Kofinou Station-  Kofinou - Choirokoitia- Psematismenos,10,LPT20261219053736
-20280011,403,Odou - Melini - Ora - Lagia - Choirokoitia - Kofinou St,10,LPT20261219053736
-20280012,403,Kofinou Station - Choirokoitia - Lagia - Ora - Melini -,10,LPT20261219053736
-20290011,404,Agioi Vavatsinias - Lagia - Vavla - Kato Drys - Skarino,10,LPT20261219053736
-20290012,404,Kofinou Station - Skarinou - Kato Drys - Vavla - Lagia ,10,LPT20261219053736
-20300011,405,Vavatsinia - Pano Lefkara - Kato Lefkara - Skarinou - K,10,LPT20261219053736
-20300012,405,Kofinou Station - Skarinou - Kato Lefkara - Pano Lefkar,10,LPT20261219053736
-20300021,405,Vavatsinia - Pano Lefkara - Kato Lefkara - Skarinou - K,10,LPT20261219053736
-20300022,405,Alampra Station - Kofinou Station - Kato Lefkara - Pano,10,LPT20261219053736
-20320011,406,Tourist Area Pentaschinos - Agios Theodoros - Kofinou S,10,LPT20261219053736
-20320012,406,Kofinou St. - Agios Theodoros - Tourist Area Pentaschin,10,LPT20261219053736
-20330011,407,Larnaca St. - Airport - Meneou - Kiti - Mazotos - Touri,10,LPT20261219053736
-20330012,407,Zygi -Tourist Area Pentaschinos - Mazotos - Kiti - Mene,10,LPT20261219053736
-20340011,408,Larnaca Station - Alethriko - Anglisides - Kofinou Stat,10,LPT20261219053736
-20340012,408,Kofinou Station - Anglisides - Alethriko - Larnaca Stat,10,LPT20261219053736
-20350011,408B,Kofinou Station - Anglisides - Vergina- Rizoelia,10,LPT20261219053736
-20350012,408B,Rizoelia - Vergina- Anglisides -Menogeia-Kofinou Statio,10,LPT20261219053736
-20360011,409,Larnaca St. - Lympia - Dali - Pera Chorio - Alampra St.,10,LPT20261219053736
-20360012,409,Alampra Station Pera Chorio - Dali - Lympia - Larnaca S,10,LPT20261219053736
-20360021,409,Larnaca Station-Vergina School -Lympia-Dali-Pera Chorio,10,LPT20261219053736
-20360022,409,Alampra Station-Pera Chorio-Dali-Lympia-Kosi-Vergina Sc,10,LPT20261219053736
-20360031,409,Larnaca St. - Lympia - Dali - Pera Chorio - Alampra St.,10,LPT20261219053736
-20360032,409,Alampra Station Pera Chorio - Dali - Lympia - Larnaca S,10,LPT20261219053736
-20370011,410,Larnaca Station - Kalo Chorio - Agia Anna - Psevdas - P,10,LPT20261219053736
-20370012,410,Delikipos - Kornos - Pyrga - Psevdas - Agia Anna - Kalo,10,LPT20261219053736
-20370021,410,Larnaca Station - Vergina Lyceum- Kalo Chorio- Delikipo,10,LPT20261219053736
-20370022,410,Delikipos-Kornos-Kalo Chorio-Vergina Lyceum- Larnaca St,10,LPT20261219053736
-20370032,410,Delikipos-Kornos-Kalo Chorio-Vergina Lyceum- Larnaca St,10,LPT20261219053736
-20380011,412,Larnaca Station - Alethriko - Anglisides - Anafotia - A,10,LPT20261219053736
-20380012,412,Alaminοs - Anafotia - Anglisides - Alethriko - Larnaca ,10,LPT20261219053736
-20380021,412,Larnaca Station - Kofinou Station,10,LPT20261219053736
-20380022,412,Kofinou Station - Larnaca Station,10,LPT20261219053736
-20380031,412,Larnaca Station - Alethriko - Anglisides - Anafotia - A,10,LPT20261219053736
-20380032,412,Alaminos - Anafotia - Anglisides - Alethriko - Larnaca ,10,LPT20261219053736
-20380041,412,Larnaca Station - Kofinou Station,10,LPT20261219053736
-20380042,412,Kofinou Station - Larnaca Station,10,LPT20261219053736
-20380051,412,Larnaca Station - Kofinou Station,10,LPT20261219053736
-20380052,412,Kofinou Station - Larnaca Station,10,LPT20261219053736
-20390011,413,Kivisili - Alethriko - Klavdia - Larnaca Station,10,LPT20261219053736
-20390012,413,Larnaca Station - Klavdia - Alethriko - Kivisili,10,LPT20261219053736
-20390021,413,Kivisili - Alethriko - Klavdia - Vergina SC - Larnaca S,10,LPT20261219053736
-20390022,413,Larnaca Station - Vergina SC  - Klavdia - Alethriko - K,10,LPT20261219053736
-20390031,413,Kofinou Station - Larnaca Station,10,LPT20261219053736
-20390032,413,Larnaca Station - Kofinou Station,10,LPT20261219053736
-20390051,413,Kofinou Station - Larnaca Station,10,LPT20261219053736
-20390052,413,Larnaca Station - Kofinou Station,10,LPT20261219053736
-20400021,414,Larnaca Station - Alethriko-Aplanta-Anglisides-Menogeia,10,LPT20261219053736
-20400022,414,Kofinou Station - Politiko A - Menogia - Anglisides- Ap,10,LPT20261219053736
-20410011,415,Athienou - Avdellero - Aradippou - Larnaca Station,10,LPT20261219053736
-20410012,415,Larnaca Station - Aradippou - Avdellero - Athienou,10,LPT20261219053736
-20410021,415,Athienou-Avdellero-Aradippou-Vergina School-Larnaca Sta,10,LPT20261219053736
-20410022,415,Larnaca Station-Vergina School-Aradippou-Avdellero-Athi,10,LPT20261219053736
-20410031,415,Athienou - Avdellero - Aradippou - Larnaca Station,10,LPT20261219053736
-20410032,415,Larnaca Station - Aradippou - Avdellero - Athienou,10,LPT20261219053736
-20420011,448,Nightly Kofinou Station - Larnaca Station (Connection W,10,LPT20261219053736
-20420012,448,Nightly Larnaca Station - Kofinou Station (Connection W,10,LPT20261219053736
-20430011,449,Nightly Vavatsinia - Pano Lefkara - Kato Lefkara - Kato,10,LPT20261219053736
-20430012,449,Nightly Kofinou Station - Skarinou - Kato Drys - Kato L,10,LPT20261219053736
-20440011,450,Nightly Kalavasos - Tochni - Psematismenos - Maroni - A,10,LPT20261219053736
-20440012,450,Nightly Kofinou Station - Kofinou - Agios Theodoros - M,10,LPT20261219053736
-20450011,451,Nightly Odou - Melini - Agioi Vavatsinias - Ora - Lagia,10,LPT20261219053736
-20450012,451,Nightly Kofinou Station - Choirokoitia - Vavla - Lagia ,10,LPT20261219053736
-20460011,452,Nightly Alaminos - Anafotia - Aplanta - Kivisili - Alet,10,LPT20261219053736
-20460012,452,Nightly Larnaca Station - Klavdia - Alethriko - Kivisil,10,LPT20261219053736
-20470011,454,Nightly Athienou - Avdellero - Aradippou - Larnaca Stat,10,LPT20261219053736
-20470012,454,Nightly Larnaca Station - Aradippou - Avdellero -Athien,10,LPT20261219053736
-20480011,455,Nightly Kornos - Pyrga - Mosfiloti - Psevdas - Agia Ann,10,LPT20261219053736
-20480012,455,Nightly Larnaca Station - Kalo Chorio - Agia Anna - Pse,10,LPT20261219053736
-20490011,456,Nightly Vasiliko - Mari - Zygi - Tourist Area Pentaschi,10,LPT20261219053736
-20490012,456,Nightly Larnaka Station - Airport - Meneou - Kiti - Maz,10,LPT20261219053736
-20500011,440,Larnaca St. - Mackenzie - Mall - Larnaca St.,10,LPT20261219053736
-20510011,A1,Alampra Station - Airport ,10,LPT20261219053736
-20510012,A1,Larnaca Airport - Alampra Station,10,LPT20261219053736
-20520081,X424,Larnaca Station - Larnaca Station,10,LPT20261219053736
-220021,22,Strovolos Station - P.Lakatamia - Strovolos Station,9,NPT20261219053736
-230031,23,Strovolos - Salaminos/Tseri - Strovolos,9,NPT20261219053736
-240011,24,Ouranou - Konstantinoupoleos - Strovolos Station,9,NPT20261219053736
-240012,24,Strovolou Station - Konstantinoupoleos - Ouranou,9,NPT20261219053736
-250011,25,Strovolos Station - Gen. Hospital Bus Station,9,NPT20261219053736
-250012,25,Gen. Hospital Bus Station - Strovolos Station,9,NPT20261219053736
-250022,25,Gen. Hospital Bus Station - Strovolos Station,9,NPT20261219053736
-260011,26,Gen. Hospital - Solomos Square,9,NPT20261219053736
-260012,26,Solomos Square -  Gen. Hospital,9,NPT20261219053736
-270011,27,Strovolos Station - Gen. Hospital Bus Station,9,NPT20261219053736
-270012,27,Gen. Hospital Bus Station - Strovolos Station,9,NPT20261219053736
-280011,28,CYTA Headquarters - Tzon Kenendy - Solomou Square,9,NPT20261219053736
-280012,28,Solomou Square - Tzon Kenendy - CYTA Headquarters,9,NPT20261219053736
-290021,29,Gen. Hospital - Cyprus Pedagogigcal Instittue - Morning,9,NPT20261219053736
-290022,29,Morningside school - Cyprus Pedagogical  Institute - Ge,9,NPT20261219053736
-30000011,601,Karavella Station - Geroskipou - Timi - Anarita - Mandr,2,ΟΣΥΠΑ20261219053736
-30000012,601,Mandria - Anarita - Timi - Geroskipou - Karavella Stati,2,ΟΣΥΠΑ20261219053736
-30000021,601,Karavella Station - TEPAK - Technical School - Geroskip,2,ΟΣΥΠΑ20261219053736
-30000022,601,Mandria - Anarita - Timi - Geroskipou -Technical School,2,ΟΣΥΠΑ20261219053736
-30010011,602,Karavella Station - Hospital - Tech. School - Museum - ,2,ΟΣΥΠΑ20261219053736
-30020011,603,Karavella Station - Government offices - Universal Area,2,ΟΣΥΠΑ20261219053736
-30020012,603,Tombs of the Kings Station - Agapinoros - Universal Are,2,ΟΣΥΠΑ20261219053736
-30030011,603B,Tombs of the Kings Station - Agapinoros - Universal Are,2,ΟΣΥΠΑ20261219053736
-30030012,603B,Al. Papagou (Alfamega) - Universal Area - Agapinoros - ,2,ΟΣΥΠΑ20261219053736
-30040011,604,Karavella Station - Chloraka - Emba - Tala - Agios Neof,2,ΟΣΥΠΑ20261219053736
-30040012,604,Agios Neofytos Monastery - Tala - Emba - Chloraka - Kar,2,ΟΣΥΠΑ20261219053736
-30050011,606,Geroskipou (Pafiako) - Geroskipou Beach - Posidonos - N,2,ΟΣΥΠΑ20261219053736
-30050012,606,Harbour Station - Kings Av. Mall - Neapolis - Posidonos,2,ΟΣΥΠΑ20261219053736
-30050021,606,Geroskipou (Pafiako) - Posidonos - Kings Av. Mall - Har,2,ΟΣΥΠΑ20261219053736
-30050022,606,Harbour Station - Kings Av. Mall - Posidonos - Geroskip,2,ΟΣΥΠΑ20261219053736
-30060011,607,Karavella Station - Chloraka - Lemba - Κissonerga - Peg,2,ΟΣΥΠΑ20261219053736
-30060012,607,Pegia - Κissonerga - Lemba - Chloraka - Κaravella Stati,2,ΟΣΥΠΑ20261219053736
-30070011,608,Karavella Station - Immigration - Citizen Service Cente,2,ΟΣΥΠΑ20261219053736
-30070012,608,Anavargos - General Hospital - Citizen Service Center -,2,ΟΣΥΠΑ20261219053736
-30080011,609,Karavella Station - Konia - Marathounta - Armou - Episk,2,ΟΣΥΠΑ20261219053736
-30080012,609,Episkopi - Armou - Marathounta - Konia - Karavella Stat,2,ΟΣΥΠΑ20261219053736
-30090011,610,Harbour Station - Ap. Pavlou - Agapinoros - Municipal M,2,ΟΣΥΠΑ20261219053736
-30090012,610,Municipal Market - Agapinoros - Ap. Pavlou - Harbour St,2,ΟΣΥΠΑ20261219053736
-30090021,610,Harbour Station - Ap. Pavlou - Tombs of the Kings Stati,2,ΟΣΥΠΑ20261219053736
-30100011,611,Tombs of the Kings Station - Harbour Station - Posidono,2,ΟΣΥΠΑ20261219053736
-30100012,611,Geroskipou Beach (Waterpark) - Posidonos - Harbour Stat,2,ΟΣΥΠΑ20261219053736
-30100021,611,Tombs of the Kings Station - Harbour Station - Posidono,2,ΟΣΥΠΑ20261219053736
-30100022,611,Geroskipou Beach - Posidonos - Harbour Station - Tombs ,2,ΟΣΥΠΑ20261219053736
-30110011,612,Tombs of the Kings Station - Posidonos - Giannaki Talio,2,ΟΣΥΠΑ20261219053736
-30110012,612,Pafos Airport - Timi - Geroskipou - Giannaki Talioti Ly,2,ΟΣΥΠΑ20261219053736
-30120011,613,Karavella Station - Geroskipou - Achelia - Timi - Pafos,2,ΟΣΥΠΑ20261219053736
-30120012,613,Pafos Airport - Timi - Achelia - Geroskipou - Karavella,2,ΟΣΥΠΑ20261219053736
-30130011,614,Karavella Station - Tremithousa - Mesogi - Mesa Xorio -,2,ΟΣΥΠΑ20261219053736
-30130012,614,Koili - Tsada - Mesa Xorio - Mesogi - Tremithousa - Kar,2,ΟΣΥΠΑ20261219053736
-30140011,615,Tombs of the Kings Station - Potima - Coral Bay,2,ΟΣΥΠΑ20261219053736
-30140012,615,Coral Bay - Potima - Tombs of the Kings Station,2,ΟΣΥΠΑ20261219053736
-30150011,616,Coral Bay - Pegia - Agios Georgios Pegias,2,ΟΣΥΠΑ20261219053736
-30150012,616,Agios Georgios Pegias - Pegia - Coral Bay,2,ΟΣΥΠΑ20261219053736
-30160011,618,Karavella Station - Kennedy Square - Tombs of the Kings,2,ΟΣΥΠΑ20261219053736
-30160012,618,Tombs of the Kings Station - Kennedy Square - Karavella,2,ΟΣΥΠΑ20261219053736
-30170011,622,Polis Chrysochous - Prodromi - Latchi - Baths of Aphrod,2,ΟΣΥΠΑ20261219053736
-30170012,622,Baths of Aphrodite - Latchi - Prodromi - Polis Chrysoch,2,ΟΣΥΠΑ20261219053736
-30180011,623,Polis Chrysochous - Prodromi - Neo Chorio,2,ΟΣΥΠΑ20261219053736
-30180012,623,Neo Chorio - Prodromi - Polis Chrysochous,2,ΟΣΥΠΑ20261219053736
-30190011,624,Polis Chrysochous - Pelathousa,2,ΟΣΥΠΑ20261219053736
-30190012,624,Pelathousa - Polis Chrysochous,2,ΟΣΥΠΑ20261219053736
-30200011,625,Polis Chrysochous - Makounta - Kinousa,2,ΟΣΥΠΑ20261219053736
-30200012,625,Kinousa - Makounta - Polis Chrysochous,2,ΟΣΥΠΑ20261219053736
-30210011,630,Karavella Station - Geroskipou - Timi - Kouklia - Petra,2,ΟΣΥΠΑ20261219053736
-30210012,630,Pissouri - Petra tou Romiou - Kouklia - Timi - Geroskip,2,ΟΣΥΠΑ20261219053736
-30220011,631,Harbour Station - Posidonos - Geroskipou - Kouklia - Pe,2,ΟΣΥΠΑ20261219053736
-30220012,631,Petra tou Romiou - Kouklia - Geroskipou - Posidonos - H,2,ΟΣΥΠΑ20261219053736
-30220021,631,Harbour Station - Posidonos - Geroskipou - Kouklia - Pe,2,ΟΣΥΠΑ20261219053736
-30220022,631,Aphrodite Hills - Kouklia - Geroskipou - Posidonos - Ha,2,ΟΣΥΠΑ20261219053736
-30220031,631,Tombs of the Kings Station - Harbour Station - Posidono,2,ΟΣΥΠΑ20261219053736
-30230011,632,Paphos - Geroskipou - Kouklia - Archimandrita,2,ΟΣΥΠΑ20261219053736
-30230012,632,Archimandrita - Kouklia - Geroskipou - Paphos,2,ΟΣΥΠΑ20261219053736
-30230021,632,Karavella St. - Tombs of the Kings St. - Geroskipou - A,2,ΟΣΥΠΑ20261219053736
-30240011,633,Karavella Station - Nikoklia - Fasoula - Mamonia - Pras,2,ΟΣΥΠΑ20261219053736
-30240012,633,Agios Nikolaos - Filousa - Pretori - Kedares - Prastio ,2,ΟΣΥΠΑ20261219053736
-30240021,633,Karavella Station - Nikoklia - Fasoula - Mamonia - Pras,2,ΟΣΥΠΑ20261219053736
-30240022,633,Agios Nikolaos - Filousa - Arminou - Pretori - Kedares ,2,ΟΣΥΠΑ20261219053736
-30250011,634,Karavella Station - Choletria - Stavrokonnou - Kelokeda,2,ΟΣΥΠΑ20261219053736
-30250012,634,Arminou - Mesana - Salamiou - Kelokedara - Stavrokonnou,2,ΟΣΥΠΑ20261219053736
-30250021,634,Karavella Station - Technical School - Choletria - Stav,2,ΟΣΥΠΑ20261219053736
-30250022,634,Arminou - Mesana - Salamiou - Kelokedara - Stavrokonnou,2,ΟΣΥΠΑ20261219053736
-30260011,635,Agios Ioannis - Trachipedoula - Stavrokonnou,2,ΟΣΥΠΑ20261219053736
-30260012,635,Stavrokonnou - Trachipedoula - Agios Ioannis,2,ΟΣΥΠΑ20261219053736
-30270011,636,Karavella St. - Ag. Varvara - Nata - Amargeti - Ag. Mar,2,ΟΣΥΠΑ20261219053736
-30270012,636,Agios Fotios - Statos - Kilinia - Galataria - Pentalia ,2,ΟΣΥΠΑ20261219053736
-30270021,636,Karavella St. - Ag. Varvara - Nata - Amargeti - Nea Pen,2,ΟΣΥΠΑ20261219053736
-30270022,636,Agios Fotios - Statos - Kilinia - Galataria - Pentalia ,2,ΟΣΥΠΑ20261219053736
-30270031,636,Karavella St. - Technical School - Ag. Varvara - Nata -,2,ΟΣΥΠΑ20261219053736
-30270032,636,Agios Fotios - Statos - Nea Pentalia - Nata - Ag. Varva,2,ΟΣΥΠΑ20261219053736
-30270042,636,Agios Fotios - Statos - Koilineia - Galataria - Pentali,2,ΟΣΥΠΑ20261219053736
-30280011,637,Karavella Station - Tsada - Polemi - Psathi - Ag. Dimit,2,ΟΣΥΠΑ20261219053736
-30280012,637,Panagia - Asprogia - Kannaviou - Ag. Dimitrianos - Psat,2,ΟΣΥΠΑ20261219053736
-30280021,637,Karavella Station - Tsada - Polemi - Psathi - Ag. Dimit,2,ΟΣΥΠΑ20261219053736
-30280022,637,Panagia - Asprogia - Kannaviou - Ag. Dimitrianos - Psat,2,ΟΣΥΠΑ20261219053736
-30280032,637,Panagia - Asprogia (village) - Kannaviou - Ag. Dimitria,2,ΟΣΥΠΑ20261219053736
-30290011,638,Ag. Dimitrianos - Milia - Drinia - Drimou - Simou - Las,2,ΟΣΥΠΑ20261219053736
-30300011,639,Karavella Station - Tsada - Kallepia - Letimpou - Lemon,2,ΟΣΥΠΑ20261219053736
-30300012,639,Choulou - Lemona - Letimpou - Kallepia - Tsada (Main Ro,2,ΟΣΥΠΑ20261219053736
-30310011,640,Polis Chrysochous - Steni - Peristerona - Filousa - Lys,2,ΟΣΥΠΑ20261219053736
-30310012,640,Lysos - Filousa - Peristerona - Steni - Polis Chrysocho,2,ΟΣΥΠΑ20261219053736
-30320011,641,Polis Chrysochous - Terra - Kritou Terra - Inia - Drous,2,ΟΣΥΠΑ20261219053736
-30320012,641,Paphos - Theletra - Kathikas - Arodes - Droushia - Inia,2,ΟΣΥΠΑ20261219053736
-30330011,643A,Pachyammos - Pomos - Nea Dimmata - Ag. Marina - Argaka ,2,ΟΣΥΠΑ20261219053736
-30330012,643A,Polis Chrysochous - Argaka - Ag. Marina - Nea Dimmata -,2,ΟΣΥΠΑ20261219053736
-30340011,643B,Pachyammos - Pomos - Nea Dimmata - Ag. Marina - Pano Gi,2,ΟΣΥΠΑ20261219053736
-30340012,643B,Polis Chrysochous - Pano Argaka - Argaka - Pano Gialia ,2,ΟΣΥΠΑ20261219053736
-30350011,645,Polis Chrysochous - Chrysochou - Goudi - Choli - Skoull,2,ΟΣΥΠΑ20261219053736
-30350012,645,Karavella Station - Tsada - Stroumbi - Giolou - Skoulli,2,ΟΣΥΠΑ20261219053736
-30350021,645,Polis Chrysochous - Chrysochou - Goudi - Choli - Skoull,2,ΟΣΥΠΑ20261219053736
-30350022,645,Karavella St.- Government Offices - Tsada - Stroumbi - ,2,ΟΣΥΠΑ20261219053736
-30350031,645,Polis Chrysochous - Polis Schools - Chrysochou - Goudi,2,ΟΣΥΠΑ20261219053736
-30350032,645,Karavella Station - Tsada - Stroumbi - Giolou - Skoulli,2,ΟΣΥΠΑ20261219053736
-30360011,646,Polis Chrysochous - Chrysochou - Goudi - Skoulli - Chol,2,ΟΣΥΠΑ20261219053736
-30360012,646,Giolou - Miliou - Akourdalia - Choli - Skoulli - Goudi ,2,ΟΣΥΠΑ20261219053736
-30370011,647,Polis Chrysochous - Prodromi - Androlykou,2,ΟΣΥΠΑ20261219053736
-30370012,647,Androlykou - Prodromi - Polis Chrysochous,2,ΟΣΥΠΑ20261219053736
-30380011,648,Coral Bay - Pegia - Kathikas - Arodes - Inia - Droushia,2,ΟΣΥΠΑ20261219053736
-30380012,648,Polis Chrysochous - Droushia - Inia - Arodes - Kathikas,2,ΟΣΥΠΑ20261219053736
-30390011,649,Polis Chrysochous - Chrysochou - Skoulli - Giolou - Str,2,ΟΣΥΠΑ20261219053736
-30390012,649,Pafos Airport - Timi - Geroskipou - L. Mesogis - Tsada ,2,ΟΣΥΠΑ20261219053736
-30400011,621,Polis Chrysochous - Polis Hospital,2,ΟΣΥΠΑ20261219053736
-30400012,621,Polis Hospital - Polis Chrysochous,2,ΟΣΥΠΑ20261219053736
-30410011,607B,Karavella Station - Chloraka - Lemba - Κissonerga - Peg,2,ΟΣΥΠΑ20261219053736
-30410012,607B,Pegeia (Akoursos) - Κissonerga - Lemba - Chloraka - Kar,2,ΟΣΥΠΑ20261219053736
-30420011,616B,Coral Bay - Sea Caves - Agios Georgios Pegias,2,ΟΣΥΠΑ20261219053736
-30420012,616B,Agios Georgios Pegias - Sea Caves - Coral Bay,2,ΟΣΥΠΑ20261219053736
-310031,31,Solomou Square - Kantaras/Kaimakli - Solomou Square,9,NPT20261219053736
-320011,32,SOPAZ - John Kennedy Avenue - Stasinou Avenue - Solomos,9,NPT20261219053736
-320012,32,Solomou square - Stasinou Avenue - John Kenedy Avenue -,9,NPT20261219053736
-330011,33,University of Cyprus / Aglantzia - Solomou Square,9,NPT20261219053736
-330012,33,Dionysios Solomos Square A - University of Cyprus - Nor,9,NPT20261219053736
-360011,36,Geriou - Gen. Hospital Bus Station,9,NPT20261219053736
-360012,36,Gen. Hospital Bus Station - Geriou,9,NPT20261219053736
-360021,36,Geriou - Agios Eleftherios - Gen. Hospital Bus Station,9,NPT20261219053736
-360022,36,Gen. Hospital Bus Station - Agios Eleftherios - Geriou,9,NPT20261219053736
-380021,38,Geri Industrial Area - Gen. Hospital - University of Cy,9,NPT20261219053736
-380022,38,University of Cyprus - Gen. Hospital - Geri Industrial ,9,NPT20261219053736
-380031,38,Dali Industrial Area - Geri Industrial Area - Gen. Hosp,9,NPT20261219053736
-380032,38,University of Cyprus - Gen. Hospital - Geri Industrial ,9,NPT20261219053736
-390011,39,Geri - Univ. of Cyprus,9,NPT20261219053736
-390012,39,Univ. of Cyprus - Geri,9,NPT20261219053736
-40000011,101,Ag. Theklas - Waterpark - New Famagusta Central Bus Sta,4,ΟΣΕΑ20261219053736
-4000011,400,Astromeritis - Peristerona - Akaki - Kokkinotrimithia -,9,NPT20261219053736
-4000012,400,Dionysios Solomos Square - Troodous - Pavlou Liasidi,9,NPT20261219053736
-4000021,400,Astromeritis - Makario Stadium Bus Station,9,NPT20261219053736
-4000022,400,Makario Stadium Bus Station - Troodous - Pavlou Liasidi,9,NPT20261219053736
-40010011,102,Paralimni - Pernera - Protaras - Konnos - Cape Greco - ,4,ΟΣΕΑ20261219053736
-40020011,201,Evagora Pallikaridi - Kassandrou - Evagora Pallikaridi ,4,ΟΣΕΑ20261219053736
-40030011,301,Par. Sq. Station-1 Apriliou (N)-G. Papad/lou-Kappari Av,4,ΟΣΕΑ20261219053736
-40040011,501,Deryneia (Green Line) - Frenaros - Liopetri - Waterpark,4,ΟΣΕΑ20261219053736
-40050011,502,Deryneia (Green Line) - Gen. Hospital - Paralimni - Ag.,4,ΟΣΕΑ20261219053736
-40060011,701,Ormideia - Xylofagou - Liopetri - Sotira - Deryneia - F,4,ΟΣΕΑ20261219053736
-40060012,701,Paralimni - Famagusta Gen. Hospital - Deryneia - Sotira,4,ΟΣΕΑ20261219053736
-40070011,702,Xylotympou - Dasaki Achnas - Avgorou - Frenaros - Deryn,4,ΟΣΕΑ20261219053736
-40070012,702,Paralimni - Famagusta General Hospital - Deryneia - Fre,4,ΟΣΕΑ20261219053736
-40080011,703,E.A.C. Dhekelia - Ormideia - Xylofagou - Liopetri - Sot,4,ΟΣΕΑ20261219053736
-40080012,703,Konnos - Protaras - Paralimni - Sotira - Liopetri - Xyl,4,ΟΣΕΑ20261219053736
-40090011,704,E.A.C. Dhekelia - Xylotympou - Ormideia - Xylofagou - A,4,ΟΣΕΑ20261219053736
-40090012,704,Agia Napa - Xylofagou - Ormideia - Xylotympou - E.A.C. ,4,ΟΣΕΑ20261219053736
-40100011,705,Dasaki Achnas - Avgorou - Liopetri - Agia Napa,4,ΟΣΕΑ20261219053736
-40100012,705,Agia Napa - Liopetri - Avgorou - Dasaki Achnas,4,ΟΣΕΑ20261219053736
-40110011,706,Xylotympou - Dasaki Achnas - Avgorou - Frenaros - Deryn,4,ΟΣΕΑ20261219053736
-40110012,706,Konnos - Protaras - Kapparis - Paralimni - Deryneia - F,4,ΟΣΕΑ20261219053736
-40120011,708,Strovilia (Green Line) - Vrysoulles - Frenaros - Deryne,4,ΟΣΕΑ20261219053736
-40120012,708,Konnos - Protaras - Paralimni - Famagusta General Hospi,4,ΟΣΕΑ20261219053736
-40130011,709,Strovilia (Green Line) - Vrysoulles - Frenaros - Sotira,4,ΟΣΕΑ20261219053736
-40130012,709,Agia Napa - Sotira - Frenaros - Vrysoulles - Strovilia ,4,ΟΣΕΑ20261219053736
-40140011,710,Deryneia - Sotira - Agia Napa,4,ΟΣΕΑ20261219053736
-40140012,710,Agia Napa - Sotira - Deryneia,4,ΟΣΕΑ20261219053736
-40150011,711,Paralimni-Kapparis-Protaras-Konnos-Ag. Napa-Ag. Thekla ,4,ΟΣΕΑ20261219053736
-40150012,711,Metropolis Mall-New Hospital-Larnaka-Ormideia-Xylofagou,4,ΟΣΕΑ20261219053736
-40160011,712,Paralimni-Gen. Hospital-Deryneia-Frenaros-Vrysoulles-Av,4,ΟΣΕΑ20261219053736
-40160012,712,Metropolis Mall-New Hospital-Larnaka-Xylotympou-Dasaki-,4,ΟΣΕΑ20261219053736
-40170011,714,Paralimni-Famagusta Hospital-Deryneia-Sotira-Liopetri-X,4,ΟΣΕΑ20261219053736
-40170012,714,Metropolis Mall-New Hospital-Larnaka-Dhekelia-Xylofagou,4,ΟΣΕΑ20261219053736
-40180011,510,Gen. Hospital - Paralimni Lyceum - Kapparis - Paralimni,4,ΟΣΕΑ20261219053736
-40180012,510,Ag. Thekla Beach - Waterpark - Ag. Napa - Paralimni - K,4,ΟΣΕΑ20261219053736
-40200011,303,Paralimni - Kapparis - Pernera - Protaras - Konnos,4,ΟΣΕΑ20261219053736
-40200012,303,Konnos - Protaras - Pernera - Kapparis - Paralimni,4,ΟΣΕΑ20261219053736
-40210011,304,Paralimni - Pernera - Protaras - Konnos,4,ΟΣΕΑ20261219053736
-40210012,304,Konnos - Protaras - Pernera - Paralimni,4,ΟΣΕΑ20261219053736
-40220011,202,Evagora Pallikaridi - Kassandrou - Evagora Pallikaridi ,4,ΟΣΕΑ20261219053736
-40230011,704A,E.A.C. Dhekelia - Xylofagou - Agia Napa,4,ΟΣΕΑ20261219053736
-40230012,704A,Agia Napa - Xylofagou - E.A.C. Dhekelia,4,ΟΣΕΑ20261219053736
-40240011,704B,Xylotympou - Ormideia - Xylofagou - Agia Napa,4,ΟΣΕΑ20261219053736
-40240012,704B,Agia Napa - Xylofagou - Ormideia - Xylotympou,4,ΟΣΕΑ20261219053736
-40250011,704C,Xylofagou - Liopetri - Agia Napa,4,ΟΣΕΑ20261219053736
-40250012,704C,Agia Napa - Xylofagou,4,ΟΣΕΑ20261219053736
-40260011,701A,Xylofagou - Liopetri - Sotira - Paralimni - Famagusta G,4,ΟΣΕΑ20261219053736
-40260012,701A,Paralimni - Sotira - Liopetri - Xylofagou,4,ΟΣΕΑ20261219053736
-40270011,712A,Paralimni - Gen. Hospital - Deryneia - Frenaros - Vryso,4,ΟΣΕΑ20261219053736
-40280011,714A,Paralimni-Famagusta Hospital-Deryneia-Sotira-Liopetri-X,4,ΟΣΕΑ20261219053736
-40290011,702A,Xylotympou - Dasaki Achnas - Avgorou - Liopetri - Frena,4,ΟΣΕΑ20261219053736
-40290012,702A,Paralimni - Famagusta General Hospital - Deryneia - Fre,4,ΟΣΕΑ20261219053736
-40300012,707,Paralimni - Deryneia - Frenaros - Vrysoulles - Avgorou,4,ΟΣΕΑ20261219053736
-40310011,709A,Vrysoulles - Frenaros - Deryneia - Paralimni - Agia Nap,4,ΟΣΕΑ20261219053736
-40320011,705A,Avgorou - Frenaros - Sotira - Agia Napa,4,ΟΣΕΑ20261219053736
-4050011,405,Kakopetria -Evrychou(MR) - Akaki/Peristerona/Astromerit,9,NPT20261219053736
-4050012,405,Anoigma Kolokasi - Galata Square,9,NPT20261219053736
-4050041,405,Kakopetria - Astromeritis - Makario Stadium Bus St.,9,NPT20261219053736
-4050042,405,Makario Stadium Bus Station - Galata Square,9,NPT20261219053736
-4080021,408,Troodos Square - Makario Stadium Bus Station,9,NPT20261219053736
-4080022,408,Makario Stadium Bus Station - Troodos Square,9,NPT20261219053736
-410011,41,Makario Stadium - Univ. of Cyprus,9,NPT20261219053736
-410012,41,Univ. of Cyprus - Makario Stadium,9,NPT20261219053736
-420021,42,Makario Stadium - SOPAZ - University Of Cyprus,9,NPT20261219053736
-420022,42,University Of Cyprus - SOPAZ - Makario Stadium,9,NPT20261219053736
-430011,43,Strovolos Station - Univ. of Cyprus,9,NPT20261219053736
-430012,43,University Of Cyprus - Strovolos Station,9,NPT20261219053736
-440011,44,Strovolos St. - Univ. Of Cyprus,9,NPT20261219053736
-440012,44,Univ. of Cyprus - Strovolos St.,9,NPT20261219053736
-460011,46,Makario Bus Station - Strovolos St.- Univ. of Cyprus,9,NPT20261219053736
-460012,46,Univ. of Cyprus - Strovolos St.- Makario Bus Station,9,NPT20261219053736
-470011,47,Makario Stadium Bus Station - Nicosia General Hospital,9,NPT20261219053736
-470012,47,Nicosia General Hospital - Makario Stadium Bus Station,9,NPT20261219053736
-480011,48,Anthoupoli - Univ. of Cyprus,9,NPT20261219053736
-480012,48,Univ. of Cyprus - Anthoupoli,9,NPT20261219053736
-50000011,26,Nicosia - Pafos,5,INTERCITY20261219053736
-50000012,26,Pafos - Nicosia,5,INTERCITY20261219053736
-50000021,26,Nicosia - Choirokoitia - Pafos,5,INTERCITY20261219053736
-50000022,26,Pafos - Choirokoitia - Nicosia,5,INTERCITY20261219053736
-50000031,26,Nicosia - Agios Georgios Chavouzas - Erimi - EAC - CUT ,5,INTERCITY20261219053736
-50000041,26,Nicosia - Alampra - Pafos,5,INTERCITY20261219053736
-50000042,26,Pafos - Alampra - Nicosia,5,INTERCITY20261219053736
-50000051,26,Nicosia - Alampra - Choirokoitia - Ag. Georgios Chavouz,5,INTERCITY20261219053736
-50000052,26,Pafos - CUT - EAC - Nicosia,5,INTERCITY20261219053736
-50000061,26,L. Akrita - Nicosia - Pafos,5,INTERCITY20261219053736
-50000062,26,Pafos - Nicosia - L. Akrita,5,INTERCITY20261219053736
-50000071,26,Nicosia - CUT - Pafos,5,INTERCITY20261219053736
-50000072,26,Pafos - CUT - Nicosia,5,INTERCITY20261219053736
-50000081,26,Nicosia - Agios Georgios Chavouzas - Pafos,5,INTERCITY20261219053736
-500011,50,Agia Anna - Psevda - Alampra Bus Station,9,NPT20261219053736
-500012,50,Alampra Bus Station - Psevda - Agia Anna,9,NPT20261219053736
-50010011,23,Nicosia - Agia Napa - Paralimni,5,INTERCITY20261219053736
-50010012,23,Paralimni - Agia Napa - Nicosia,5,INTERCITY20261219053736
-50010021,23,Nicosia - Agia Napa - Protaras - Paralimni,5,INTERCITY20261219053736
-50010022,23,Paralimni - Protaras - Agia Napa - Nicosia,5,INTERCITY20261219053736
-50010031,23,Nicosia - Alampra - Paralimni,5,INTERCITY20261219053736
-50010032,23,Paralimni - Protaras - Alampra - Nicosia,5,INTERCITY20261219053736
-50010042,23,Paralimni - Agia Napa - Alampra - Nicosia,5,INTERCITY20261219053736
-50010052,23,Paralimni - Waterpark - Nicosia (except Gen. Hospital),5,INTERCITY20261219053736
-50010061,23,Nicosia - Ormideia - Agia Napa - Paralimni,5,INTERCITY20261219053736
-50010062,23,Paralimni - Agia Napa - Ormideia - Nicosia,5,INTERCITY20261219053736
-50010071,23,Nicosia - Ministries - Ormideia - Paralimni,5,INTERCITY20261219053736
-50010072,23,Paralimni - Ormideia - Ministries - Nicosia,5,INTERCITY20261219053736
-50020011,43,Larnaca - Agia Napa - Paralimni,5,INTERCITY20261219053736
-50020012,43,Paralimni - Agia Napa - Larnaca,5,INTERCITY20261219053736
-50030011,56,Limassol - Pafos,5,INTERCITY20261219053736
-50030012,56,Pafos - Limassol,5,INTERCITY20261219053736
-50030021,56,Limassol - Erimi - Pafos,5,INTERCITY20261219053736
-50030022,56,Pafos - Erimi - Limassol,5,INTERCITY20261219053736
-50030032,56,Pafos - EAC - Erimi - Limassol,5,INTERCITY20261219053736
-50030041,56,Limassol - CUT - Pafos,5,INTERCITY20261219053736
-50030042,56,Pafos - CUT - Limassol,5,INTERCITY20261219053736
-50040011,45,Larnaca - Limassol,5,INTERCITY20261219053736
-50040012,45,Limassol - Larnaca,5,INTERCITY20261219053736
-50050011,36,Paralimni - Agia Napa - Larnaca - Pafos,5,INTERCITY20261219053736
-50050012,36,Pafos - Larnaca - Agia Napa - Paralimni,5,INTERCITY20261219053736
-50060011,25,Nicosia - Limassol,5,INTERCITY20261219053736
-50060012,25,Limassol - Nicosia,5,INTERCITY20261219053736
-50060021,25,Nicosia - Alampra - Limassol,5,INTERCITY20261219053736
-50060022,25,Limassol - Alampra - Nicosia,5,INTERCITY20261219053736
-50060031,25,Nicosia - North Limassol,5,INTERCITY20261219053736
-50060032,25,North Limassol - Nicosia,5,INTERCITY20261219053736
-50060041,25,Nicosia - North Limassol,5,INTERCITY20261219053736
-50060042,25,North Limassol - Nicosia,5,INTERCITY20261219053736
-50070011,42,Larnaca - Nicosia,5,INTERCITY20261219053736
-50070012,42,Nicosia - Larnaca,5,INTERCITY20261219053736
-50070021,42,Larnaca (Saint George) - Nicosia,5,INTERCITY20261219053736
-50070022,42,Nicosia - Larnaca (Saint George),5,INTERCITY20261219053736
-50070031,42,Larnaca - Alampra - Nicosia,5,INTERCITY20261219053736
-50070032,42,Nicosia - Alampra - Larnaca,5,INTERCITY20261219053736
-50070041,42,Larnaca - Presidential Palace - Nicosia,5,INTERCITY20261219053736
-50070042,42,Nicosia - Presidential Palace - Larnaca,5,INTERCITY20261219053736
-50070051,42,Larnaca - University of Cyprus - Nicosia,5,INTERCITY20261219053736
-50070052,42,Nicosia - University of Cyprus - Larnaca,5,INTERCITY20261219053736
-50070061,42,Larnaca - Ministry of Finance - Nicosia,5,INTERCITY20261219053736
-50100011,35,Paralimni - Agia Napa - Limassol,5,INTERCITY20261219053736
-50100012,35,Limassol - Agia Napa - Paralimni,5,INTERCITY20261219053736
-5010011,1,Makario Stadium - Strovolos St. - Solomou Sq.,9,NPT20261219053736
-5010012,1,Solomou Sq. - Strovolos St. - Makario Stadium,9,NPT20261219053736
-5020011,2,Tamasos Bus Station - Strovolos Station - Solomou Squar,9,NPT20261219053736
-5020012,2,Solomou Square - Strovolos St. - Tamasos Bus Station,9,NPT20261219053736
-5020021,2,Tamasos Bus Station - Strovolos Station - Solomou Squar,9,NPT20261219053736
-5020022,2,Solomou Square - Strovolos St. - Tamasos Bus Station,9,NPT20261219053736
-5030011,3,Alampra Bus St. - Gen. Hospital Bus St. - Solomou Squar,9,NPT20261219053736
-5030012,3,Solomou Sq. - Alampra Bus St.,9,NPT20261219053736
-5040011,4,Gen. Hospital - Solomou Square,9,NPT20261219053736
-5040012,4,Solomou Square - Gen. Hospital,9,NPT20261219053736
-5040021,4,Carlsberg - Gen. Hospital - Solomou Square,9,NPT20261219053736
-5040022,4,Solomou Square - Gen. Hospital - Carlsberg,9,NPT20261219053736
-5050011,5,Alampra Bus Station - Solomou Square,9,NPT20261219053736
-5050012,5,Solomou Square - Alampra Bus Station,9,NPT20261219053736
-5050021,5,Alambra Station - Industrial Dali - Carlsberg - Highway,9,NPT20261219053736
-5050022,5,Solomou Square - Highway - Carlsberg - Industrial Dali ,9,NPT20261219053736
-510011,51,Sia - Mosfiloti - Alampra - Alampra Bus Station,9,NPT20261219053736
-510012,51,Alampra Bus Station - Alampra - Mosfiloti - Sia,9,NPT20261219053736
-520021,52,Potamia - Dali - Pera Chorio - Alampra Bus Station,9,NPT20261219053736
-520022,52,Alampra - Pera Chorio - Dali - Potamia ,9,NPT20261219053736
-530011,53,Pyrga - Kornos - Alampra Bus Station,9,NPT20261219053736
-530012,53,Alampra Bus Station - Kornos - Pyrga,9,NPT20261219053736
-540011,54,Lythrodontas - Mathiatis - Ag. Varvara - Alampra Bus St,9,NPT20261219053736
-540012,54,Alampra Bus Station - Ag. Varvara - Mathiatis - Lythrod,9,NPT20261219053736
-540021,54,Lythrodontas - Mathiatis - Ag. Varvara - Alampra Bus St,9,NPT20261219053736
-540022,54,Alampra Bus St- Ag. Varvara - Mathiatis - Lythrodontas,9,NPT20261219053736
-560011,56,Athienou - Lympia - Alampra Bus Station,9,NPT20261219053736
-560012,56,Alampra Bus Station - Lympia - Athienou,9,NPT20261219053736
-560021,56,Athienou - Alampra Bus Station (via HIGHWAY),9,NPT20261219053736
-560022,56,Alampra Bus Station - Athienou (via HIGHWAY),9,NPT20261219053736
-590011,59,Marki - Kotsiatis - Alampra Bus Station,9,NPT20261219053736
-590012,59,Alampra Bus Station - Marki,9,NPT20261219053736
-590021,59,Marki - Kotsiatis - Agia Varvara - Alampra Bus Station,9,NPT20261219053736
-590022,59,Alampra Bus Station - Agia Varvara - Kotsiatis - Marki,9,NPT20261219053736
-600011,60,Mitsero - Agrokipia - Ag. Ioannis - Tamasos Bus Station,9,NPT20261219053736
-600012,60,Tamasos Bus Station - Ag. Ioannis - Agrokipia - Mitsero,9,NPT20261219053736
-610011,61,Alithinou - Polystypos - Mitsero - Tamasos Bus Station,9,NPT20261219053736
-610012,61,Tamasos Bus Station - Mitsero - Polystypos - Alithinou,9,NPT20261219053736
-620011,62,Palaichori - Ag. Sotira - Apliki - Ag. Epifanios - Tama,9,NPT20261219053736
-620012,62,Tamasos Bus Station - Ag. Epifanios - Apliki - Ag. Soti,9,NPT20261219053736
-620021,62,Palaichori - Ag. Sotira - Apliki - Ag. Epifanios - Tama,9,NPT20261219053736
-620022,62,Tamasos Bus Station - Ag. Epifanios - Apliki - Ag. Soti,9,NPT20261219053736
-630011,63,Tamasos Station - Ag. Epifanios - Apliki -Ag. Sotira - ,9,NPT20261219053736
-630012,63,Tamasos Station - Ag. Epifanios - Apliki -Ag. Sotira - ,9,NPT20261219053736
-630021,63,Fterikoudi - Askas - Palaichori - Ag. Sotira - Apliki -,9,NPT20261219053736
-630022,63,Tamasos Station - Ag. Epifanios - Apliki -Ag. Sotira - ,9,NPT20261219053736
-630031,63,Fterikoudi - Askas - Palaichori - Ag. Sotira - Apliki -,9,NPT20261219053736
-630032,63,Tamasos Station - Ag. Epifanios - Apliki -Ag. Sotira - ,9,NPT20261219053736
-640021,64,Agros - Palaichori - Ag. Sotira - Apliki - Ag. Epifanio,9,NPT20261219053736
-640022,64,Tamasos Station - Ag Epifanios - Apliki - Ag. Sotira - ,9,NPT20261219053736
-640031,64,Agros - Palaichori - Ag. Sotira - Apliki - Ag. Epifanio,9,NPT20261219053736
-640032,64,Tamasos Station - Ag Epifanios - Apliki - Ag. Sotira - ,9,NPT20261219053736
-650011,65,Kampi - Farmakas - Gourri - Kalo Chorio - Tamasos Bus S,9,NPT20261219053736
-650012,65,Tamasos Bus St. - Kalo Chorio - Gourri - Farmakas - Kam,9,NPT20261219053736
-660011,66,Gourri - Kalo Chorio - Malounta - Tamasos Bus Station,9,NPT20261219053736
-660012,66,Tamasos Bus Station - Malounta - Kalo Chorio - Gourri,9,NPT20261219053736
-670011,67,Kalo Chorio - Klirou - Malounta - Tamasos Bus Station,9,NPT20261219053736
-670012,67,Tamasos Bus Station - Malounta - Klirou - Kalo Chorio,9,NPT20261219053736
-680011,68,Old Ag. Georgios Church - Andrea Zitti - Grigori Afxent,9,NPT20261219053736
-680012,68,Andrea Zitti - Grigori Afxentiou Avenue - Old Ag. Georg,9,NPT20261219053736
-680021,68,Kapedes - Pera Oreinis - Episkopio - Deftera,9,NPT20261219053736
-680022,68,Deftera -Psimolofou -Episkopio -Pera Oreinis -Kapedes,9,NPT20261219053736
-680031,68,Kapedes - Pera Oreinis - Episkopio - Deftera,9,NPT20261219053736
-680032,68,Deftera -Psimolofou -Episkopio -Pera Oreinis -Kapedes,9,NPT20261219053736
-690021,69,Ergates - Anagia,9,NPT20261219053736
-690022,69,Arch. Makariou C - Spyrou Kyprianou - Ap. Andreas Churc,9,NPT20261219053736
-7000011,X400,Chandria Square - Nicosia General Hospital,9,NPT20261219053736
-7000012,X400,General Hospital - Kyperounta - Chandria,9,NPT20261219053736
-700011,70,Deneia - Kokkinotrimithia A Setl. - Kokkinotrimithia,9,NPT20261219053736
-700012,70,Kokkinotrimithia - Kokkinotrimithia A Setl. - Deneia,9,NPT20261219053736
-700021,70,Deneia - Mammari- Kokkinotrimithia,9,NPT20261219053736
-700022,70,Kokkinotrimithia - Mammari - Deneia,9,NPT20261219053736
-7010011,X200,Tamasos Station - GSP Stadium - General Hospital - Univ,9,NPT20261219053736
-7010012,X200,Univ. of Cyprus -  General Hospital - GSP Stadium - Tam,9,NPT20261219053736
-7020011,GSP.1,GSP - Ministry of Finance - Parliament,9,NPT20261219053736
-7020012,GSP.1,Ministry of Finance - Parliament - Omirou - GSP,9,NPT20261219053736
-7030011,29K,Nicosia General Hospital -Str. Industrial Area - Nicosi,9,NPT20261219053736
-710011,71,Mammari - Mammari Setl. - Kokkinotrimithia,9,NPT20261219053736
-710012,71,Kokkinotrimithia - Mammari Setl. - Mammari,9,NPT20261219053736
-720011,72,Meniko - Akaki,9,NPT20261219053736
-720012,72,Akaki - Meniko,9,NPT20261219053736
-730011,73,Paliometocho Setl. - Kokkinotrimithia,9,NPT20261219053736
-730012,73,Kokkinotrimithia - Paliometocho Setl.,9,NPT20261219053736
-740011,74,Ave. Agiou Georgiou/Lakatamia - Anthoupoli - Kokkinotri,9,NPT20261219053736
-740012,74,Kokkinotrimithia - Anthoupoli - Ave. Agiou Georgiou/Lak,9,NPT20261219053736
-740021,74,Ave. Agiou Georgiou/Lakatamia - Anthoupoli - Palaiometo,9,NPT20261219053736
-740022,74,Kokkinotrimithia - Palaiometcho - Anthoupoli - Ave. Agi,9,NPT20261219053736
-750011,75,Lagoudera - Xyliatos - Kato Moni - Peristerona,9,NPT20261219053736
-750012,75,Peristerona - Kato Moni - Xyliatos - Lagoudera,9,NPT20261219053736
-760011,76,Xyliatos - Lefkosias Ave. - Christou Tsiarta Ave.,9,NPT20261219053736
-760012,76,Peristerona - Kato Moni - Xyliatos,9,NPT20261219053736
-770011,77,Nikitari - Vyzakia - Potami - Astromeritis,9,NPT20261219053736
-770012,77,Astromeritis - Potami - Vyzakia - Nikitari,9,NPT20261219053736
-780011,78,Ag. Eirini - Kannavia - Vyzakia - Potami - Astromeritis,9,NPT20261219053736
-780012,78,Astromeritis - Potami - Vyzakia - Kannavia - Ag. Eirini,9,NPT20261219053736
-800011,80,Archiep. Makariou C - 1st Flasou - Mitropoliti Chrysant,9,NPT20261219053736
-800012,80,Mitropoliti Chrysanthou Sarigianni - Atsas - Archiep. M,9,NPT20261219053736
-8010011,N1,Nicosia Mall - Makario Stadium - Solomou Sq.,9,NPT20261219053736
-8010012,N1,Solomou Sq. - Makario Stadium - Nicosia Mall,9,NPT20261219053736
-8020011,N2,Makario Stadium - Solomou Sq. - Univ. of Cyprus,9,NPT20261219053736
-8020012,N2,Univ. of Cyprus - Solomou Sq. - Makario Stadium,9,NPT20261219053736
-8030011,N3,Makario Stadium - Strovolos St. - Gen. Hospital Station,9,NPT20261219053736
-8030012,N3,Gen. Hospital Station - Strovolos St. - Makario Stadium,9,NPT20261219053736
-8040011,N4,Alampra Bus Station - Gen. Hospital Bus Station - Solom,9,NPT20261219053736
-8040012,N4,Solomou Square - Gen. Hospital Bus Station - Alampra Bu,9,NPT20261219053736
-8050011,N5,Tamasos Bus Station - Strovolos St - Solomou Square,9,NPT20261219053736
-8050012,N5,Solomou Sq. - Strovolos St. - Tamasos Bus Station,9,NPT20261219053736
-810011,81,Prodromos - Pedoulas - Kalopanagiotis - Atsas,9,NPT20261219053736
-810012,81, Atsas - Kalopanagiotis - Pedoulas - Prodromos  ,9,NPT20261219053736
-810021,81,Prodromos - Pedoulas - Kalopanagiotis - Flasou - Atsas,9,NPT20261219053736
-810022,81,Atsas - Flasou - Kalopanagiotis - Pedoulas - Prodromos,9,NPT20261219053736
-820011,82,Kampos - Tsakkistra - Kikkos - Gerakies - Atsas,9,NPT20261219053736
-820012,82,Atsas - Gerakies - Kikkos - Tsakkistra - Kampos,9,NPT20261219053736
-840011,84,Galata - Evrychou,9,NPT20261219053736
-840012,84,Evrychou - Galata,9,NPT20261219053736
-840021,84,Galata - Kaliana - Evrychou,9,NPT20261219053736
-840022,84,Evrychou - Kaliana - Galata,9,NPT20261219053736
-850011,85,Chandria - Kyperounta - Kakopetria,9,NPT20261219053736
-850012,85,Kakopetria - Kyperounta - Chandria,9,NPT20261219053736
-860011,86,Kourdali - Spilia - Kakopetria,9,NPT20261219053736
-860012,86,Kakopetria - Spilia - Kourdali,9,NPT20261219053736
-870011,87,Troodos - Kakopetria,9,NPT20261219053736
-870012,87,Kakopetria - Troodos,9,NPT20261219053736
-9010021,L1,Solomos Sq. - City Hall - Ektoros - Palouriotissa - Fam,9,NPT20261219053736
-9990011,GSP1,GSP - Ministry of Finance,11,PAME_EXPRESS20261219053736
-9990012,GSP1,Ministry of Finance -Omirou - GSP,11,PAME_EXPRESS20261219053736
+100011,10,Makario - Pournara - Makario,9,NPT20261220052916
+10030011,3,Agios Athanasios - Mesa Geitonia - Leontiou EMEL Statio,6,ΕΜΕΛ20261220052916
+10030012,3,Leontiou EMEL Station - Mesa Geitonia - Agios Athanasio,6,ΕΜΕΛ20261220052916
+10040011,4,Road & Traffic Authority - Leontiou EMEL Station,6,ΕΜΕΛ20261220052916
+10040012,4,Leontiou EMEL Station - Road & Traffic Authority,6,ΕΜΕΛ20261220052916
+10040021,4,Technical School C (Hotel School) - Leontiou EMEL St.,6,ΕΜΕΛ20261220052916
+10040022,4,Leontiou EMEL St. - Technical School C (Hotel School),6,ΕΜΕΛ20261220052916
+10050021,5,General Hospital - Agios Ioannis - Leontiou EMEL Statio,6,ΕΜΕΛ20261220052916
+10050022,5,Leontiou EMEL Station - Agios Ioannis - General Hospita,6,ΕΜΕΛ20261220052916
+10070011,7,My Mall- Ypsonas Industrial Area - Leontiou EMEL Statio,6,ΕΜΕΛ20261220052916
+10070012,7,Leontiou EMEL Station - Ypsonas Industrial Area - My Ma,6,ΕΜΕΛ20261220052916
+10090011,9,Palodeia - Agia Fyla - Leontiou EMEL Station,6,ΕΜΕΛ20261220052916
+10090012,9,Leontiou EMEL Station - Agia Fyla - Palodeia,6,ΕΜΕΛ20261220052916
+10090022,9,Leontiou EMEL Station - Agia Fyla - Agia Fyla Lyceum - ,6,ΕΜΕΛ20261220052916
+1010011,101,Tamasos Bus Station - Makario Stadium Bus Station,9,NPT20261220052916
+1010012,101,Makario Stadium Bus Station - Tamasos Bus Station,9,NPT20261220052916
+1010021,101,Tamasos Bus Station - Industrial Area Ergates - Makario,9,NPT20261220052916
+1010022,101,Makario Stadium Bus Station- Industrial Area Ergates-Ta,9,NPT20261220052916
+10110011,11,Ag. Athanasios Housing Finance Agency - Enaerios - Ag. ,6,ΕΜΕΛ20261220052916
+10110012,11,Leontiou EMEL Station - Ag. Athanasios Industrial Area ,6,ΕΜΕΛ20261220052916
+10120011,12,Moutagiaka - Leontiou EMEL Station,6,ΕΜΕΛ20261220052916
+10120012,12,Leontiou EMEL Station - Moutagiaka,6,ΕΜΕΛ20261220052916
+10130011,13,Germasogia - Leontiou EMEL Station,6,ΕΜΕΛ20261220052916
+10130012,13,Leontiou EMEL Station - Germasogia,6,ΕΜΕΛ20261220052916
+10140011,14,Estias (Agios Athanasios) - Leontiou EMEL Station,6,ΕΜΕΛ20261220052916
+10140012,14,Leontiou EMEL Station - Estias (Agios Athanasios),6,ΕΜΕΛ20261220052916
+10150011,15,General Hospital - Makariou - Leontiou EMEL Station,6,ΕΜΕΛ20261220052916
+10150012,15,Leontiou EMEL Station - Makariou - General Hospital,6,ΕΜΕΛ20261220052916
+10160021,16,Kourion Beach - Agios Ermogenis - Episkopi - Episkopian,6,ΕΜΕΛ20261220052916
+10160022,16,Leontiou EMEL Station - Episkopiana Hotel - Episkopi - ,6,ΕΜΕΛ20261220052916
+10170011,17,Kolossi (Castle) - Leontiou EMEL Station,6,ΕΜΕΛ20261220052916
+10170012,17,Leontiou EMEL Station - Kolossi (Castle),6,ΕΜΕΛ20261220052916
+10180021,18,Kourion Beach - Agios Ermogenis - Ypsonas - Agios Silas,6,ΕΜΕΛ20261220052916
+10180022,18,My Mall - General Hospital - Agios Silas - Ypsonas - Ag,6,ΕΜΕΛ20261220052916
+10190011,19,Ellados (Trachoni) - Leontiou EMEL Station,6,ΕΜΕΛ20261220052916
+10190012,19,Leontiou EMEL Station - Ellados (Trachoni),6,ΕΜΕΛ20261220052916
+10200011,20,Taki Christodoulou - My Mall - Agios Nikolaos Fire Brig,6,ΕΜΕΛ20261220052916
+10200012,20,Agios Nikolaos Fire Brigate - My Mall - Taki Christodou,6,ΕΜΕΛ20261220052916
+10210011,21,My Mall - Makariou Avenue - Kolonakiou,6,ΕΜΕΛ20261220052916
+10210012,21,Kolonakiou - Makariou Avenue - My Mall,6,ΕΜΕΛ20261220052916
+10230021,23,Ypsonas Municipality - Ypsonas,6,ΕΜΕΛ20261220052916
+10240011,24,Akrotiri - Asomatos -Trachoni - Leontiou EMEL Station,6,ΕΜΕΛ20261220052916
+10240012,24,Leontiou EMEL Station - Trachoni - Akrotiri,6,ΕΜΕΛ20261220052916
+10250011,25,Agios Tychonas - Leontiou EMEL Station,6,ΕΜΕΛ20261220052916
+10250012,25,Leontiou EMEL Station - Agios Tychonas,6,ΕΜΕΛ20261220052916
+10250021,25,Agios Tychonas - Enaerios - Leontiou EMEL Station,6,ΕΜΕΛ20261220052916
+10250022,25,Leontiou EMEL Station - Enaerios - Agios Tychonas,6,ΕΜΕΛ20261220052916
+10260011,26,Agios Tychonas - Mouttagiaka - Leontiou EMEL Station,6,ΕΜΕΛ20261220052916
+10260012,26,Leontiou EMEL Station - Mouttagiaka - Agios Tychonas,6,ΕΜΕΛ20261220052916
+10260021,26,Agios Tychonas - Armenochori - Mouttagiaka - Leontiou E,6,ΕΜΕΛ20261220052916
+10260022,26,Leontiou EMEL Station - Mouttagiaka - Armenochori - Agi,6,ΕΜΕΛ20261220052916
+10270011,27,Erimi - Kolossi - Leontiou EMEL Station,6,ΕΜΕΛ20261220052916
+10270012,27,Leontiou EMEL Station - Kolossi - Erimi,6,ΕΜΕΛ20261220052916
+10270021,27,Erimi - Kolossi - Ypsonas - Leontiou EMEL Station,6,ΕΜΕΛ20261220052916
+10270022,27,Leontiou EMEL Station - Ypsonas - Kolossi - Erimi,6,ΕΜΕΛ20261220052916
+10300011,30,My Mall - New Port - Parklane Ηotel,6,ΕΜΕΛ20261220052916
+10300012,30,Parklane Hotel - New Port - My Mall,6,ΕΜΕΛ20261220052916
+10300021,30,Municipal Art Gallery - Parklane Ηotel,6,ΕΜΕΛ20261220052916
+10300031,30,Old Port - Parklane Ηotel,6,ΕΜΕΛ20261220052916
+10320011,32,City Centre,6,ΕΜΕΛ20261220052916
+10330011,33,Limassol Marina - My Mall - Waterpark - Kolossi (Castle,6,ΕΜΕΛ20261220052916
+10330012,33,Episkopi (UK Sov. Bases) - Kourion Beach - Kolossi (Cas,6,ΕΜΕΛ20261220052916
+10350011,35,New Port - Old Port,6,ΕΜΕΛ20261220052916
+10350012,35,Old Port - New Port,6,ΕΜΕΛ20261220052916
+10400011,40,Omodos - Pachna - Ag. Amvrosios - Kantou - Lemesos,6,ΕΜΕΛ20261220052916
+10400012,40,Lemesos - Kantou - Ag. Amvrosios - Pachna - Omodos,6,ΕΜΕΛ20261220052916
+10500011,50,Agros - Agios Ioannis - Kalo Chorio - Lemesos,6,ΕΜΕΛ20261220052916
+10500012,50,Lemesos - Kalo Chorio - Agios Ioannis - Agros,6,ΕΜΕΛ20261220052916
+10600011,60,Pelendri - Saittas - Lemesos,6,ΕΜΕΛ20261220052916
+10600012,60,Lemesos - Saittas - Pelendri,6,ΕΜΕΛ20261220052916
+10610011,61,Saittas - Lemesos,6,ΕΜΕΛ20261220052916
+10610012,61,Lemesos - Saittas,6,ΕΜΕΛ20261220052916
+10620011,62,Platres - Lemesos,6,ΕΜΕΛ20261220052916
+10620012,62,Lemesos - Platres,6,ΕΜΕΛ20261220052916
+10640011,64,Botanic Garden - Troodos - Moniatis - Saittas - Lemesos,6,ΕΜΕΛ20261220052916
+10640012,64,Lemesos - Saittas - Moniatis - Troodos - Botanic Garden,6,ΕΜΕΛ20261220052916
+10640021,64,Botanic Garden - Troodos - Moniatis - Saittas - Lemesos,6,ΕΜΕΛ20261220052916
+10640022,64,Botanic Garden - Troodos - Moniatis - Saittas - Lemesos,6,ΕΜΕΛ20261220052916
+10650011,65,Agios Mamas - Limnati - Korfi - Apesia - Lemesos,6,ΕΜΕΛ20261220052916
+10650012,65,Lemesos - Apesia - Korfi - Limnati - Agios Mamas,6,ΕΜΕΛ20261220052916
+10650021,65,Agios Mamas - Limnati - Korfi - Apesia - Agia Fyla High,6,ΕΜΕΛ20261220052916
+10650022,65,Lemesos - Agia Fyla High School - Apesia - Korfi - Limn,6,ΕΜΕΛ20261220052916
+10650031,65,Saittas - Agios Mamas - Limnati - Korfi - Apesia - Leme,6,ΕΜΕΛ20261220052916
+10650032,65,Lemesos - Apesia - Korfi - Limnati - Agios Mamas - Sait,6,ΕΜΕΛ20261220052916
+10660011,66,Saittas - Pelendri - Agros - Lefkosia,6,ΕΜΕΛ20261220052916
+10660012,66,Lefkosia - Agros - Pelendri - Saittas,6,ΕΜΕΛ20261220052916
+10700011,70,Pissouri - Avdimou - Lemesos,6,ΕΜΕΛ20261220052916
+10700012,70,Lemesos - Avdimou - Pissouri,6,ΕΜΕΛ20261220052916
+10710011,71,Prastio - Avdimou - Lemesos,6,ΕΜΕΛ20261220052916
+10710012,71,Lemesos - Avdimou - Prastio,6,ΕΜΕΛ20261220052916
+10800011,80,Arakapas - Eptagoneia - Kellaki - Parekklisia - Kolonak,6,ΕΜΕΛ20261220052916
+10800012,80,Lemesos - Kolonakiou - Parekklisia - Kellaki - Eptagone,6,ΕΜΕΛ20261220052916
+10900011,90,Sanida - Asgata - Moni - Pyrgos - Lemesos,6,ΕΜΕΛ20261220052916
+10900012,90,Lemesos - Pyrgos - Moni - Asgata - Sanida,6,ΕΜΕΛ20261220052916
+10910011,91,Monagrouli - Moni - Lemesos,6,ΕΜΕΛ20261220052916
+10910012,91,Lemesos - Moni - Monagrouli,6,ΕΜΕΛ20261220052916
+10950011,95,Kalavasos - Zygi - Pentakomo - Lemesos,6,ΕΜΕΛ20261220052916
+10950012,95,Lemesos - Pentakomo - Zygi - Kalavasos,6,ΕΜΕΛ20261220052916
+10960011,96,Zygi - Lemesos,6,ΕΜΕΛ20261220052916
+10960012,96,Lemesos - Zygi,6,ΕΜΕΛ20261220052916
+110011,11,Isokratous - Makario Stadium - Solomou Sq.,9,NPT20261220052916
+110012,11,Solomou Sq. - Makario Stadium - Isokratous,9,NPT20261220052916
+120011,12,Al. Panagouli - Makario Stadium - Solomou Sq.,9,NPT20261220052916
+120012,12,Solomou Sq. - Makario Stadium - Al. Panagouli,9,NPT20261220052916
+120021,12,Al. Panagouli - Makario Stadium - Solomou Sq.,9,NPT20261220052916
+120022,12,Solomou Sq. - Makario Stadium - Al. Panagouli,9,NPT20261220052916
+130011,13,Makario Stadium - Solomou Sq.,9,NPT20261220052916
+130012,13,Solomou Sq. - Makario Stadium,9,NPT20261220052916
+150011,15,Lakatameia - Archangelos - Makario Stadium,9,NPT20261220052916
+150012,15,Makario Stadium - Archangelos - Lakatameia,9,NPT20261220052916
+150021,15,Ave. Ag. Georgiou - Alamanas - Makario Stadium Bus Stat,9,NPT20261220052916
+150031,15,Lakatameia - Archangelos - Makario Stadium  Bus Station,9,NPT20261220052916
+150032,15,Makario Stadium - Archangelos - Lakatameia,9,NPT20261220052916
+15030011,9A,Palodeia - Kallithea - Agia Fyla - Leontiou EMEL Statio,6,ΕΜΕΛ20261220052916
+15030012,9A,Leontiou EMEL Station - Agia Fyla - Kallithea - Palodei,6,ΕΜΕΛ20261220052916
+15040011,13A,Akrounta - Germasogia - Leontiou EMEL Station,6,ΕΜΕΛ20261220052916
+15070011,19A,Akrotiri - Asomatos -Trachoni - Leontiou EMEL Station,6,ΕΜΕΛ20261220052916
+15070012,19A,Leontiou EMEL Station - Trachoni - Akrotiri,6,ΕΜΕΛ20261220052916
+15080011,25A,Armenochori - Agios Tychonas - Leontiou EMEL Station,6,ΕΜΕΛ20261220052916
+15080012,25A,Leontiou EMEL Station - Agios Tychonas - Armenochori,6,ΕΜΕΛ20261220052916
+15080021,25A,Armenochori - Linopetra High School & Lyceum - Leontiou,6,ΕΜΕΛ20261220052916
+15080022,25A,Leontiou EMEL Station - Linopetra High School & Lyceum ,6,ΕΜΕΛ20261220052916
+15080031,25A,Armenochori - Agios Tychonas - Enaerios - Leontiou EMEL,6,ΕΜΕΛ20261220052916
+15080032,25A,Leontiou EMEL Station - Enaerios - Agios Tychonas - Arm,6,ΕΜΕΛ20261220052916
+15100011,30N,My Mall - New Port - Parklane Ηotel,6,ΕΜΕΛ20261220052916
+15100012,30N,Parklane Hotel - New Port - My Mall,6,ΕΜΕΛ20261220052916
+15110011,90A,Lemesos - Moni - Pentakomo,6,ΕΜΕΛ20261220052916
+15110012,90A,Pentakomo - Moni - Lemesos,6,ΕΜΕΛ20261220052916
+15120011,95A,Lemesos - Governors Beach,6,ΕΜΕΛ20261220052916
+15120012,95A,Governors Beach - Lemesos,6,ΕΜΕΛ20261220052916
+15140011,13B,Foinikaria - Germasogia - Leontiou EMEL Station,6,ΕΜΕΛ20261220052916
+15140012,13B,Leontiou EMEL Station - Germasogia - Foinikaria,6,ΕΜΕΛ20261220052916
+15150011,13E,Foinikaria - Akrounta - Germasogia - Leontiou EMEL Stat,6,ΕΜΕΛ20261220052916
+15150012,13E,Leontiou EMEL Station - Germasogia - Foinikaria - Akrou,6,ΕΜΕΛ20261220052916
+15220011,14B,Mathikoloni - Agios Athanasios - Leontiou EMEL Station,6,ΕΜΕΛ20261220052916
+15220012,14B,Leontiou EMEL Station - Agios Athanasios - Mathikoloni,6,ΕΜΕΛ20261220052916
+15240011,32B,Apollonia student halls - Old Market - TEPAK,6,ΕΜΕΛ20261220052916
+15240012,32B,Old Market - TEPAK - Apollonia student halls,6,ΕΜΕΛ20261220052916
+15250011,40A,Agios Nikolaos - Arsos - Malia,6,ΕΜΕΛ20261220052916
+15250012,40A,Malia - Arsos - Agios Nikolaos,6,ΕΜΕΛ20261220052916
+15250021,40A,Agios Nikolaos - Arsos - Malia - Vasa - Malia,6,ΕΜΕΛ20261220052916
+15250022,40A,Malia - Vasa - Malia - Arsos - Agios Nikolaos,6,ΕΜΕΛ20261220052916
+15260011,40B,Dora - Malia,6,ΕΜΕΛ20261220052916
+15260012,40B,Malia - Dora,6,ΕΜΕΛ20261220052916
+15260021,40B,Dora - Malia - Potamiou - Malia,6,ΕΜΕΛ20261220052916
+15260022,40B,Malia - Potamiou - Malia - Dora,6,ΕΜΕΛ20261220052916
+15270011,40E,Potamiou - Vasa,6,ΕΜΕΛ20261220052916
+15270012,40E,Vasa - Potamiou,6,ΕΜΕΛ20261220052916
+15280011,40H,Lofou - Agios Therapon - Agios Amvrosios,6,ΕΜΕΛ20261220052916
+15280012,40H,Agios Amvrosios - Lofou ,6,ΕΜΕΛ20261220052916
+15280021,40H,Lofou - Agios Therapon - Agios Amvrosios - Souni - Kant,6,ΕΜΕΛ20261220052916
+15280022,40H,Kantou - Souni - Agios Amvrosios - Agios Therapon - Lof,6,ΕΜΕΛ20261220052916
+15290011,40K,Souni - Zanakia - Sotira - Kantou,6,ΕΜΕΛ20261220052916
+15290012,40K,Kantou - Sotira - Zanakia - Souni,6,ΕΜΕΛ20261220052916
+15300011,40M,Vouni - Agios Amvrosios,6,ΕΜΕΛ20261220052916
+15300012,40M,Agios Amvrosios - Vouni,6,ΕΜΕΛ20261220052916
+15300021,40M,Vouni -  Agios Amvrosios - Zanakia - Sotira - Kantou,6,ΕΜΕΛ20261220052916
+15300022,40M,Kantou - Sotira - Zanakia -  Agios Amvrosios - Vouni,6,ΕΜΕΛ20261220052916
+15310011,40P,Kyvides - Pachna Health Centre,6,ΕΜΕΛ20261220052916
+15310012,40P,Pachna Health Centre - Kyvides,6,ΕΜΕΛ20261220052916
+15320011,50A,Kato Mylos - Agios Ioannis - Agros,6,ΕΜΕΛ20261220052916
+15320012,50A,Agros - Agios Ioannis - Kato Mylos,6,ΕΜΕΛ20261220052916
+15330011,50B,Agridia - Chandria - Kyperounta - Dymes - Potamitissa -,6,ΕΜΕΛ20261220052916
+15330012,50B,Kato Mylos - Potamitissa - Dymes - Kyperounta,6,ΕΜΕΛ20261220052916
+15330021,50B,Agridia - Chandria - Kyperounta - Dymes - Potamitissa -,6,ΕΜΕΛ20261220052916
+15330022,50B,Kato Mylos - Potamitissa - Dymes - Kyperounta,6,ΕΜΕΛ20261220052916
+15340011,50E,Agios Ioannis - Agros - Troodos Hospital,6,ΕΜΕΛ20261220052916
+15340012,50E,Troodos Hospital - Agros - Agios Ioannis,6,ΕΜΕΛ20261220052916
+15350011,50H,Agios Theodoros - Zoopigi - Kalo Chorio,6,ΕΜΕΛ20261220052916
+15350012,50H,Kalo Chorio - Zoopigi - Agios Theodoros,6,ΕΜΕΛ20261220052916
+15350021,50H,Zoopigi - Kalo Chorio,6,ΕΜΕΛ20261220052916
+15350022,50H,Kalo Chorio - Zoopigi,6,ΕΜΕΛ20261220052916
+15360011,50K,Agios Konstantinos - Agios Pavlos - Louvaras - Kalo Cho,6,ΕΜΕΛ20261220052916
+15360012,50K,Kalo Chorio - Louvaras - Ag. Pavlos - Ag. Konstantinos,6,ΕΜΕΛ20261220052916
+15360022,50K,Kalo Chorio - Louvaras - Kalo Chorio - Ag. Pavlos - Ag.,6,ΕΜΕΛ20261220052916
+15370011,50M,Apsiou - Gerasa,6,ΕΜΕΛ20261220052916
+15370012,50M,Gerasa - Apsiou,6,ΕΜΕΛ20261220052916
+15380011,50P,Fasoula - Spitali - Paramytha,6,ΕΜΕΛ20261220052916
+15380012,50P,Paramytha - Spitali - Fasoula,6,ΕΜΕΛ20261220052916
+15400011,60A,Pelendri - Saittas,6,ΕΜΕΛ20261220052916
+15400012,60A,Saittas - Pelendri,6,ΕΜΕΛ20261220052916
+15410011,60B,Kouka - Silikou - Ag. Georgios - Monagri - Doros - Dist,6,ΕΜΕΛ20261220052916
+15410012,60B,Distrato Doros-Laneia - Doros - Monagri - Ag. Georgios ,6,ΕΜΕΛ20261220052916
+15420011,60E,Koilani - Pera Pedi - Moniatis - Saittas,6,ΕΜΕΛ20261220052916
+15420012,60E,Saittas - Moniatis - Pera Pedi - Koilani,6,ΕΜΕΛ20261220052916
+15430011,60H,Potamitissa - Pelendri - Fylagra - Troodos Hospital,6,ΕΜΕΛ20261220052916
+15430012,60H,Troodos Hospital - Fylagra - Pelendri - Potamitissa,6,ΕΜΕΛ20261220052916
+15440011,60K,Chandria - Kyperounta - Saittas,6,ΕΜΕΛ20261220052916
+15440012,60K,Saittas - Kyperounta - Chandria,6,ΕΜΕΛ20261220052916
+15460011,60P,Saittas - Moniatis - Pera Pedi - Mandria - Kato Platres,6,ΕΜΕΛ20261220052916
+15460012,60P,Foini - Pano Platres - Kato Platres - Mandria - Koilani,6,ΕΜΕΛ20261220052916
+15470011,62A,Kaminaria - Treis Elies - Agios Dimitrios,6,ΕΜΕΛ20261220052916
+15470012,62A,Agios Dimitrios - Treis Elies - Kaminaria,6,ΕΜΕΛ20261220052916
+15480011,62B,Prodromos - Lemythou - Foini - Pano Platres - Mandria -,6,ΕΜΕΛ20261220052916
+15480012,62B,Saittas - Mandria - Pano Platres - Foini - Lemythou - P,6,ΕΜΕΛ20261220052916
+15490011,62E,Prodromos - Lemythou - Saittas,6,ΕΜΕΛ20261220052916
+15490012,62E,Saittas - Lemythou - Prodromos,6,ΕΜΕΛ20261220052916
+15500011,62H,Foini - Platres - Mandria - Pera Pedi - Moniatis - Sait,6,ΕΜΕΛ20261220052916
+15500012,62H,Troodos Hospital - Amiantos - Saittas - Moniatis - Pera,6,ΕΜΕΛ20261220052916
+15510011,62K,Kaminaria - Treis Elies - Ag. Dimitrios - Paliomylos - ,6,ΕΜΕΛ20261220052916
+15510012,62K,Troodos Hospital - Troodos - Prodromos - Lemythou - Pal,6,ΕΜΕΛ20261220052916
+15520011,62M,Prodromos - Lemythou - Kaminaria - Treis Elies - Agios ,6,ΕΜΕΛ20261220052916
+15520012,62M,Saittas - Agios Dimitrios - Treis Elies - Kaminaria - L,6,ΕΜΕΛ20261220052916
+15530011,62P,Prodromos - Lemythou - Distrato Ag. Dimitriou - Kaminar,6,ΕΜΕΛ20261220052916
+15530012,62P,Kaminaria - Distrato Ag. Dimitriou - Lemythou - Prodrom,6,ΕΜΕΛ20261220052916
+15540011,62T,Platres - Saittas,6,ΕΜΕΛ20261220052916
+15540012,62T,Saittas - Platres,6,ΕΜΕΛ20261220052916
+15550011,62X,Distrato Ag. Dimitriou - Lemythou - Prodromos,6,ΕΜΕΛ20261220052916
+15550012,62X,Prodromos - Lemythou - Distrato Ag. Dimitriou,6,ΕΜΕΛ20261220052916
+15560011,62Y,Saittas - Platania,6,ΕΜΕΛ20261220052916
+15560012,62Y,Platania - Saittas,6,ΕΜΕΛ20261220052916
+15580011,63A,Amiantos - Saittas,6,ΕΜΕΛ20261220052916
+15580012,63A,Saittas - Amiantos,6,ΕΜΕΛ20261220052916
+15590011,64A,Saittas - Platres - Troodos,6,ΕΜΕΛ20261220052916
+15590012,64A,Troodos - Platres - Saittas,6,ΕΜΕΛ20261220052916
+15600011,66A,Dymes - Potamitissa,6,ΕΜΕΛ20261220052916
+15600012,66A,Potamitissa - Dymes,6,ΕΜΕΛ20261220052916
+1560011,56L,Lympia - Alampra Ind. Area - Alampra Bus Station,9,NPT20261220052916
+1560012,56L,Alampra Bus Station - Alampra Ind. Area - Lympia,9,NPT20261220052916
+15610011,70A,Anogyra - Avdimou,6,ΕΜΕΛ20261220052916
+15610012,70A,Avdimou - Anogyra,6,ΕΜΕΛ20261220052916
+15620011,70B,Pissouri - Avdimou,6,ΕΜΕΛ20261220052916
+15620012,70B,Avdimou - Pissouri,6,ΕΜΕΛ20261220052916
+15630011,70E,Alektora - Agios Thomas - Platanistia - Avdimou,6,ΕΜΕΛ20261220052916
+15630012,70E,Avdimou - Platanistia - Agios Thomas - Alektora,6,ΕΜΕΛ20261220052916
+15640011,70H,Pissouri - Cyta - Columbia,6,ΕΜΕΛ20261220052916
+15640012,70H,Columbia - Cyta - Pissouri,6,ΕΜΕΛ20261220052916
+15650011,70K,Avdimou - Petra tou Romiou,6,ΕΜΕΛ20261220052916
+15650012,70K,Petra tou Romiou - Avdimou,6,ΕΜΕΛ20261220052916
+15660011,70M,Avdimou - Pachna Health Centre,6,ΕΜΕΛ20261220052916
+15660012,70M,Pachna Health Centre - Avdimou,6,ΕΜΕΛ20261220052916
+15670011,80A,Profitis Ilias - Sykopetra - Arakapas,6,ΕΜΕΛ20261220052916
+15670012,80A,Arakapas - Sykopetra - Profitis Ilias,6,ΕΜΕΛ20261220052916
+15680011,80B,Akapnou - Eptagoneia,6,ΕΜΕΛ20261220052916
+15680012,80B,Eptagoneia - Akapnou,6,ΕΜΕΛ20261220052916
+15690011,80E,Melini - Eptagoneia,6,ΕΜΕΛ20261220052916
+15690012,80E,Eptagoneia - Melini,6,ΕΜΕΛ20261220052916
+15700011,80H,Prastio - Panagia Glossa - Kellaki,6,ΕΜΕΛ20261220052916
+15700012,80H,Kellaki - Panagia Glossa - Prastio,6,ΕΜΕΛ20261220052916
+15710011,80K,Klonari - Kellaki,6,ΕΜΕΛ20261220052916
+15710012,80K,Kellaki - Klonari,6,ΕΜΕΛ20261220052916
+15720011,90B,Pentakomo - Moni,6,ΕΜΕΛ20261220052916
+15720012,90B,Moni - Pentakomo,6,ΕΜΕΛ20261220052916
+15740011,62AA,Prodromos - Lemythou - Palaiomylos - Foini - Kato Platr,6,ΕΜΕΛ20261220052916
+15740012,62AA,Kato Platres - Foini - Palaiomylos - Lemythou - Prodrom,6,ΕΜΕΛ20261220052916
+15750011,80M,Dierona - Arakapas,6,ΕΜΕΛ20261220052916
+15750012,80M,Arakapas - Dierona,6,ΕΜΕΛ20261220052916
+15760011,5B,General Hospital - Pylones - Agios Ioannis - Leontiou E,6,ΕΜΕΛ20261220052916
+15760012,5B,Leontiou EMEL Station - Agios Ioannis - Pylones - Gener,6,ΕΜΕΛ20261220052916
+15760021,5B,General Hospital - Pylones - Elaion Park - Agios Ioanni,6,ΕΜΕΛ20261220052916
+15760022,5B,Leontiou EMEL Station - Agios Ioannis - Pylones - Elaio,6,ΕΜΕΛ20261220052916
+15770011,60T,Pelendri Circle Line,6,ΕΜΕΛ20261220052916
+15780021,23A,Ypsonas Municipality Circular Green,6,ΕΜΕΛ20261220052916
+15790011,16A,Episkopi - Episkopiana Hotel - Leontiou EMEL Station,6,ΕΜΕΛ20261220052916
+15790012,16A,Leontiou EMEL Station - Episkopiana Hotel - Episkopi,6,ΕΜΕΛ20261220052916
+15800011,70N,Pissouri - Pissouri Police Station,6,ΕΜΕΛ20261220052916
+15800012,70N,Pissouri Police Station - Pissouri,6,ΕΜΕΛ20261220052916
+15810011,100,Tsireio Stadium - Spyros Kyprianou Athletic Centre,6,ΕΜΕΛ20261220052916
+15810012,100,Spyros Kyprianou Athletic Centre - Tsireio Stadium,6,ΕΜΕΛ20261220052916
+15820011,32K,Tsireio Stadium - Town Centre,6,ΕΜΕΛ20261220052916
+15830011,28,MyMall - Agios Sylas Industrial Area,6,ΕΜΕΛ20261220052916
+15830012,28,Agios Sylas Industrial Area - MyMall,6,ΕΜΕΛ20261220052916
+15840011,8,Agios Athanasios Industrial Area - Agios Sylas Industri,6,ΕΜΕΛ20261220052916
+15840012,8,Agios Sylas Industrial Area - Agios Athanasios Industri,6,ΕΜΕΛ20261220052916
+160011,16,Makario Stadium Bus Station - NICOSIA MALL,9,NPT20261220052916
+160012,16,Nicosia Mall - Makario Stadium,9,NPT20261220052916
+160021,16,Makario Stadium Bus Station - NICOSIA MALL - Makario St,9,NPT20261220052916
+1680011,68B,Michalaki Karaoli - Kythreas - Andrea Zitti - Grigori A,9,NPT20261220052916
+1680012,68B,Andrea Zitti - Grigori Afxentiou Avenue - Michalaki Kar,9,NPT20261220052916
+170021,17,Anthoupoli - Archangel Michael (via UNDERPASS) - Makari,9,NPT20261220052916
+170022,17,Makario Stadium Bus Station - Ave. Eleftherias - Dimokr,9,NPT20261220052916
+170031,17,Ave. Eleftherias - Dimokratias - Makario Stadium Bus St,9,NPT20261220052916
+170041,17,Anthoupoli - Archangel Michael (via UNDERPASS) - Makari,9,NPT20261220052916
+170042,17,Makario Stadium Bus Station - Ave. Eleftherias - Dimokr,9,NPT20261220052916
+190011,19,Strovolos Station - Prodromou - Solomou Square,9,NPT20261220052916
+190012,19,Solomou Square - Prodromou - Strovolos Station,9,NPT20261220052916
+20000011,430,Larnaca Station - Airport - Dromoloxia - Kiti - Pervoli,10,LPT20261220052916
+20000012,430,Pervolia - Kiti - Dromoloxia - Airport - Larnaca statio,10,LPT20261220052916
+20000032,430,Pervolia - Kiti - Dromoloxia - Airport - Larnaca statio,10,LPT20261220052916
+20010011,417,Larnaca Station - Aradippou,10,LPT20261220052916
+20010012,417,Aradippou - Larnaca Station,10,LPT20261220052916
+20010021,417,Larnaca Station - Industrial Area - Aradippou,10,LPT20261220052916
+20010022,417,Aradippou - Industrial Area - Larnaca Station,10,LPT20261220052916
+20030011,431,Larnaca Station-Airport -  Meneou - Dromolaxia,10,LPT20261220052916
+20030012,431,Dromolaxia - Meneou - Airport - Larnaca St.,10,LPT20261220052916
+20040011,418,Larnaca Station - Lividia - Kellia - Troulloi,10,LPT20261220052916
+20040012,418,Troulloi - Kellia - Livadia - Larnaca Station,10,LPT20261220052916
+20050011,419,Larnaca Station - Oroklini,10,LPT20261220052916
+20050012,419,Oroklini - Larnaca Station,10,LPT20261220052916
+20060011,432,Larnaca Station - Airport - Dromoloxia - Kiti - Tersefa,10,LPT20261220052916
+20060012,432,Tersefanou - Kiti - Dromolaxia - Airport - Larnaca Stat,10,LPT20261220052916
+20070011,420,Larnaca Station - Kamares - Kalo Chorio,10,LPT20261220052916
+20070012,420,Kalo Chorio - Kamares - Larnaca Station,10,LPT20261220052916
+20070021,420,Larnaca Station - Kamares - Kalo Chorio,10,LPT20261220052916
+20070022,420,Kalo Chorio - Kamares - (Lyceem) - Larnaca Station,10,LPT20261220052916
+20070042,420,Kalo Chorio - Kamares - (Lyceem) - Larnaca Station,10,LPT20261220052916
+20080021,421,Larnaca Station - Kamares - Free Trade Zone - Larnaca S,10,LPT20261220052916
+20090011,422,Larnaca St. -New Hospital - Vergina ,10,LPT20261220052916
+20090012,422,Kamares 2 -Zinonas -Vergina -New Hospital - Larnaca St.,10,LPT20261220052916
+20090022,422,Kamares 2 -Zinonas-Vergina-New Hospital - Larnaca St.,10,LPT20261220052916
+20090032,422,Kamares 2 -Zinonas-Vergina-New Hospital - Larnaca St.,10,LPT20261220052916
+20100021,418L,Larnaca Station - Chrysopolitissa - Ag. Anargyroi-Livad,10,LPT20261220052916
+20110011,423,Larnaca Station- Faneromeni - Drosia Area -Mall,10,LPT20261220052916
+20110012,423,New Hospital - Drosia Area - Faneromeni - Larnaca Stati,10,LPT20261220052916
+20120021,424,Larnaca Station - Mon. Ypax. Ethn. Frouras Ave. - Epida,10,LPT20261220052916
+20120022,424,Pyla - CTO - Larnaca Station,10,LPT20261220052916
+20120032,424,Pyla - CTO - Larnaca Station,10,LPT20261220052916
+20120041,424,Larnaca St  - Pyla,10,LPT20261220052916
+20120042,424,Pyla - Larnaca St,10,LPT20261220052916
+20150011,425,Dekeleia - C.T.O. - Larnaca Station - Foinikoudes- Make,10,LPT20261220052916
+20150012,425,Airport - Makenzy - Old Hospital - C.T.O. - Dekeleia,10,LPT20261220052916
+20150021,425,Larnaca Station - Foinikoudes - Makenzy - Airport,10,LPT20261220052916
+20150022,425,Airport - Makenzy - Old Hospital - C.T.O. - Larnaca Sta,10,LPT20261220052916
+20150031,425,Dekeleia - C.T.O. - Larnaca Station,10,LPT20261220052916
+20150032,425,Airport - Makenzy - Old Hospital - C.T.O. - Dekeleia (C,10,LPT20261220052916
+20160011,426,Larnaca Station - Kalogera - E.A.C. - New Hospital - Ko,10,LPT20261220052916
+20160012,426,Aradippou - Tsiakkilero - Kokkines - New Hospital - E.A,10,LPT20261220052916
+20170011,427,Larnaca St. - Harbour - Fire Station - Old Hospital - F,10,LPT20261220052916
+20180011,428,Larnaca St. - Tsiakkilero- Aradippou - Pascal Area,10,LPT20261220052916
+20180012,428,Pascal School - Aradippou -Tsiakkilero - Larnaca St. ,10,LPT20261220052916
+20190011,429,Larnaca Station - Airport - Faros,10,LPT20261220052916
+20190012,429,Faros - Meneou - Airport - Larnaca Station,10,LPT20261220052916
+20190022,429,Faros - Meneou - Tekke -  Airport - Larnaca Station,10,LPT20261220052916
+20210011,442,Nightly Larnaca Station - Livadia - Kellia - Troulloi,10,LPT20261220052916
+20210012,442,Nightly Troulloi - Kellia - Livadia - Larnaca station,10,LPT20261220052916
+20220011,443,Nightly Larnaca St. -Harbour - Fire St. - Old Hospital ,10,LPT20261220052916
+20230011,444,Nightly Larnaca St. - Mitropoli - Trifilia - Tsiakkiler,10,LPT20261220052916
+20230012,444,Nightly Aradippou - Vergina - G.S.Z. Stadium - Tsiakkil,10,LPT20261220052916
+20240011,445,Nightly Oroklini - Pyla - Κ.Ο.Τ - Foinikoudes - Makenzy,10,LPT20261220052916
+20240012,445,Nightly Larnaca Station - Makenzy - Foinikoudes - Κ.Ο.Τ,10,LPT20261220052916
+20250011,446,Nightly Larnaca Station - Makenzy - Dromoloxia - Tersef,10,LPT20261220052916
+20250012,446,Nightly Pervolia - Kiti - Tersefanou - Dromoloxia - Air,10,LPT20261220052916
+20260011,401,Mari - Vasiliko - Zygi - Kalavasos - Tochni - Choirokoi,10,LPT20261220052916
+20260012,401,Kofinou Station - Choirokoitia - Tochni - Kalavasos - Z,10,LPT20261220052916
+20270011,402,Maroni - Psematismenos - Choirokoitia - Kofinou - Kofin,10,LPT20261220052916
+20270012,402,Kofinou Station-  Kofinou - Choirokoitia- Psematismenos,10,LPT20261220052916
+20280011,403,Odou - Melini - Ora - Lagia - Choirokoitia - Kofinou St,10,LPT20261220052916
+20280012,403,Kofinou Station - Choirokoitia - Lagia - Ora - Melini -,10,LPT20261220052916
+20290011,404,Agioi Vavatsinias - Lagia - Vavla - Kato Drys - Skarino,10,LPT20261220052916
+20290012,404,Kofinou Station - Skarinou - Kato Drys - Vavla - Lagia ,10,LPT20261220052916
+20300011,405,Vavatsinia - Pano Lefkara - Kato Lefkara - Skarinou - K,10,LPT20261220052916
+20300012,405,Kofinou Station - Skarinou - Kato Lefkara - Pano Lefkar,10,LPT20261220052916
+20300021,405,Vavatsinia - Pano Lefkara - Kato Lefkara - Skarinou - K,10,LPT20261220052916
+20300022,405,Alampra Station - Kofinou Station - Kato Lefkara - Pano,10,LPT20261220052916
+20320011,406,Tourist Area Pentaschinos - Agios Theodoros - Kofinou S,10,LPT20261220052916
+20320012,406,Kofinou St. - Agios Theodoros - Tourist Area Pentaschin,10,LPT20261220052916
+20330011,407,Larnaca St. - Airport - Meneou - Kiti - Mazotos - Touri,10,LPT20261220052916
+20330012,407,Zygi -Tourist Area Pentaschinos - Mazotos - Kiti - Mene,10,LPT20261220052916
+20340011,408,Larnaca Station - Alethriko - Anglisides - Kofinou Stat,10,LPT20261220052916
+20340012,408,Kofinou Station - Anglisides - Alethriko - Larnaca Stat,10,LPT20261220052916
+20350011,408B,Kofinou Station - Anglisides - Vergina- Rizoelia,10,LPT20261220052916
+20350012,408B,Rizoelia - Vergina- Anglisides -Menogeia-Kofinou Statio,10,LPT20261220052916
+20360011,409,Larnaca St. - Lympia - Dali - Pera Chorio - Alampra St.,10,LPT20261220052916
+20360012,409,Alampra Station Pera Chorio - Dali - Lympia - Larnaca S,10,LPT20261220052916
+20360021,409,Larnaca Station-Vergina School -Lympia-Dali-Pera Chorio,10,LPT20261220052916
+20360022,409,Alampra Station-Pera Chorio-Dali-Lympia-Kosi-Vergina Sc,10,LPT20261220052916
+20360031,409,Larnaca St. - Lympia - Dali - Pera Chorio - Alampra St.,10,LPT20261220052916
+20360032,409,Alampra Station Pera Chorio - Dali - Lympia - Larnaca S,10,LPT20261220052916
+20370011,410,Larnaca Station - Kalo Chorio - Agia Anna - Psevdas - P,10,LPT20261220052916
+20370012,410,Delikipos - Kornos - Pyrga - Psevdas - Agia Anna - Kalo,10,LPT20261220052916
+20370021,410,Larnaca Station - Vergina Lyceum- Kalo Chorio- Delikipo,10,LPT20261220052916
+20370022,410,Delikipos-Kornos-Kalo Chorio-Vergina Lyceum- Larnaca St,10,LPT20261220052916
+20370032,410,Delikipos-Kornos-Kalo Chorio-Vergina Lyceum- Larnaca St,10,LPT20261220052916
+20380011,412,Larnaca Station - Alethriko - Anglisides - Anafotia - A,10,LPT20261220052916
+20380012,412,Alaminοs - Anafotia - Anglisides - Alethriko - Larnaca ,10,LPT20261220052916
+20380021,412,Larnaca Station - Kofinou Station,10,LPT20261220052916
+20380022,412,Kofinou Station - Larnaca Station,10,LPT20261220052916
+20380031,412,Larnaca Station - Alethriko - Anglisides - Anafotia - A,10,LPT20261220052916
+20380032,412,Alaminos - Anafotia - Anglisides - Alethriko - Larnaca ,10,LPT20261220052916
+20380041,412,Larnaca Station - Kofinou Station,10,LPT20261220052916
+20380042,412,Kofinou Station - Larnaca Station,10,LPT20261220052916
+20380051,412,Larnaca Station - Kofinou Station,10,LPT20261220052916
+20380052,412,Kofinou Station - Larnaca Station,10,LPT20261220052916
+20390011,413,Kivisili - Alethriko - Klavdia - Larnaca Station,10,LPT20261220052916
+20390012,413,Larnaca Station - Klavdia - Alethriko - Kivisili,10,LPT20261220052916
+20390021,413,Kivisili - Alethriko - Klavdia - Vergina SC - Larnaca S,10,LPT20261220052916
+20390022,413,Larnaca Station - Vergina SC  - Klavdia - Alethriko - K,10,LPT20261220052916
+20390031,413,Kofinou Station - Larnaca Station,10,LPT20261220052916
+20390032,413,Larnaca Station - Kofinou Station,10,LPT20261220052916
+20390051,413,Kofinou Station - Larnaca Station,10,LPT20261220052916
+20390052,413,Larnaca Station - Kofinou Station,10,LPT20261220052916
+20400021,414,Larnaca Station - Alethriko-Aplanta-Anglisides-Menogeia,10,LPT20261220052916
+20400022,414,Kofinou Station - Politiko A - Menogia - Anglisides- Ap,10,LPT20261220052916
+20410011,415,Athienou - Avdellero - Aradippou - Larnaca Station,10,LPT20261220052916
+20410012,415,Larnaca Station - Aradippou - Avdellero - Athienou,10,LPT20261220052916
+20410021,415,Athienou-Avdellero-Aradippou-Vergina School-Larnaca Sta,10,LPT20261220052916
+20410022,415,Larnaca Station-Vergina School-Aradippou-Avdellero-Athi,10,LPT20261220052916
+20410031,415,Athienou - Avdellero - Aradippou - Larnaca Station,10,LPT20261220052916
+20410032,415,Larnaca Station - Aradippou - Avdellero - Athienou,10,LPT20261220052916
+20420011,448,Nightly Kofinou Station - Larnaca Station (Connection W,10,LPT20261220052916
+20420012,448,Nightly Larnaca Station - Kofinou Station (Connection W,10,LPT20261220052916
+20430011,449,Nightly Vavatsinia - Pano Lefkara - Kato Lefkara - Kato,10,LPT20261220052916
+20430012,449,Nightly Kofinou Station - Skarinou - Kato Drys - Kato L,10,LPT20261220052916
+20440011,450,Nightly Kalavasos - Tochni - Psematismenos - Maroni - A,10,LPT20261220052916
+20440012,450,Nightly Kofinou Station - Kofinou - Agios Theodoros - M,10,LPT20261220052916
+20450011,451,Nightly Odou - Melini - Agioi Vavatsinias - Ora - Lagia,10,LPT20261220052916
+20450012,451,Nightly Kofinou Station - Choirokoitia - Vavla - Lagia ,10,LPT20261220052916
+20460011,452,Nightly Alaminos - Anafotia - Aplanta - Kivisili - Alet,10,LPT20261220052916
+20460012,452,Nightly Larnaca Station - Klavdia - Alethriko - Kivisil,10,LPT20261220052916
+20470011,454,Nightly Athienou - Avdellero - Aradippou - Larnaca Stat,10,LPT20261220052916
+20470012,454,Nightly Larnaca Station - Aradippou - Avdellero -Athien,10,LPT20261220052916
+20480011,455,Nightly Kornos - Pyrga - Mosfiloti - Psevdas - Agia Ann,10,LPT20261220052916
+20480012,455,Nightly Larnaca Station - Kalo Chorio - Agia Anna - Pse,10,LPT20261220052916
+20490011,456,Nightly Vasiliko - Mari - Zygi - Tourist Area Pentaschi,10,LPT20261220052916
+20490012,456,Nightly Larnaka Station - Airport - Meneou - Kiti - Maz,10,LPT20261220052916
+20500011,440,Larnaca St. - Mackenzie - Mall - Larnaca St.,10,LPT20261220052916
+20510011,A1,Alampra Station - Airport ,10,LPT20261220052916
+20510012,A1,Larnaca Airport - Alampra Station,10,LPT20261220052916
+20520081,X424,Larnaca Station - Larnaca Station,10,LPT20261220052916
+220021,22,Strovolos Station - P.Lakatamia - Strovolos Station,9,NPT20261220052916
+230031,23,Strovolos - Salaminos/Tseri - Strovolos,9,NPT20261220052916
+240011,24,Ouranou - Konstantinoupoleos - Strovolos Station,9,NPT20261220052916
+240012,24,Strovolou Station - Konstantinoupoleos - Ouranou,9,NPT20261220052916
+250011,25,Strovolos Station - Gen. Hospital Bus Station,9,NPT20261220052916
+250012,25,Gen. Hospital Bus Station - Strovolos Station,9,NPT20261220052916
+250022,25,Gen. Hospital Bus Station - Strovolos Station,9,NPT20261220052916
+260011,26,Gen. Hospital - Solomos Square,9,NPT20261220052916
+260012,26,Solomos Square -  Gen. Hospital,9,NPT20261220052916
+270011,27,Strovolos Station - Gen. Hospital Bus Station,9,NPT20261220052916
+270012,27,Gen. Hospital Bus Station - Strovolos Station,9,NPT20261220052916
+280011,28,CYTA Headquarters - Tzon Kenendy - Solomou Square,9,NPT20261220052916
+280012,28,Solomou Square - Tzon Kenendy - CYTA Headquarters,9,NPT20261220052916
+290021,29,Gen. Hospital - Cyprus Pedagogigcal Instittue - Morning,9,NPT20261220052916
+290022,29,Morningside school - Cyprus Pedagogical  Institute - Ge,9,NPT20261220052916
+30000011,601,Karavella Station - Geroskipou - Timi - Anarita - Mandr,2,ΟΣΥΠΑ20261220052916
+30000012,601,Mandria - Anarita - Timi - Geroskipou - Karavella Stati,2,ΟΣΥΠΑ20261220052916
+30000021,601,Karavella Station - TEPAK - Technical School - Geroskip,2,ΟΣΥΠΑ20261220052916
+30000022,601,Mandria - Anarita - Timi - Geroskipou -Technical School,2,ΟΣΥΠΑ20261220052916
+30010011,602,Karavella Station - Hospital - Tech. School - Museum - ,2,ΟΣΥΠΑ20261220052916
+30020011,603,Karavella Station - Government offices - Universal Area,2,ΟΣΥΠΑ20261220052916
+30020012,603,Tombs of the Kings Station - Agapinoros - Universal Are,2,ΟΣΥΠΑ20261220052916
+30030011,603B,Tombs of the Kings Station - Agapinoros - Universal Are,2,ΟΣΥΠΑ20261220052916
+30030012,603B,Al. Papagou (Alfamega) - Universal Area - Agapinoros - ,2,ΟΣΥΠΑ20261220052916
+30040011,604,Karavella Station - Chloraka - Emba - Tala - Agios Neof,2,ΟΣΥΠΑ20261220052916
+30040012,604,Agios Neofytos Monastery - Tala - Emba - Chloraka - Kar,2,ΟΣΥΠΑ20261220052916
+30050011,606,Geroskipou (Pafiako) - Geroskipou Beach - Posidonos - N,2,ΟΣΥΠΑ20261220052916
+30050012,606,Harbour Station - Kings Av. Mall - Neapolis - Posidonos,2,ΟΣΥΠΑ20261220052916
+30050021,606,Geroskipou (Pafiako) - Posidonos - Kings Av. Mall - Har,2,ΟΣΥΠΑ20261220052916
+30050022,606,Harbour Station - Kings Av. Mall - Posidonos - Geroskip,2,ΟΣΥΠΑ20261220052916
+30060011,607,Karavella Station - Chloraka - Lemba - Κissonerga - Peg,2,ΟΣΥΠΑ20261220052916
+30060012,607,Pegia - Κissonerga - Lemba - Chloraka - Κaravella Stati,2,ΟΣΥΠΑ20261220052916
+30070011,608,Karavella Station - Immigration - Citizen Service Cente,2,ΟΣΥΠΑ20261220052916
+30070012,608,Anavargos - General Hospital - Citizen Service Center -,2,ΟΣΥΠΑ20261220052916
+30080011,609,Karavella Station - Konia - Marathounta - Armou - Episk,2,ΟΣΥΠΑ20261220052916
+30080012,609,Episkopi - Armou - Marathounta - Konia - Karavella Stat,2,ΟΣΥΠΑ20261220052916
+30090011,610,Harbour Station - Ap. Pavlou - Agapinoros - Municipal M,2,ΟΣΥΠΑ20261220052916
+30090012,610,Municipal Market - Agapinoros - Ap. Pavlou - Harbour St,2,ΟΣΥΠΑ20261220052916
+30090021,610,Harbour Station - Ap. Pavlou - Tombs of the Kings Stati,2,ΟΣΥΠΑ20261220052916
+30100011,611,Tombs of the Kings Station - Harbour Station - Posidono,2,ΟΣΥΠΑ20261220052916
+30100012,611,Geroskipou Beach (Waterpark) - Posidonos - Harbour Stat,2,ΟΣΥΠΑ20261220052916
+30100021,611,Tombs of the Kings Station - Harbour Station - Posidono,2,ΟΣΥΠΑ20261220052916
+30100022,611,Geroskipou Beach - Posidonos - Harbour Station - Tombs ,2,ΟΣΥΠΑ20261220052916
+30110011,612,Tombs of the Kings Station - Posidonos - Giannaki Talio,2,ΟΣΥΠΑ20261220052916
+30110012,612,Pafos Airport - Timi - Geroskipou - Giannaki Talioti Ly,2,ΟΣΥΠΑ20261220052916
+30120011,613,Karavella Station - Geroskipou - Achelia - Timi - Pafos,2,ΟΣΥΠΑ20261220052916
+30120012,613,Pafos Airport - Timi - Achelia - Geroskipou - Karavella,2,ΟΣΥΠΑ20261220052916
+30130011,614,Karavella Station - Tremithousa - Mesogi - Mesa Xorio -,2,ΟΣΥΠΑ20261220052916
+30130012,614,Koili - Tsada - Mesa Xorio - Mesogi - Tremithousa - Kar,2,ΟΣΥΠΑ20261220052916
+30140011,615,Tombs of the Kings Station - Potima - Coral Bay,2,ΟΣΥΠΑ20261220052916
+30140012,615,Coral Bay - Potima - Tombs of the Kings Station,2,ΟΣΥΠΑ20261220052916
+30150011,616,Coral Bay - Pegia - Agios Georgios Pegias,2,ΟΣΥΠΑ20261220052916
+30150012,616,Agios Georgios Pegias - Pegia - Coral Bay,2,ΟΣΥΠΑ20261220052916
+30160011,618,Karavella Station - Kennedy Square - Tombs of the Kings,2,ΟΣΥΠΑ20261220052916
+30160012,618,Tombs of the Kings Station - Kennedy Square - Karavella,2,ΟΣΥΠΑ20261220052916
+30170011,622,Polis Chrysochous - Prodromi - Latchi - Baths of Aphrod,2,ΟΣΥΠΑ20261220052916
+30170012,622,Baths of Aphrodite - Latchi - Prodromi - Polis Chrysoch,2,ΟΣΥΠΑ20261220052916
+30180011,623,Polis Chrysochous - Prodromi - Neo Chorio,2,ΟΣΥΠΑ20261220052916
+30180012,623,Neo Chorio - Prodromi - Polis Chrysochous,2,ΟΣΥΠΑ20261220052916
+30190011,624,Polis Chrysochous - Pelathousa,2,ΟΣΥΠΑ20261220052916
+30190012,624,Pelathousa - Polis Chrysochous,2,ΟΣΥΠΑ20261220052916
+30200011,625,Polis Chrysochous - Makounta - Kinousa,2,ΟΣΥΠΑ20261220052916
+30200012,625,Kinousa - Makounta - Polis Chrysochous,2,ΟΣΥΠΑ20261220052916
+30210011,630,Karavella Station - Geroskipou - Timi - Kouklia - Petra,2,ΟΣΥΠΑ20261220052916
+30210012,630,Pissouri - Petra tou Romiou - Kouklia - Timi - Geroskip,2,ΟΣΥΠΑ20261220052916
+30220011,631,Harbour Station - Posidonos - Geroskipou - Kouklia - Pe,2,ΟΣΥΠΑ20261220052916
+30220012,631,Petra tou Romiou - Kouklia - Geroskipou - Posidonos - H,2,ΟΣΥΠΑ20261220052916
+30220021,631,Harbour Station - Posidonos - Geroskipou - Kouklia - Pe,2,ΟΣΥΠΑ20261220052916
+30220022,631,Aphrodite Hills - Kouklia - Geroskipou - Posidonos - Ha,2,ΟΣΥΠΑ20261220052916
+30220031,631,Tombs of the Kings Station - Harbour Station - Posidono,2,ΟΣΥΠΑ20261220052916
+30230011,632,Paphos - Geroskipou - Kouklia - Archimandrita,2,ΟΣΥΠΑ20261220052916
+30230012,632,Archimandrita - Kouklia - Geroskipou - Paphos,2,ΟΣΥΠΑ20261220052916
+30230021,632,Karavella St. - Tombs of the Kings St. - Geroskipou - A,2,ΟΣΥΠΑ20261220052916
+30240011,633,Karavella Station - Nikoklia - Fasoula - Mamonia - Pras,2,ΟΣΥΠΑ20261220052916
+30240012,633,Agios Nikolaos - Filousa - Pretori - Kedares - Prastio ,2,ΟΣΥΠΑ20261220052916
+30240021,633,Karavella Station - Nikoklia - Fasoula - Mamonia - Pras,2,ΟΣΥΠΑ20261220052916
+30240022,633,Agios Nikolaos - Filousa - Arminou - Pretori - Kedares ,2,ΟΣΥΠΑ20261220052916
+30250011,634,Karavella Station - Choletria - Stavrokonnou - Kelokeda,2,ΟΣΥΠΑ20261220052916
+30250012,634,Arminou - Mesana - Salamiou - Kelokedara - Stavrokonnou,2,ΟΣΥΠΑ20261220052916
+30250021,634,Karavella Station - Technical School - Choletria - Stav,2,ΟΣΥΠΑ20261220052916
+30250022,634,Arminou - Mesana - Salamiou - Kelokedara - Stavrokonnou,2,ΟΣΥΠΑ20261220052916
+30260011,635,Agios Ioannis - Trachipedoula - Stavrokonnou,2,ΟΣΥΠΑ20261220052916
+30260012,635,Stavrokonnou - Trachipedoula - Agios Ioannis,2,ΟΣΥΠΑ20261220052916
+30270011,636,Karavella St. - Ag. Varvara - Nata - Amargeti - Ag. Mar,2,ΟΣΥΠΑ20261220052916
+30270012,636,Agios Fotios - Statos - Kilinia - Galataria - Pentalia ,2,ΟΣΥΠΑ20261220052916
+30270021,636,Karavella St. - Ag. Varvara - Nata - Amargeti - Nea Pen,2,ΟΣΥΠΑ20261220052916
+30270022,636,Agios Fotios - Statos - Kilinia - Galataria - Pentalia ,2,ΟΣΥΠΑ20261220052916
+30270031,636,Karavella St. - Technical School - Ag. Varvara - Nata -,2,ΟΣΥΠΑ20261220052916
+30270032,636,Agios Fotios - Statos - Nea Pentalia - Nata - Ag. Varva,2,ΟΣΥΠΑ20261220052916
+30270042,636,Agios Fotios - Statos - Koilineia - Galataria - Pentali,2,ΟΣΥΠΑ20261220052916
+30280011,637,Karavella Station - Tsada - Polemi - Psathi - Ag. Dimit,2,ΟΣΥΠΑ20261220052916
+30280012,637,Panagia - Asprogia - Kannaviou - Ag. Dimitrianos - Psat,2,ΟΣΥΠΑ20261220052916
+30280021,637,Karavella Station - Tsada - Polemi - Psathi - Ag. Dimit,2,ΟΣΥΠΑ20261220052916
+30280022,637,Panagia - Asprogia - Kannaviou - Ag. Dimitrianos - Psat,2,ΟΣΥΠΑ20261220052916
+30280032,637,Panagia - Asprogia (village) - Kannaviou - Ag. Dimitria,2,ΟΣΥΠΑ20261220052916
+30290011,638,Ag. Dimitrianos - Milia - Drinia - Drimou - Simou - Las,2,ΟΣΥΠΑ20261220052916
+30300011,639,Karavella Station - Tsada - Kallepia - Letimpou - Lemon,2,ΟΣΥΠΑ20261220052916
+30300012,639,Choulou - Lemona - Letimpou - Kallepia - Tsada (Main Ro,2,ΟΣΥΠΑ20261220052916
+30310011,640,Polis Chrysochous - Steni - Peristerona - Filousa - Lys,2,ΟΣΥΠΑ20261220052916
+30310012,640,Lysos - Filousa - Peristerona - Steni - Polis Chrysocho,2,ΟΣΥΠΑ20261220052916
+30320011,641,Polis Chrysochous - Terra - Kritou Terra - Inia - Drous,2,ΟΣΥΠΑ20261220052916
+30320012,641,Paphos - Theletra - Kathikas - Arodes - Droushia - Inia,2,ΟΣΥΠΑ20261220052916
+30330011,643A,Pachyammos - Pomos - Nea Dimmata - Ag. Marina - Argaka ,2,ΟΣΥΠΑ20261220052916
+30330012,643A,Polis Chrysochous - Argaka - Ag. Marina - Nea Dimmata -,2,ΟΣΥΠΑ20261220052916
+30340011,643B,Pachyammos - Pomos - Nea Dimmata - Ag. Marina - Pano Gi,2,ΟΣΥΠΑ20261220052916
+30340012,643B,Polis Chrysochous - Pano Argaka - Argaka - Pano Gialia ,2,ΟΣΥΠΑ20261220052916
+30350011,645,Polis Chrysochous - Chrysochou - Goudi - Choli - Skoull,2,ΟΣΥΠΑ20261220052916
+30350012,645,Karavella Station - Tsada - Stroumbi - Giolou - Skoulli,2,ΟΣΥΠΑ20261220052916
+30350021,645,Polis Chrysochous - Chrysochou - Goudi - Choli - Skoull,2,ΟΣΥΠΑ20261220052916
+30350022,645,Karavella St.- Government Offices - Tsada - Stroumbi - ,2,ΟΣΥΠΑ20261220052916
+30350031,645,Polis Chrysochous - Polis Schools - Chrysochou - Goudi,2,ΟΣΥΠΑ20261220052916
+30350032,645,Karavella Station - Tsada - Stroumbi - Giolou - Skoulli,2,ΟΣΥΠΑ20261220052916
+30360011,646,Polis Chrysochous - Chrysochou - Goudi - Skoulli - Chol,2,ΟΣΥΠΑ20261220052916
+30360012,646,Giolou - Miliou - Akourdalia - Choli - Skoulli - Goudi ,2,ΟΣΥΠΑ20261220052916
+30370011,647,Polis Chrysochous - Prodromi - Androlykou,2,ΟΣΥΠΑ20261220052916
+30370012,647,Androlykou - Prodromi - Polis Chrysochous,2,ΟΣΥΠΑ20261220052916
+30380011,648,Coral Bay - Pegia - Kathikas - Arodes - Inia - Droushia,2,ΟΣΥΠΑ20261220052916
+30380012,648,Polis Chrysochous - Droushia - Inia - Arodes - Kathikas,2,ΟΣΥΠΑ20261220052916
+30390011,649,Polis Chrysochous - Chrysochou - Skoulli - Giolou - Str,2,ΟΣΥΠΑ20261220052916
+30390012,649,Pafos Airport - Timi - Geroskipou - L. Mesogis - Tsada ,2,ΟΣΥΠΑ20261220052916
+30400011,621,Polis Chrysochous - Polis Hospital,2,ΟΣΥΠΑ20261220052916
+30400012,621,Polis Hospital - Polis Chrysochous,2,ΟΣΥΠΑ20261220052916
+30410011,607B,Karavella Station - Chloraka - Lemba - Κissonerga - Peg,2,ΟΣΥΠΑ20261220052916
+30410012,607B,Pegeia (Akoursos) - Κissonerga - Lemba - Chloraka - Kar,2,ΟΣΥΠΑ20261220052916
+30420011,616B,Coral Bay - Sea Caves - Agios Georgios Pegias,2,ΟΣΥΠΑ20261220052916
+30420012,616B,Agios Georgios Pegias - Sea Caves - Coral Bay,2,ΟΣΥΠΑ20261220052916
+310031,31,Solomou Square - Kantaras/Kaimakli - Solomou Square,9,NPT20261220052916
+320011,32,SOPAZ - John Kennedy Avenue - Stasinou Avenue - Solomos,9,NPT20261220052916
+320012,32,Solomou square - Stasinou Avenue - John Kenedy Avenue -,9,NPT20261220052916
+330011,33,University of Cyprus / Aglantzia - Solomou Square,9,NPT20261220052916
+330012,33,Dionysios Solomos Square A - University of Cyprus - Nor,9,NPT20261220052916
+360011,36,Geriou - Gen. Hospital Bus Station,9,NPT20261220052916
+360012,36,Gen. Hospital Bus Station - Geriou,9,NPT20261220052916
+360021,36,Geriou - Agios Eleftherios - Gen. Hospital Bus Station,9,NPT20261220052916
+360022,36,Gen. Hospital Bus Station - Agios Eleftherios - Geriou,9,NPT20261220052916
+380021,38,Geri Industrial Area - Gen. Hospital - University of Cy,9,NPT20261220052916
+380022,38,University of Cyprus - Gen. Hospital - Geri Industrial ,9,NPT20261220052916
+380031,38,Dali Industrial Area - Geri Industrial Area - Gen. Hosp,9,NPT20261220052916
+380032,38,University of Cyprus - Gen. Hospital - Geri Industrial ,9,NPT20261220052916
+390011,39,Geri - Univ. of Cyprus,9,NPT20261220052916
+390012,39,Univ. of Cyprus - Geri,9,NPT20261220052916
+40000011,101,Ag. Theklas - Waterpark - New Famagusta Central Bus Sta,4,ΟΣΕΑ20261220052916
+4000011,400,Astromeritis - Peristerona - Akaki - Kokkinotrimithia -,9,NPT20261220052916
+4000012,400,Dionysios Solomos Square - Troodous - Pavlou Liasidi,9,NPT20261220052916
+4000021,400,Astromeritis - Makario Stadium Bus Station,9,NPT20261220052916
+4000022,400,Makario Stadium Bus Station - Troodous - Pavlou Liasidi,9,NPT20261220052916
+40010011,102,Paralimni - Pernera - Protaras - Konnos - Cape Greco - ,4,ΟΣΕΑ20261220052916
+40020011,201,Evagora Pallikaridi - Kassandrou - Evagora Pallikaridi ,4,ΟΣΕΑ20261220052916
+40030011,301,Par. Sq. Station-1 Apriliou (N)-G. Papad/lou-Kappari Av,4,ΟΣΕΑ20261220052916
+40040011,501,Deryneia (Green Line) - Frenaros - Liopetri - Waterpark,4,ΟΣΕΑ20261220052916
+40050011,502,Deryneia (Green Line) - Gen. Hospital - Paralimni - Ag.,4,ΟΣΕΑ20261220052916
+40060011,701,Ormideia - Xylofagou - Liopetri - Sotira - Deryneia - F,4,ΟΣΕΑ20261220052916
+40060012,701,Paralimni - Famagusta Gen. Hospital - Deryneia - Sotira,4,ΟΣΕΑ20261220052916
+40070011,702,Xylotympou - Dasaki Achnas - Avgorou - Frenaros - Deryn,4,ΟΣΕΑ20261220052916
+40070012,702,Paralimni - Famagusta General Hospital - Deryneia - Fre,4,ΟΣΕΑ20261220052916
+40080011,703,E.A.C. Dhekelia - Ormideia - Xylofagou - Liopetri - Sot,4,ΟΣΕΑ20261220052916
+40080012,703,Konnos - Protaras - Paralimni - Sotira - Liopetri - Xyl,4,ΟΣΕΑ20261220052916
+40090011,704,E.A.C. Dhekelia - Xylotympou - Ormideia - Xylofagou - A,4,ΟΣΕΑ20261220052916
+40090012,704,Agia Napa - Xylofagou - Ormideia - Xylotympou - E.A.C. ,4,ΟΣΕΑ20261220052916
+40100011,705,Dasaki Achnas - Avgorou - Liopetri - Agia Napa,4,ΟΣΕΑ20261220052916
+40100012,705,Agia Napa - Liopetri - Avgorou - Dasaki Achnas,4,ΟΣΕΑ20261220052916
+40110011,706,Xylotympou - Dasaki Achnas - Avgorou - Frenaros - Deryn,4,ΟΣΕΑ20261220052916
+40110012,706,Konnos - Protaras - Kapparis - Paralimni - Deryneia - F,4,ΟΣΕΑ20261220052916
+40120011,708,Strovilia (Green Line) - Vrysoulles - Frenaros - Deryne,4,ΟΣΕΑ20261220052916
+40120012,708,Konnos - Protaras - Paralimni - Famagusta General Hospi,4,ΟΣΕΑ20261220052916
+40130011,709,Strovilia (Green Line) - Vrysoulles - Frenaros - Sotira,4,ΟΣΕΑ20261220052916
+40130012,709,Agia Napa - Sotira - Frenaros - Vrysoulles - Strovilia ,4,ΟΣΕΑ20261220052916
+40140011,710,Deryneia - Sotira - Agia Napa,4,ΟΣΕΑ20261220052916
+40140012,710,Agia Napa - Sotira - Deryneia,4,ΟΣΕΑ20261220052916
+40150011,711,Paralimni-Kapparis-Protaras-Konnos-Ag. Napa-Ag. Thekla ,4,ΟΣΕΑ20261220052916
+40150012,711,Metropolis Mall-New Hospital-Larnaka-Ormideia-Xylofagou,4,ΟΣΕΑ20261220052916
+40160011,712,Paralimni-Gen. Hospital-Deryneia-Frenaros-Vrysoulles-Av,4,ΟΣΕΑ20261220052916
+40160012,712,Metropolis Mall-New Hospital-Larnaka-Xylotympou-Dasaki-,4,ΟΣΕΑ20261220052916
+40170011,714,Paralimni-Famagusta Hospital-Deryneia-Sotira-Liopetri-X,4,ΟΣΕΑ20261220052916
+40170012,714,Metropolis Mall-New Hospital-Larnaka-Dhekelia-Xylofagou,4,ΟΣΕΑ20261220052916
+40180011,510,Gen. Hospital - Paralimni Lyceum - Kapparis - Paralimni,4,ΟΣΕΑ20261220052916
+40180012,510,Ag. Thekla Beach - Waterpark - Ag. Napa - Paralimni - K,4,ΟΣΕΑ20261220052916
+40200011,303,Paralimni - Kapparis - Pernera - Protaras - Konnos,4,ΟΣΕΑ20261220052916
+40200012,303,Konnos - Protaras - Pernera - Kapparis - Paralimni,4,ΟΣΕΑ20261220052916
+40210011,304,Paralimni - Pernera - Protaras - Konnos,4,ΟΣΕΑ20261220052916
+40210012,304,Konnos - Protaras - Pernera - Paralimni,4,ΟΣΕΑ20261220052916
+40220011,202,Evagora Pallikaridi - Kassandrou - Evagora Pallikaridi ,4,ΟΣΕΑ20261220052916
+40230011,704A,E.A.C. Dhekelia - Xylofagou - Agia Napa,4,ΟΣΕΑ20261220052916
+40230012,704A,Agia Napa - Xylofagou - E.A.C. Dhekelia,4,ΟΣΕΑ20261220052916
+40240011,704B,Xylotympou - Ormideia - Xylofagou - Agia Napa,4,ΟΣΕΑ20261220052916
+40240012,704B,Agia Napa - Xylofagou - Ormideia - Xylotympou,4,ΟΣΕΑ20261220052916
+40250011,704C,Xylofagou - Liopetri - Agia Napa,4,ΟΣΕΑ20261220052916
+40250012,704C,Agia Napa - Xylofagou,4,ΟΣΕΑ20261220052916
+40260011,701A,Xylofagou - Liopetri - Sotira - Paralimni - Famagusta G,4,ΟΣΕΑ20261220052916
+40260012,701A,Paralimni - Sotira - Liopetri - Xylofagou,4,ΟΣΕΑ20261220052916
+40270011,712A,Paralimni - Gen. Hospital - Deryneia - Frenaros - Vryso,4,ΟΣΕΑ20261220052916
+40280011,714A,Paralimni-Famagusta Hospital-Deryneia-Sotira-Liopetri-X,4,ΟΣΕΑ20261220052916
+40290011,702A,Xylotympou - Dasaki Achnas - Avgorou - Liopetri - Frena,4,ΟΣΕΑ20261220052916
+40290012,702A,Paralimni - Famagusta General Hospital - Deryneia - Fre,4,ΟΣΕΑ20261220052916
+40300012,707,Paralimni - Deryneia - Frenaros - Vrysoulles - Avgorou,4,ΟΣΕΑ20261220052916
+40310011,709A,Vrysoulles - Frenaros - Deryneia - Paralimni - Agia Nap,4,ΟΣΕΑ20261220052916
+40320011,705A,Avgorou - Frenaros - Sotira - Agia Napa,4,ΟΣΕΑ20261220052916
+4050011,405,Kakopetria -Evrychou(MR) - Akaki/Peristerona/Astromerit,9,NPT20261220052916
+4050012,405,Anoigma Kolokasi - Galata Square,9,NPT20261220052916
+4050041,405,Kakopetria - Astromeritis - Makario Stadium Bus St.,9,NPT20261220052916
+4050042,405,Makario Stadium Bus Station - Galata Square,9,NPT20261220052916
+4080021,408,Troodos Square - Makario Stadium Bus Station,9,NPT20261220052916
+4080022,408,Makario Stadium Bus Station - Troodos Square,9,NPT20261220052916
+410011,41,Makario Stadium - Univ. of Cyprus,9,NPT20261220052916
+410012,41,Univ. of Cyprus - Makario Stadium,9,NPT20261220052916
+420021,42,Makario Stadium - SOPAZ - University Of Cyprus,9,NPT20261220052916
+420022,42,University Of Cyprus - SOPAZ - Makario Stadium,9,NPT20261220052916
+430011,43,Strovolos Station - Univ. of Cyprus,9,NPT20261220052916
+430012,43,University Of Cyprus - Strovolos Station,9,NPT20261220052916
+440011,44,Strovolos St. - Univ. Of Cyprus,9,NPT20261220052916
+440012,44,Univ. of Cyprus - Strovolos St.,9,NPT20261220052916
+460011,46,Makario Bus Station - Strovolos St.- Univ. of Cyprus,9,NPT20261220052916
+460012,46,Univ. of Cyprus - Strovolos St.- Makario Bus Station,9,NPT20261220052916
+470011,47,Makario Stadium Bus Station - Nicosia General Hospital,9,NPT20261220052916
+470012,47,Nicosia General Hospital - Makario Stadium Bus Station,9,NPT20261220052916
+480011,48,Anthoupoli - Univ. of Cyprus,9,NPT20261220052916
+480012,48,Univ. of Cyprus - Anthoupoli,9,NPT20261220052916
+50000011,26,Nicosia - Pafos,5,INTERCITY20261220052916
+50000012,26,Pafos - Nicosia,5,INTERCITY20261220052916
+50000021,26,Nicosia - Choirokoitia - Pafos,5,INTERCITY20261220052916
+50000022,26,Pafos - Choirokoitia - Nicosia,5,INTERCITY20261220052916
+50000031,26,Nicosia - Agios Georgios Chavouzas - Erimi - EAC - CUT ,5,INTERCITY20261220052916
+50000041,26,Nicosia - Alampra - Pafos,5,INTERCITY20261220052916
+50000042,26,Pafos - Alampra - Nicosia,5,INTERCITY20261220052916
+50000051,26,Nicosia - Alampra - Choirokoitia - Ag. Georgios Chavouz,5,INTERCITY20261220052916
+50000052,26,Pafos - CUT - EAC - Nicosia,5,INTERCITY20261220052916
+50000061,26,L. Akrita - Nicosia - Pafos,5,INTERCITY20261220052916
+50000062,26,Pafos - Nicosia - L. Akrita,5,INTERCITY20261220052916
+50000071,26,Nicosia - CUT - Pafos,5,INTERCITY20261220052916
+50000072,26,Pafos - CUT - Nicosia,5,INTERCITY20261220052916
+50000081,26,Nicosia - Agios Georgios Chavouzas - Pafos,5,INTERCITY20261220052916
+500011,50,Agia Anna - Psevda - Alampra Bus Station,9,NPT20261220052916
+500012,50,Alampra Bus Station - Psevda - Agia Anna,9,NPT20261220052916
+50010011,23,Nicosia - Agia Napa - Paralimni,5,INTERCITY20261220052916
+50010012,23,Paralimni - Agia Napa - Nicosia,5,INTERCITY20261220052916
+50010021,23,Nicosia - Agia Napa - Protaras - Paralimni,5,INTERCITY20261220052916
+50010022,23,Paralimni - Protaras - Agia Napa - Nicosia,5,INTERCITY20261220052916
+50010031,23,Nicosia - Alampra - Paralimni,5,INTERCITY20261220052916
+50010032,23,Paralimni - Protaras - Alampra - Nicosia,5,INTERCITY20261220052916
+50010042,23,Paralimni - Agia Napa - Alampra - Nicosia,5,INTERCITY20261220052916
+50010052,23,Paralimni - Waterpark - Nicosia (except Gen. Hospital),5,INTERCITY20261220052916
+50010061,23,Nicosia - Ormideia - Agia Napa - Paralimni,5,INTERCITY20261220052916
+50010062,23,Paralimni - Agia Napa - Ormideia - Nicosia,5,INTERCITY20261220052916
+50010071,23,Nicosia - Ministries - Ormideia - Paralimni,5,INTERCITY20261220052916
+50010072,23,Paralimni - Ormideia - Ministries - Nicosia,5,INTERCITY20261220052916
+50020011,43,Larnaca - Agia Napa - Paralimni,5,INTERCITY20261220052916
+50020012,43,Paralimni - Agia Napa - Larnaca,5,INTERCITY20261220052916
+50030011,56,Limassol - Pafos,5,INTERCITY20261220052916
+50030012,56,Pafos - Limassol,5,INTERCITY20261220052916
+50030021,56,Limassol - Erimi - Pafos,5,INTERCITY20261220052916
+50030022,56,Pafos - Erimi - Limassol,5,INTERCITY20261220052916
+50030032,56,Pafos - EAC - Erimi - Limassol,5,INTERCITY20261220052916
+50030041,56,Limassol - CUT - Pafos,5,INTERCITY20261220052916
+50030042,56,Pafos - CUT - Limassol,5,INTERCITY20261220052916
+50040011,45,Larnaca - Limassol,5,INTERCITY20261220052916
+50040012,45,Limassol - Larnaca,5,INTERCITY20261220052916
+50050011,36,Paralimni - Agia Napa - Larnaca - Pafos,5,INTERCITY20261220052916
+50050012,36,Pafos - Larnaca - Agia Napa - Paralimni,5,INTERCITY20261220052916
+50060011,25,Nicosia - Limassol,5,INTERCITY20261220052916
+50060012,25,Limassol - Nicosia,5,INTERCITY20261220052916
+50060021,25,Nicosia - Alampra - Limassol,5,INTERCITY20261220052916
+50060022,25,Limassol - Alampra - Nicosia,5,INTERCITY20261220052916
+50060031,25,Nicosia - North Limassol,5,INTERCITY20261220052916
+50060032,25,North Limassol - Nicosia,5,INTERCITY20261220052916
+50060041,25,Nicosia - North Limassol,5,INTERCITY20261220052916
+50060042,25,North Limassol - Nicosia,5,INTERCITY20261220052916
+50070011,42,Larnaca - Nicosia,5,INTERCITY20261220052916
+50070012,42,Nicosia - Larnaca,5,INTERCITY20261220052916
+50070021,42,Larnaca (Saint George) - Nicosia,5,INTERCITY20261220052916
+50070022,42,Nicosia - Larnaca (Saint George),5,INTERCITY20261220052916
+50070031,42,Larnaca - Alampra - Nicosia,5,INTERCITY20261220052916
+50070032,42,Nicosia - Alampra - Larnaca,5,INTERCITY20261220052916
+50070041,42,Larnaca - Presidential Palace - Nicosia,5,INTERCITY20261220052916
+50070042,42,Nicosia - Presidential Palace - Larnaca,5,INTERCITY20261220052916
+50070051,42,Larnaca - University of Cyprus - Nicosia,5,INTERCITY20261220052916
+50070052,42,Nicosia - University of Cyprus - Larnaca,5,INTERCITY20261220052916
+50070061,42,Larnaca - Ministry of Finance - Nicosia,5,INTERCITY20261220052916
+50100011,35,Paralimni - Agia Napa - Limassol,5,INTERCITY20261220052916
+50100012,35,Limassol - Agia Napa - Paralimni,5,INTERCITY20261220052916
+5010011,1,Makario Stadium - Strovolos St. - Solomou Sq.,9,NPT20261220052916
+5010012,1,Solomou Sq. - Strovolos St. - Makario Stadium,9,NPT20261220052916
+5020011,2,Tamasos Bus Station - Strovolos Station - Solomou Squar,9,NPT20261220052916
+5020012,2,Solomou Square - Strovolos St. - Tamasos Bus Station,9,NPT20261220052916
+5020021,2,Tamasos Bus Station - Strovolos Station - Solomou Squar,9,NPT20261220052916
+5020022,2,Solomou Square - Strovolos St. - Tamasos Bus Station,9,NPT20261220052916
+5030011,3,Alampra Bus St. - Gen. Hospital Bus St. - Solomou Squar,9,NPT20261220052916
+5030012,3,Solomou Sq. - Alampra Bus St.,9,NPT20261220052916
+5040011,4,Gen. Hospital - Solomou Square,9,NPT20261220052916
+5040012,4,Solomou Square - Gen. Hospital,9,NPT20261220052916
+5040021,4,Carlsberg - Gen. Hospital - Solomou Square,9,NPT20261220052916
+5040022,4,Solomou Square - Gen. Hospital - Carlsberg,9,NPT20261220052916
+5050011,5,Alampra Bus Station - Solomou Square,9,NPT20261220052916
+5050012,5,Solomou Square - Alampra Bus Station,9,NPT20261220052916
+5050021,5,Alambra Station - Industrial Dali - Carlsberg - Highway,9,NPT20261220052916
+5050022,5,Solomou Square - Highway - Carlsberg - Industrial Dali ,9,NPT20261220052916
+510011,51,Sia - Mosfiloti - Alampra - Alampra Bus Station,9,NPT20261220052916
+510012,51,Alampra Bus Station - Alampra - Mosfiloti - Sia,9,NPT20261220052916
+520021,52,Potamia - Dali - Pera Chorio - Alampra Bus Station,9,NPT20261220052916
+520022,52,Alampra - Pera Chorio - Dali - Potamia ,9,NPT20261220052916
+530011,53,Pyrga - Kornos - Alampra Bus Station,9,NPT20261220052916
+530012,53,Alampra Bus Station - Kornos - Pyrga,9,NPT20261220052916
+540011,54,Lythrodontas - Mathiatis - Ag. Varvara - Alampra Bus St,9,NPT20261220052916
+540012,54,Alampra Bus Station - Ag. Varvara - Mathiatis - Lythrod,9,NPT20261220052916
+540021,54,Lythrodontas - Mathiatis - Ag. Varvara - Alampra Bus St,9,NPT20261220052916
+540022,54,Alampra Bus St- Ag. Varvara - Mathiatis - Lythrodontas,9,NPT20261220052916
+560011,56,Athienou - Lympia - Alampra Bus Station,9,NPT20261220052916
+560012,56,Alampra Bus Station - Lympia - Athienou,9,NPT20261220052916
+560021,56,Athienou - Alampra Bus Station (via HIGHWAY),9,NPT20261220052916
+560022,56,Alampra Bus Station - Athienou (via HIGHWAY),9,NPT20261220052916
+590011,59,Marki - Kotsiatis - Alampra Bus Station,9,NPT20261220052916
+590012,59,Alampra Bus Station - Marki,9,NPT20261220052916
+590021,59,Marki - Kotsiatis - Agia Varvara - Alampra Bus Station,9,NPT20261220052916
+590022,59,Alampra Bus Station - Agia Varvara - Kotsiatis - Marki,9,NPT20261220052916
+600011,60,Mitsero - Agrokipia - Ag. Ioannis - Tamasos Bus Station,9,NPT20261220052916
+600012,60,Tamasos Bus Station - Ag. Ioannis - Agrokipia - Mitsero,9,NPT20261220052916
+610011,61,Alithinou - Polystypos - Mitsero - Tamasos Bus Station,9,NPT20261220052916
+610012,61,Tamasos Bus Station - Mitsero - Polystypos - Alithinou,9,NPT20261220052916
+620011,62,Palaichori - Ag. Sotira - Apliki - Ag. Epifanios - Tama,9,NPT20261220052916
+620012,62,Tamasos Bus Station - Ag. Epifanios - Apliki - Ag. Soti,9,NPT20261220052916
+620021,62,Palaichori - Ag. Sotira - Apliki - Ag. Epifanios - Tama,9,NPT20261220052916
+620022,62,Tamasos Bus Station - Ag. Epifanios - Apliki - Ag. Soti,9,NPT20261220052916
+630011,63,Tamasos Station - Ag. Epifanios - Apliki -Ag. Sotira - ,9,NPT20261220052916
+630012,63,Tamasos Station - Ag. Epifanios - Apliki -Ag. Sotira - ,9,NPT20261220052916
+630021,63,Fterikoudi - Askas - Palaichori - Ag. Sotira - Apliki -,9,NPT20261220052916
+630022,63,Tamasos Station - Ag. Epifanios - Apliki -Ag. Sotira - ,9,NPT20261220052916
+630031,63,Fterikoudi - Askas - Palaichori - Ag. Sotira - Apliki -,9,NPT20261220052916
+630032,63,Tamasos Station - Ag. Epifanios - Apliki -Ag. Sotira - ,9,NPT20261220052916
+640021,64,Agros - Palaichori - Ag. Sotira - Apliki - Ag. Epifanio,9,NPT20261220052916
+640022,64,Tamasos Station - Ag Epifanios - Apliki - Ag. Sotira - ,9,NPT20261220052916
+640031,64,Agros - Palaichori - Ag. Sotira - Apliki - Ag. Epifanio,9,NPT20261220052916
+640032,64,Tamasos Station - Ag Epifanios - Apliki - Ag. Sotira - ,9,NPT20261220052916
+650011,65,Kampi - Farmakas - Gourri - Kalo Chorio - Tamasos Bus S,9,NPT20261220052916
+650012,65,Tamasos Bus St. - Kalo Chorio - Gourri - Farmakas - Kam,9,NPT20261220052916
+660011,66,Gourri - Kalo Chorio - Malounta - Tamasos Bus Station,9,NPT20261220052916
+660012,66,Tamasos Bus Station - Malounta - Kalo Chorio - Gourri,9,NPT20261220052916
+670011,67,Kalo Chorio - Klirou - Malounta - Tamasos Bus Station,9,NPT20261220052916
+670012,67,Tamasos Bus Station - Malounta - Klirou - Kalo Chorio,9,NPT20261220052916
+680011,68,Old Ag. Georgios Church - Andrea Zitti - Grigori Afxent,9,NPT20261220052916
+680012,68,Andrea Zitti - Grigori Afxentiou Avenue - Old Ag. Georg,9,NPT20261220052916
+680021,68,Kapedes - Pera Oreinis - Episkopio - Deftera,9,NPT20261220052916
+680022,68,Deftera -Psimolofou -Episkopio -Pera Oreinis -Kapedes,9,NPT20261220052916
+680031,68,Kapedes - Pera Oreinis - Episkopio - Deftera,9,NPT20261220052916
+680032,68,Deftera -Psimolofou -Episkopio -Pera Oreinis -Kapedes,9,NPT20261220052916
+690021,69,Ergates - Anagia,9,NPT20261220052916
+690022,69,Arch. Makariou C - Spyrou Kyprianou - Ap. Andreas Churc,9,NPT20261220052916
+7000011,X400,Chandria Square - Nicosia General Hospital,9,NPT20261220052916
+7000012,X400,General Hospital - Kyperounta - Chandria,9,NPT20261220052916
+700011,70,Deneia - Kokkinotrimithia A Setl. - Kokkinotrimithia,9,NPT20261220052916
+700012,70,Kokkinotrimithia - Kokkinotrimithia A Setl. - Deneia,9,NPT20261220052916
+700021,70,Deneia - Mammari- Kokkinotrimithia,9,NPT20261220052916
+700022,70,Kokkinotrimithia - Mammari - Deneia,9,NPT20261220052916
+7010011,X200,Tamasos Station - GSP Stadium - General Hospital - Univ,9,NPT20261220052916
+7010012,X200,Univ. of Cyprus -  General Hospital - GSP Stadium - Tam,9,NPT20261220052916
+7020011,GSP.1,GSP - Ministry of Finance - Parliament,9,NPT20261220052916
+7020012,GSP.1,Ministry of Finance - Parliament - Omirou - GSP,9,NPT20261220052916
+7030011,29K,Nicosia General Hospital -Str. Industrial Area - Nicosi,9,NPT20261220052916
+710011,71,Mammari - Mammari Setl. - Kokkinotrimithia,9,NPT20261220052916
+710012,71,Kokkinotrimithia - Mammari Setl. - Mammari,9,NPT20261220052916
+720011,72,Meniko - Akaki,9,NPT20261220052916
+720012,72,Akaki - Meniko,9,NPT20261220052916
+730011,73,Paliometocho Setl. - Kokkinotrimithia,9,NPT20261220052916
+730012,73,Kokkinotrimithia - Paliometocho Setl.,9,NPT20261220052916
+740011,74,Ave. Agiou Georgiou/Lakatamia - Anthoupoli - Kokkinotri,9,NPT20261220052916
+740012,74,Kokkinotrimithia - Anthoupoli - Ave. Agiou Georgiou/Lak,9,NPT20261220052916
+740021,74,Ave. Agiou Georgiou/Lakatamia - Anthoupoli - Palaiometo,9,NPT20261220052916
+740022,74,Kokkinotrimithia - Palaiometcho - Anthoupoli - Ave. Agi,9,NPT20261220052916
+750011,75,Lagoudera - Xyliatos - Kato Moni - Peristerona,9,NPT20261220052916
+750012,75,Peristerona - Kato Moni - Xyliatos - Lagoudera,9,NPT20261220052916
+760011,76,Xyliatos - Lefkosias Ave. - Christou Tsiarta Ave.,9,NPT20261220052916
+760012,76,Peristerona - Kato Moni - Xyliatos,9,NPT20261220052916
+770011,77,Nikitari - Vyzakia - Potami - Astromeritis,9,NPT20261220052916
+770012,77,Astromeritis - Potami - Vyzakia - Nikitari,9,NPT20261220052916
+780011,78,Ag. Eirini - Kannavia - Vyzakia - Potami - Astromeritis,9,NPT20261220052916
+780012,78,Astromeritis - Potami - Vyzakia - Kannavia - Ag. Eirini,9,NPT20261220052916
+800011,80,Archiep. Makariou C - 1st Flasou - Mitropoliti Chrysant,9,NPT20261220052916
+800012,80,Mitropoliti Chrysanthou Sarigianni - Atsas - Archiep. M,9,NPT20261220052916
+8010011,N1,Nicosia Mall - Makario Stadium - Solomou Sq.,9,NPT20261220052916
+8010012,N1,Solomou Sq. - Makario Stadium - Nicosia Mall,9,NPT20261220052916
+8020011,N2,Makario Stadium - Solomou Sq. - Univ. of Cyprus,9,NPT20261220052916
+8020012,N2,Univ. of Cyprus - Solomou Sq. - Makario Stadium,9,NPT20261220052916
+8030011,N3,Makario Stadium - Strovolos St. - Gen. Hospital Station,9,NPT20261220052916
+8030012,N3,Gen. Hospital Station - Strovolos St. - Makario Stadium,9,NPT20261220052916
+8040011,N4,Alampra Bus Station - Gen. Hospital Bus Station - Solom,9,NPT20261220052916
+8040012,N4,Solomou Square - Gen. Hospital Bus Station - Alampra Bu,9,NPT20261220052916
+8050011,N5,Tamasos Bus Station - Strovolos St - Solomou Square,9,NPT20261220052916
+8050012,N5,Solomou Sq. - Strovolos St. - Tamasos Bus Station,9,NPT20261220052916
+810011,81,Prodromos - Pedoulas - Kalopanagiotis - Atsas,9,NPT20261220052916
+810012,81, Atsas - Kalopanagiotis - Pedoulas - Prodromos  ,9,NPT20261220052916
+810021,81,Prodromos - Pedoulas - Kalopanagiotis - Flasou - Atsas,9,NPT20261220052916
+810022,81,Atsas - Flasou - Kalopanagiotis - Pedoulas - Prodromos,9,NPT20261220052916
+820011,82,Kampos - Tsakkistra - Kikkos - Gerakies - Atsas,9,NPT20261220052916
+820012,82,Atsas - Gerakies - Kikkos - Tsakkistra - Kampos,9,NPT20261220052916
+840011,84,Galata - Evrychou,9,NPT20261220052916
+840012,84,Evrychou - Galata,9,NPT20261220052916
+840021,84,Galata - Kaliana - Evrychou,9,NPT20261220052916
+840022,84,Evrychou - Kaliana - Galata,9,NPT20261220052916
+850011,85,Chandria - Kyperounta - Kakopetria,9,NPT20261220052916
+850012,85,Kakopetria - Kyperounta - Chandria,9,NPT20261220052916
+860011,86,Kourdali - Spilia - Kakopetria,9,NPT20261220052916
+860012,86,Kakopetria - Spilia - Kourdali,9,NPT20261220052916
+870011,87,Troodos - Kakopetria,9,NPT20261220052916
+870012,87,Kakopetria - Troodos,9,NPT20261220052916
+9010021,L1,Solomos Sq. - City Hall - Ektoros - Palouriotissa - Fam,9,NPT20261220052916
+9990011,GSP1,GSP - Ministry of Finance,11,PAME_EXPRESS20261220052916
+9990012,GSP1,Ministry of Finance -Omirou - GSP,11,PAME_EXPRESS20261220052916

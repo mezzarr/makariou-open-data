@@ -8,3 +8,6 @@ date,item,status,detail
 2026-12-19,bt_pair_7098_1014,not_listed,no 7098<->1014 pair among 328 pairs
 2026-12-19,detector_makariou_1011,no_values,0 values for Makariou; 0 numeric values across 92 listed sites
 2026-12-19,parking_availability_feed,broken_link,redirects to https://www.nicosia.org.cy/el/home
+2026-12-20,bt_pair_7098_1014,not_listed,no 7098<->1014 pair among 328 pairs
+2026-12-20,detector_makariou_1011,no_values,0 values for Makariou; 0 numeric values across 92 listed sites
+2026-12-20,parking_availability_feed,broken_link,redirects to https://www.nicosia.org.cy/el-GR/rss/parkingspaces/
