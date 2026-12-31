@@ -114,6 +114,6 @@ cam_id,cam_name,status,created_utc,line,line_direction,line_count_type,line_type
 118,Trikoupi Cam11,started,2026-07-06,Trikoupi (cam 11 from OXI),0,1,"people,bike,car,motorcycle,bus,truck"
 119,Trikoupi Cam17,started,2026-07-06,Trikoupi (cam17 from car park),0,1,"people,bike,car,motorcycle,bus,truck"
 121,Archiepiskopou Makariou 2_LPR_Outbound,started,2026-11-10,A. Makariou II,0,1,"people,bike,car,motorcycle,bus,truck"
-128,Pily Pafou inbound,started,2026-11-11,Pily Pafou,0,1,"bike,car,motorcycle,bus,truck"
+128,Pily Pafou inbound,started,2026-11-11,Pily Pafou,0,1,"people,bike,car,motorcycle,bus,truck"
 130,Vasileos Georgiou B_OC/LPR_Inbound,started,2026-11-30,Vasileos Georgiou,0,1,"people,bike,car,motorcycle,bus,truck"
 131,Plateia Solomou_LPR_Inbound,started,2026-11-30,Plateia Solomou,0,1,"people,bike,car,motorcycle,bus,truck"
