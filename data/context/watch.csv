@@ -44,3 +44,6 @@ date,item,status,detail
 2026-12-31,bt_pair_7098_1014,error,"ConnectTimeout: HTTPSConnectionPool(host='www.traffic4cyprus.org.cy', port=443): Max retries exceeded with url: /swa"
 2026-12-31,detector_makariou_1011,error,"ConnectTimeout: HTTPSConnectionPool(host='www.traffic4cyprus.org.cy', port=443): Max retries exceeded with url: /swa"
 2026-12-31,parking_availability_feed,broken_link,redirects to https://www.nicosia.org.cy/el/home
+2027-01-01,bt_pair_7098_1014,error,"ConnectTimeout: HTTPSConnectionPool(host='www.traffic4cyprus.org.cy', port=443): Max retries exceeded with url: /swa"
+2027-01-01,detector_makariou_1011,error,"ConnectTimeout: HTTPSConnectionPool(host='www.traffic4cyprus.org.cy', port=443): Max retries exceeded with url: /swa"
+2027-01-01,parking_availability_feed,broken_link,redirects to https://www.nicosia.org.cy/el-GR/rss/parkingspaces/
